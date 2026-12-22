@@ -1,0 +1,94 @@
+2026-12-22 01:26:48.079371: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+tensorflow 2.5.0
+python 3.8.10
+built for CUDA 11.2 cuDNN 8
+name, driver_version, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce GTX 950, 560.94, 2048 MiB, 1169 MiB
+2026-12-22 01:26:49.267846: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcuda.so.1
+2026-12-22 01:26:49.321437: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.321549: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1733] Found device 0 with properties: 
+pciBusID: 0000:05:00.0 name: NVIDIA GeForce GTX 950 computeCapability: 5.2
+coreClock: 1.266GHz coreCount: 6 deviceMemorySize: 2.00GiB deviceMemoryBandwidth: 98.50GiB/s
+2026-12-22 01:26:49.321588: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+2026-12-22 01:26:49.324959: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublas.so.11
+2026-12-22 01:26:49.325074: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublasLt.so.11
+2026-12-22 01:26:49.326524: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcufft.so.10
+2026-12-22 01:26:49.326986: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcurand.so.10
+2026-12-22 01:26:49.328258: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcusolver.so.11
+2026-12-22 01:26:49.329374: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcusparse.so.11
+2026-12-22 01:26:49.329699: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudnn.so.8
+2026-12-22 01:26:49.330210: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.330591: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.330640: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1871] Adding visible gpu devices: 0
+devices:
+  /physical_device:CPU:0 CPU 
+2026-12-22 01:26:49.331306: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+  /physical_device:GPU:0 GPU {'compute_capability': (5, 2), 'device_name': 'NVIDIA GeForce GTX 950'}
+2026-12-22 01:26:49.332195: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-22 01:26:49.333664: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.333734: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1733] Found device 0 with properties: 
+pciBusID: 0000:05:00.0 name: NVIDIA GeForce GTX 950 computeCapability: 5.2
+coreClock: 1.266GHz coreCount: 6 deviceMemorySize: 2.00GiB deviceMemoryBandwidth: 98.50GiB/s
+2026-12-22 01:26:49.334147: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.334634: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:49.334677: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1871] Adding visible gpu devices: 0
+2026-12-22 01:26:49.334777: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+2026-12-22 01:26:50.234814: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1258] Device interconnect StreamExecutor with strength 1 edge matrix:
+2026-12-22 01:26:50.234894: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1264]      0 
+2026-12-22 01:26:50.234907: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1277] 0:   N 
+2026-12-22 01:26:50.235889: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:50.236519: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:50.236588: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1501] Could not identify NUMA node of platform GPU id 0, defaulting to 0.  Your kernel may not have been built with NUMA support.
+2026-12-22 01:26:50.237123: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:05:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 01:26:50.237211: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1418] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 1323 MB memory) -> physical GPU (device: 0, name: NVIDIA GeForce GTX 950, pci bus id: 0000:05:00.0, compute capability: 5.2)
+2026-12-22 01:26:50.245896: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublas.so.11
+2026-12-22 01:26:50.704181: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublasLt.so.11
+[ OK ] matmul on /device:GPU:0 -> /job:localhost/replica:0/task:0/device:GPU:0
+2026-12-22 01:26:50.708877: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudnn.so.8
+2026-12-22 01:26:51.119884: I tensorflow/stream_executor/cuda/cuda_dnn.cc:359] Loaded cuDNN version 8101
+2026-12-22 01:26:51.563037: E tensorflow/core/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
+2026-12-22 01:26:51.563114: W tensorflow/stream_executor/gpu/asm_compiler.cc:56] Couldn't invoke ptxas --version
+2026-12-22 01:26:51.564013: E tensorflow/core/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
+2026-12-22 01:26:51.564145: W tensorflow/stream_executor/gpu/redzone_allocator.cc:314] Internal: Failed to launch ptxas
+Relying on driver to perform ptx compilation. 
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+[ OK ] conv_channels_first on /device:GPU:0 -> /job:localhost/replica:0/task:0/device:GPU:0
+[ OK ] matmul on /device:CPU:0 -> /job:localhost/replica:0/task:0/device:CPU:0
+[FAIL] conv_channels_first on /device:CPU:0
+Traceback (most recent call last):
+  File "check_devices.py", line 32, in run_on
+    result = operation()
+  File "check_devices.py", line 25, in conv_channels_first
+    return tf.nn.conv2d(images, filters, strides=1, padding="SAME", data_format="NCHW")
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/util/dispatch.py", line 206, in wrapper
+    return target(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/nn_ops.py", line 2162, in conv2d_v2
+    return conv2d(input,  # pylint: disable=redefined-builtin
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/util/dispatch.py", line 206, in wrapper
+    return target(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/nn_ops.py", line 2269, in conv2d
+    return gen_nn_ops.conv2d(
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/gen_nn_ops.py", line 932, in conv2d
+    _ops.raise_from_not_ok_status(e, name)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/framework/ops.py", line 6897, in raise_from_not_ok_status
+    six.raise_from(core._status_to_exception(e.code, message), None)
+  File "<string>", line 3, in raise_from
+tensorflow.python.framework.errors_impl.UnimplementedError: The Conv2D op currently only supports the NHWC tensor format on the CPU. The op was given the format: NCHW [Op:Conv2D]
+
+version matches: True
+GPU usable: True
+CPU matmul usable: True
+CPU channels_first conv usable: False
+inference device: GPU

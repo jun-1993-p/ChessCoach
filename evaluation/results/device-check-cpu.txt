@@ -1,0 +1,39 @@
+2026-12-22 01:26:55.073154: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+tensorflow 2.5.0
+python 3.8.10
+built for CUDA 11.2 cuDNN 8
+nvidia-smi: not found (container has no GPU access)
+2026-12-22 01:26:56.589525: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libcuda.so.1'; dlerror: libcuda.so.1: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64
+2026-12-22 01:26:56.589545: W tensorflow/stream_executor/cuda/cuda_driver.cc:326] failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-22 01:26:56.589565: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:156] kernel driver does not appear to be running on this host (8db68a266ebc): /proc/driver/nvidia/version does not exist
+devices:
+  /physical_device:CPU:0 CPU 
+2026-12-22 01:26:56.590150: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[ OK ] matmul on /device:CPU:0 -> /job:localhost/replica:0/task:0/device:CPU:0
+[FAIL] conv_channels_first on /device:CPU:0
+Traceback (most recent call last):
+  File "check_devices.py", line 32, in run_on
+    result = operation()
+  File "check_devices.py", line 25, in conv_channels_first
+    return tf.nn.conv2d(images, filters, strides=1, padding="SAME", data_format="NCHW")
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/util/dispatch.py", line 206, in wrapper
+    return target(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/nn_ops.py", line 2162, in conv2d_v2
+    return conv2d(input,  # pylint: disable=redefined-builtin
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/util/dispatch.py", line 206, in wrapper
+    return target(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/nn_ops.py", line 2269, in conv2d
+    return gen_nn_ops.conv2d(
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/ops/gen_nn_ops.py", line 932, in conv2d
+    _ops.raise_from_not_ok_status(e, name)
+  File "/usr/local/lib/python3.8/dist-packages/tensorflow/python/framework/ops.py", line 6897, in raise_from_not_ok_status
+    six.raise_from(core._status_to_exception(e.code, message), None)
+  File "<string>", line 3, in raise_from
+tensorflow.python.framework.errors_impl.UnimplementedError: The Conv2D op currently only supports the NHWC tensor format on the CPU. The op was given the format: NCHW [Op:Conv2D]
+
+version matches: True
+GPU usable: False
+CPU matmul usable: True
+CPU channels_first conv usable: False
+inference device: none

@@ -1,0 +1,26 @@
+name: chesscoach-eval
+
+x-check: &check
+  image: chesscoach-eval
+  build:
+    context: .
+    dockerfile: eval.dockerfile
+  volumes:
+    - .:/evaluation
+  # C++ 로그(stderr)에 GPU를 못 쓰는 원인이 남아서 함께 저장해요.
+  entrypoint:
+    - bash
+    - -c
+    - 'mkdir -p results && python3 check_devices.py 2>&1 | tee "$$1"; exit $${PIPESTATUS[0]}'
+    - bash
+
+services:
+  device-check:
+    <<: *check
+    gpus: all
+    command: results/device-check.txt
+
+  # GPU를 넘길 수 없는 PC에서 원인을 기록하고 CPU 연산을 확인해요.
+  device-check-cpu:
+    <<: *check
+    command: results/device-check-cpu.txt
