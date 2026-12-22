@@ -69,3 +69,8 @@ services:
   bench:
     <<: *engine
     entrypoint: ["python3", "bench.py"]
+
+  # 강도를 제한한 Stockfish 13과 대국해요. 예: match pilot --games 20
+  match:
+    <<: *engine
+    entrypoint: ["python3", "match.py"]

@@ -1,0 +1,66 @@
+command: cutechess-cli -engine name=ChessCoach cmd=ChessCoachUci -engine name=Stockfish_13_2850 cmd=/usr/local/bin/stockfish_13_linux_x64_bmi2 option.Threads=1 option.Hash=256 option.UCI_LimitStrength=true option.UCI_Elo=2850 -each proto=uci tc=60+0.6 timemargin=5000 -games 20 -concurrency 1 -pgnout results/pilot.pgn -recover
+Started game 1 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 1 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 0 - 0  [1.000] 1
+Started game 2 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 2 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 0 - 1  [0.750] 2
+Started game 3 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 3 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 2 - 0 - 1  [0.833] 3
+Started game 4 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 4 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 3 - 0 - 1  [0.875] 4
+Started game 5 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 5 (ChessCoach vs Stockfish_13_2850): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 3 - 1 - 1  [0.700] 5
+Started game 6 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 6 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 1 - 1  [0.750] 6
+Started game 7 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 7 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 1 - 2  [0.714] 7
+Started game 8 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 8 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 5 - 1 - 2  [0.750] 8
+Started game 9 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 9 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 1 - 2  [0.778] 9
+Started game 10 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 10 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 1 - 3  [0.750] 10
+Started game 11 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 11 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 7 - 1 - 3  [0.773] 11
+Started game 12 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 12 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 8 - 1 - 3  [0.792] 12
+Started game 13 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 13 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 9 - 1 - 3  [0.808] 13
+Started game 14 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 14 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 1 - 3  [0.821] 14
+Started game 15 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 15 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 1 - 4  [0.800] 15
+Started game 16 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 16 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 1 - 5  [0.781] 16
+Started game 17 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 17 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 11 - 1 - 5  [0.794] 17
+Started game 18 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 18 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 11 - 1 - 6  [0.778] 18
+Started game 19 of 20 (ChessCoach vs Stockfish_13_2850)
+Finished game 19 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 12 - 1 - 6  [0.789] 19
+Started game 20 of 20 (Stockfish_13_2850 vs ChessCoach)
+Finished game 20 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 13 - 1 - 6  [0.800] 20
+...      ChessCoach playing White: 7 - 1 - 2  [0.800] 10
+...      ChessCoach playing Black: 6 - 0 - 4  [0.800] 10
+...      White vs Black: 7 - 7 - 6  [0.500] 20
+Elo difference: 240.8 +/- 159.1, LOS: 99.9 %, DrawRatio: 30.0 %
+Finished match

@@ -47,5 +47,7 @@ RUN sed -i -e 's|^search_threads = 8$|search_threads = 2|' \
   grep -q '^search_parallelism = 256$' config.toml && \
   grep -q '^Hash = 4096 ' config.toml
 RUN bash build.sh release install
+# 대국 도구 cutechess-cli가 Qt를 써요.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libqt5core5a
 
 WORKDIR /evaluation

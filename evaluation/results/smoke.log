@@ -1,0 +1,12 @@
+command: cutechess-cli -engine name=ChessCoach cmd=ChessCoachUci -engine name=Stockfish_13_2850 cmd=/usr/local/bin/stockfish_13_linux_x64_bmi2 option.Threads=1 option.Hash=256 option.UCI_LimitStrength=true option.UCI_Elo=2850 -each proto=uci tc=60+0.6 timemargin=5000 -games 2 -concurrency 1 -pgnout results/smoke.pgn -recover
+Started game 1 of 2 (ChessCoach vs Stockfish_13_2850)
+Finished game 1 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by stalemate}
+Score of ChessCoach vs Stockfish_13_2850: 0 - 0 - 1  [0.500] 1
+Started game 2 of 2 (Stockfish_13_2850 vs ChessCoach)
+Finished game 2 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 0 - 0 - 2  [0.500] 2
+...      ChessCoach playing White: 0 - 0 - 1  [0.500] 1
+...      ChessCoach playing Black: 0 - 0 - 1  [0.500] 1
+...      White vs Black: 0 - 0 - 2  [0.500] 2
+Elo difference: 0.0 +/- 0.0, LOS: nan %, DrawRatio: 100.0 %
+Finished match
