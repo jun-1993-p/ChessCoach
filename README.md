@@ -1,6 +1,6 @@
 # ChessCoach
 
-[<img src="docs/intro.gif" />](https://lichess.org/xoqYpvX6#36)
+[<img src="website/intro.gif" />](https://lichess.org/xoqYpvX6#36)
 \@PlayChessCoach on Lichess: [Watch](https://lichess.org/@/PlayChessCoach/tv) | [Stats](https://lichess.org/@/PlayChessCoach) | [Challenge](https://lichess.org/?user=PlayChessCoach#friend) (1+0 or 0+1 up to 15+10)
 
 ## Overview
@@ -113,7 +113,7 @@ The [tools](tools) directory contains cutechess-cli and bayeselo for running tou
 
 The [scripts](scripts) directory contains various situational scripts and conveniences.
 
-The [docs](docs) directory contains documentation and supporting assets.
+The [website](website) directory contains documentation and supporting assets.
 
 After installation, ChessCoach locates static data at /usr/local/share/ChessCoach on Linux and alongside the binary in Windows. It locates dynamic data at ${XDG_DATA_HOME}/ChessCoach, or failing that, at ~/.local/share/ChessCoach on Linux, and at %LOCALAPPDATA%/ChessCoach on Windows. Dynamic data can also be located in Google Cloud Storage; for example, gs://chesscoach-eu/ChessCoach.
 
