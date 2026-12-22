@@ -3,8 +3,9 @@ name: chesscoach-eval
 x-check: &check
   image: chesscoach-eval
   build:
-    context: .
-    dockerfile: eval.dockerfile
+    context: ..
+    dockerfile: evaluation/eval.dockerfile
+    target: tensorflow
   volumes:
     - .:/evaluation
   # C++ 로그(stderr)에 GPU를 못 쓰는 원인이 남아서 함께 저장해요.
@@ -13,6 +14,21 @@ x-check: &check
     - -c
     - 'mkdir -p results && python3 check_devices.py 2>&1 | tee "$$1"; exit $${PIPESTATUS[0]}'
     - bash
+
+x-engine: &engine
+  image: chesscoach-engine
+  build:
+    context: ..
+    dockerfile: evaluation/eval.dockerfile
+    target: engine
+  volumes:
+    - .:/evaluation
+    # 가중치는 저장소가 아니라 Docker 볼륨에 둬요.
+    - chesscoach-data:/root/.local/share/ChessCoach
+  gpus: all
+
+volumes:
+  chesscoach-data:
 
 services:
   device-check:
@@ -24,3 +40,32 @@ services:
   device-check-cpu:
     <<: *check
     command: results/device-check-cpu.txt
+
+  # 엔진을 빌드한 이미지에서 기존 ChessCoachTest를 실행해요.
+  engine-test:
+    <<: *engine
+    entrypoint:
+      - bash
+      - -c
+      - 'mkdir -p results && /chesscoach/build/gcc/release/ChessCoachTest "$$@" 2>&1 | tee results/chesscoach-test.txt; exit $${PIPESTATUS[0]}'
+      - bash
+
+  # 공개 가중치를 설치하고 크기와 해시를 results/weights.txt에 남겨요.
+  install-weights:
+    <<: *engine
+    entrypoint: ["python3", "install_weights.py"]
+
+  # STS 문제 풀이 평가예요. 저장소의 scripts/strengthtest_sts.sh와 같은 인자를 써요.
+  # "-l 20"처럼 인자를 덧붙이면 앞의 몇 문제만 풀어요.
+  sts:
+    <<: *engine
+    entrypoint:
+      - bash
+      - -c
+      - 'mkdir -p results && ChessCoachStrengthTest -e /usr/local/share/ChessCoach/StrengthTests/STS.epd -t 200 -s 445.23 -i -242.85 "$$@" 2>&1 | tee results/sts.txt; exit $${PIPESTATUS[0]}'
+      - bash
+
+  # 설정을 바꿔 가며 NPS를 재요. 인자는 threads:parallelism:hash_mib예요.
+  bench:
+    <<: *engine
+    entrypoint: ["python3", "bench.py"]

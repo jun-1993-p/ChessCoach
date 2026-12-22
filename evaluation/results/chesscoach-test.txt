@@ -1,0 +1,175 @@
+Running main() from /build/googletest-j5yxiC/googletest-1.10.0/googletest/src/gtest_main.cc
+[==========] Running 36 tests from 8 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Stockfish
+[ RUN      ] Stockfish.CentipawnConversion
+[       OK ] Stockfish.CentipawnConversion (0 ms)
+[ RUN      ] Stockfish.EmptyPosition
+[       OK ] Stockfish.EmptyPosition (0 ms)
+[----------] 2 tests from Stockfish (0 ms total)
+
+[----------] 4 tests from PredictionCache
+[ RUN      ] PredictionCache.Basic
+[       OK ] PredictionCache.Basic (6855 ms)
+[ RUN      ] PredictionCache.SumValidation
+[       OK ] PredictionCache.SumValidation (57 ms)
+[ RUN      ] PredictionCache.PathDependence
+[       OK ] PredictionCache.PathDependence (39 ms)
+[ RUN      ] PredictionCache.Quantization
+[       OK ] PredictionCache.Quantization (50 ms)
+[----------] 4 tests from PredictionCache (7002 ms total)
+
+[----------] 2 tests from PoolAllocator
+[ RUN      ] PoolAllocator.Basic
+[       OK ] PoolAllocator.Basic (0 ms)
+[ RUN      ] PoolAllocator.Alignment
+[       OK ] PoolAllocator.Alignment (0 ms)
+[----------] 2 tests from PoolAllocator (0 ms total)
+
+[----------] 2 tests from Pgn
+[ RUN      ] Pgn.San
+[       OK ] Pgn.San (40 ms)
+[ RUN      ] Pgn.ParseSan
+[       OK ] Pgn.ParseSan (42 ms)
+[----------] 2 tests from Pgn (82 ms total)
+
+[----------] 8 tests from Network
+[ RUN      ] Network.Policy
+[       OK ] Network.Policy (41 ms)
+[ RUN      ] Network.ImagePieceHistoryPlanes
+[       OK ] Network.ImagePieceHistoryPlanes (35 ms)
+[ RUN      ] Network.CompressDecompress
+2026-12-22 12:40:24.346203: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+2026-12-22 12:40:25.954131: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcuda.so.1
+2026-12-22 12:40:26.142457: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.142605: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1733] Found device 0 with properties: 
+pciBusID: 0000:07:00.0 name: NVIDIA GeForce RTX 2080 computeCapability: 7.5
+coreClock: 1.89GHz coreCount: 46 deviceMemorySize: 8.00GiB deviceMemoryBandwidth: 417.23GiB/s
+2026-12-22 12:40:26.142660: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+2026-12-22 12:40:26.147290: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublas.so.11
+2026-12-22 12:40:26.147381: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublasLt.so.11
+2026-12-22 12:40:26.148983: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcufft.so.10
+2026-12-22 12:40:26.149492: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcurand.so.10
+2026-12-22 12:40:26.151039: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcusolver.so.11
+2026-12-22 12:40:26.152283: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcusparse.so.11
+2026-12-22 12:40:26.152610: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudnn.so.8
+2026-12-22 12:40:26.153601: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.154537: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.154598: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1871] Adding visible gpu devices: 0
+2026-12-22 12:40:26.155813: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-22 12:40:26.162938: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.163020: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1733] Found device 0 with properties: 
+pciBusID: 0000:07:00.0 name: NVIDIA GeForce RTX 2080 computeCapability: 7.5
+coreClock: 1.89GHz coreCount: 46 deviceMemorySize: 8.00GiB deviceMemoryBandwidth: 417.23GiB/s
+2026-12-22 12:40:26.164024: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.165139: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:26.165168: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1871] Adding visible gpu devices: 0
+2026-12-22 12:40:26.165244: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudart.so.11.0
+2026-12-22 12:40:28.167953: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1258] Device interconnect StreamExecutor with strength 1 edge matrix:
+2026-12-22 12:40:28.168116: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1264]      0 
+2026-12-22 12:40:28.168152: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1277] 0:   N 
+2026-12-22 12:40:28.169917: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:28.171216: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:28.171249: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1501] Could not identify NUMA node of platform GPU id 0, defaulting to 0.  Your kernel may not have been built with NUMA support.
+2026-12-22 12:40:28.172437: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:923] could not open file to read NUMA node: /sys/bus/pci/devices/0000:07:00.0/numa_node
+Your kernel may have been built without NUMA support.
+2026-12-22 12:40:28.172524: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1418] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 5913 MB memory) -> physical GPU (device: 0, name: NVIDIA GeForce RTX 2080, pci bus id: 0000:07:00.0, compute capability: 7.5)
+2026-12-22 12:40:28.237369: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:176] None of the MLIR Optimization Passes are enabled (registered 2)
+################################################################################
+Network: chesscoach1
+Role: train|play
+Using cloud storage: False
+Data root: /root/.local/share/ChessCoach
+Local data root: /root/.local/share/ChessCoach
+TPU devices: []
+GPU devices: ['/device:GPU:0']
+Training devices: 1 GPU(s)
+Per-replica batch size: 512
+Global batch size: 512
+Per-replica batch size (commentary): 512
+Global batch size (commentary): 512
+Training strategy: Default
+################################################################################
+[       OK ] Network.CompressDecompress (4466 ms)
+[ RUN      ] Network.CompressDecompressSparse
+[       OK ] Network.CompressDecompressSparse (91 ms)
+[ RUN      ] Network.QueenKnightPlanes
+[       OK ] Network.QueenKnightPlanes (32 ms)
+[ RUN      ] Network.RepetitionPlanes
+[       OK ] Network.RepetitionPlanes (29 ms)
+[ RUN      ] Network.NullMoveFlip
+[       OK ] Network.NullMoveFlip (27 ms)
+[ RUN      ] Network.EvaluationColorSymmetry
+Loading model (0/teacher/swa): chesscoach1_005600000
+2026-12-22 12:40:30.937615: I tensorflow/core/platform/profile_utils/cpu_utils.cc:114] CPU Frequency: 2294685000 Hz
+2026-12-22 12:40:31.143174: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcudnn.so.8
+2026-12-22 12:40:33.425317: I tensorflow/stream_executor/cuda/cuda_dnn.cc:359] Loaded cuDNN version 8101
+2026-12-22 12:40:35.833405: E tensorflow/core/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
+2026-12-22 12:40:35.833595: W tensorflow/stream_executor/gpu/asm_compiler.cc:56] Couldn't invoke ptxas --version
+2026-12-22 12:40:35.834852: E tensorflow/core/platform/default/subprocess.cc:304] Start cannot spawn child process: No such file or directory
+2026-12-22 12:40:35.835014: W tensorflow/stream_executor/gpu/redzone_allocator.cc:314] Internal: Failed to launch ptxas
+Relying on driver to perform ptx compilation. 
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+2026-12-22 12:40:36.508705: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublas.so.11
+2026-12-22 12:40:38.298293: I tensorflow/stream_executor/platform/default/dso_loader.cc:53] Successfully opened dynamic library libcublasLt.so.11
+[       OK ] Network.EvaluationColorSymmetry (10769 ms)
+[----------] 8 tests from Network (15490 ms total)
+
+[----------] 8 tests from Mcts
+[ RUN      ] Mcts.StateLeaks
+[       OK ] Mcts.StateLeaks (1980 ms)
+[ RUN      ] Mcts.PrincipalVariation
+[       OK ] Mcts.PrincipalVariation (2021 ms)
+[ RUN      ] Mcts.MateComparisons
+[       OK ] Mcts.MateComparisons (35 ms)
+[ RUN      ] Mcts.MateProving
+[       OK ] Mcts.MateProving (29 ms)
+[ RUN      ] Mcts.TwofoldRepetition
+[       OK ] Mcts.TwofoldRepetition (27 ms)
+[ RUN      ] Mcts.SamplingSelfPlay
+[       OK ] Mcts.SamplingSelfPlay (30 ms)
+[ RUN      ] Mcts.SamplingUci
+[       OK ] Mcts.SamplingUci (53 ms)
+[ RUN      ] Mcts.PrepareExpandedRoot
+[       OK ] Mcts.PrepareExpandedRoot (59 ms)
+[----------] 8 tests from Mcts (4234 ms total)
+
+[----------] 3 tests from Game
+[ RUN      ] Game.Flip
+[       OK ] Game.Flip (1 ms)
+[ RUN      ] Game.FlipBoard
+[       OK ] Game.FlipBoard (28 ms)
+[ RUN      ] Game.FlipSpecialMoves
+[       OK ] Game.FlipSpecialMoves (0 ms)
+[----------] 3 tests from Game (29 ms total)
+
+[----------] 7 tests from Config
+[ RUN      ] Config.Basic
+[       OK ] Config.Basic (6 ms)
+[ RUN      ] Config.ConfigUpdateInt
+[       OK ] Config.ConfigUpdateInt (6 ms)
+[ RUN      ] Config.MultipleConfigUpdates
+[       OK ] Config.MultipleConfigUpdates (6 ms)
+[ RUN      ] Config.ConfigUpdateFloat
+[       OK ] Config.ConfigUpdateFloat (5 ms)
+[ RUN      ] Config.ConfigUpdateString
+[       OK ] Config.ConfigUpdateString (6 ms)
+[ RUN      ] Config.ConfigUpdateBool
+[       OK ] Config.ConfigUpdateBool (7 ms)
+[ RUN      ] Config.Lookups
+[       OK ] Config.Lookups (6 ms)
+[----------] 7 tests from Config (43 ms total)
+
+[----------] Global test environment tear-down
+[==========] 36 tests from 8 test suites ran. (26880 ms total)
+[  PASSED  ] 36 tests.

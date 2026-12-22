@@ -1,0 +1,9 @@
+# eval.dockerfile 전용이에요. 루트의 .dockerignore는 평가에 필요한 파일까지 빼서 따로 둬요.
+.git
+.scratch
+build
+website
+evaluation/results
+**/__pycache__
+**/.vs
+**/x64

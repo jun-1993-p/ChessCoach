@@ -1,0 +1,11 @@
+url: https://github.com/chrisbutner/ChessCoachData/releases/download/v1.0.0/Data.zip
+size: 389732354
+sha256: 46f0e0c9fdeeb73ee50846e357eeee6449d4669b592781220dd43a0d513e5731
+files:
+       373545 Commentary/tokenizer.model
+           71 Networks/chesscoach1_005600000/teacher/commentary/checkpoint
+    332742801 Networks/chesscoach1_005600000/teacher/commentary/weights.data-00000-of-00001
+        25673 Networks/chesscoach1_005600000/teacher/commentary/weights.index
+           71 Networks/chesscoach1_005600000/teacher/swa/checkpoint
+     93419630 Networks/chesscoach1_005600000/teacher/swa/weights.data-00000-of-00001
+        14235 Networks/chesscoach1_005600000/teacher/swa/weights.index

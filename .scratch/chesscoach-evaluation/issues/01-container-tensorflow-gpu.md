@@ -18,3 +18,5 @@
 2026-12-22: 완료했어요(커밋 `3497e42`). 추론은 GTX 950을 써요. 근거는 `evaluation/device-check.md`에 있어요.
 
 CPU에서는 `channels_first` 합성곱이 실패해서, 지금 구성으로는 CPU 대체 경로가 안 될 것으로 봐요. 03에서 GPU 메모리가 부족하면 먼저 대안을 정해야 해요.
+
+2026-12-22: RTX 2080 PC에서 다시 확인했어요. `GPU usable: True`, `inference device: GPU`예요.

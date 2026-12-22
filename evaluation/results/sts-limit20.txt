@@ -1,0 +1,29 @@
+Preparing network...
+Testing "STS"...
+
+Position, Target, Chosen, Score, Total, Nodes
+1kr5/3n4/q3p2p/p2n2p1/PppB1P2/5BP1/1P2Q2P/3R2K1 w - - 0 1, f5, f5, 10, 10, 33
+1n5k/3q3p/pp1p2pB/5r2/1PP1Qp2/P6P/6P1/2R3K1 w - - 0 1, c5, Bxf4, 0, 10, 0
+1n6/4bk1r/1p2rp2/pP2pN1p/K1P1N2P/8/P5R1/3R4 w - - 0 1, c5, c5, 10, 10, 33
+1nr5/1k5r/p3pqp1/3p4/1P1P1PP1/R4N2/3Q1PK1/R7 w - - 0 1, b5, b5, 10, 10, 33
+1q2r1k1/1b2bpp1/p2ppn1p/2p5/P3PP1B/2PB1RP1/2P1Q2P/2KR4 b - - 0 1, c4, c4, 10, 10, 128
+1q4k1/5p1p/p1rprnp1/3R4/N1P1P3/1P6/P5PP/3Q1R1K w - - 0 1, e5, Nc3, 3, 10, 0
+1qr1k2r/1p2bp2/pBn1p3/P2pPbpp/5P2/2P1QBPP/1P1N3R/R4K2 b k - 0 1, h4, h4, 10, 10, 65
+1r1b2k1/2r2ppp/p1qp4/3R1NPP/1pn1PQB1/8/PPP3R1/1K6 w - - 0 1, g6, Bd1, 0, 10, 0
+1r1qk1nr/p3ppbp/3p2p1/1pp5/2bPP3/4B1P1/2PQNPBP/R2R2K1 w k - 0 1, e5, Rxa7, 4, 10, 0
+1r1r2k1/p3n2p/b1nqpbp1/2pp4/1p3PP1/2PP1N2/PPN3BP/R1BRQ2K w - - 0 1, d4, d4, 10, 10, 33
+1r2n1rk/pP2q2p/P2p4/4pQ2/2P2p2/5B1P/3R1P1K/3R4 w - - 0 1, c5, c5, 10, 10, 33
+1r3bk1/7p/pp1q2p1/P1pPp3/2P3b1/4B3/1P1Q2BP/R6K w - - 0 1, b4, b4, 10, 10, 164
+1r3rk1/3n1pbp/1q1pp1p1/p1p5/2PnPP2/PPB1N1PP/6B1/1R1Q1RK1 b - - 0 1, a4, Qa7, 0, 10, 0
+1r3rk1/p5bp/6p1/q1pPppn1/7P/1B1PQ1P1/PB3P2/R4RK1 b - - 0 1, f4, f4, 10, 10, 97
+1r4k1/1rq2pp1/3b1nn1/pBpPp3/P1N4p/2PP1Q1P/6PB/2R2RK1 w - - 0 1, d4, Rce1, 4, 10, 0
+1r4k1/p1rqbp1p/b1p1p1p1/NpP1P3/3PB3/3Q2P1/P4P1P/3RR1K1 w - - 0 1, a4, h4, 5, 10, 0
+2r3k1/p2q1pp1/Pbrp3p/6n1/1BP1PpP1/R4P2/2QN2KP/1R6 b - - 0 1, h5, h5, 10, 10, 33
+1r6/2q2pk1/2n1p1pp/p1Pr4/P1RP4/1p1RQ2P/1N3PP1/7K b - - 0 1, e5, Qd8, 0, 10, 0
+1r6/R1nk1p2/1p4pp/pP1p1P2/P2P3P/5PN1/5K2/8 w - - 0 1, h5, Nf1, 7, 10, 0
+1rb3k1/2pn2pp/p2p4/4p3/1pP4q/1P1PBP1P/1PQ2P2/R3R1K1 w - - 0 1, c5, c5, 10, 10, 33
+
+Tested 20 positions in 15.1465 seconds.
+Nodes required: 0
+Score: 133 out of 200
+Rating: 2717

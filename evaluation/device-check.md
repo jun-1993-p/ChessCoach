@@ -2,7 +2,7 @@
 
 ## 결정
 
-**추론은 GPU(GTX 950)를 써요.** TensorFlow 2.5.0이 컨테이너에서 GPU를 인식하고, 행렬 곱과 `channels_first` 합성곱이 GPU에서 실제로 실행됐어요.
+**추론은 GPU(RTX 2080)를 써요.** TensorFlow 2.5.0이 컨테이너에서 GPU를 인식하고, 행렬 곱과 `channels_first` 합성곱이 GPU에서 실제로 실행됐어요.
 
 ## 다시 확인하는 명령
 
@@ -20,14 +20,17 @@ docker compose -f evaluation/compose.yaml run --rm --build device-check
 
 | 항목 | 값 |
 | --- | --- |
-| 호스트 | Windows 11, Docker Desktop (Engine 29.9.2, WSL2), 드라이버 560.94 |
-| CPU | Intel i7-4770 |
+| 호스트 | Windows 11, Docker Desktop (Engine 29.10.2, WSL2), 드라이버 621.47 |
+| CPU | Intel Xeon E5-2698 v3 (논리 프로세서 32개) |
+| 메모리 | 64GB (Docker에 할당된 양은 약 31GB) |
 | 컨테이너 | Ubuntu 20.04, Python 3.8.10, CUDA 11.2, cuDNN 8.1 |
 | TensorFlow | 2.5.0 |
-| GPU | GTX 950, compute capability 5.2 |
-| GPU 메모리 | 전체 2048MiB, 실행 직전 여유 1169MiB, TensorFlow 장치 1323MB |
+| GPU | RTX 2080, compute capability 7.5 |
+| GPU 메모리 | 전체 8192MiB, 실행 직전 여유 7254MiB, TensorFlow 장치 5913MB |
 
-GPU 메모리는 데스크톱과 나눠 써서 실행할 때마다 달라요. 신경망이 여기에 올라가는지는 가중치를 설치한 뒤에 확인해요.
+GPU 메모리는 데스크톱과 나눠 써서 실행할 때마다 달라요.
+
+처음에는 GTX 950(2GB) PC에서 확인했고, 그때의 출력은 커밋 `3497e42`에 남아 있어요.
 
 ## 확인 결과
 
@@ -61,4 +64,4 @@ docker compose -f evaluation/compose.yaml run --rm --build device-check-cpu
 
 출력은 `evaluation/results/device-check-cpu.txt`에 남아요. 원인은 `Could not load dynamic library`와 `failed call to cuInit` 줄에 있어요.
 
-2026-12-22에 이 PC에서 실행했을 때는 GPU를 넘기지 않아 `libcuda.so.1`을 불러오지 못했고, CPU 합성곱이 실패해 `inference device: none`과 종료 코드 1로 끝났어요.
+2026-12-22에 GTX 950 PC에서 실행했을 때는 GPU를 넘기지 않아 `libcuda.so.1`을 불러오지 못했고, CPU 합성곱이 실패해 `inference device: none`과 종료 코드 1로 끝났어요.

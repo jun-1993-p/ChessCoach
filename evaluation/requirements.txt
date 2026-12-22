@@ -35,6 +35,7 @@ tensorboard==2.14.0
 tensorboard-data-server==0.7.2
 tensorflow-estimator==2.5.0
 termcolor==1.1.0
+toml==0.10.2
 typing-extensions==3.7.4.3
 urllib3==2.2.3
 Werkzeug==3.0.6

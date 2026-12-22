@@ -1,0 +1,12 @@
+search_threads=1 search_parallelism=128 Hash=4096 movetime=10000: nps mean 6902 [5031, 4405, 11272], GPU memory 3439 MiB
+search_threads=1 search_parallelism=256 Hash=4096 movetime=10000: nps mean 7992 [5769, 4972, 13237], GPU memory 3467 MiB
+search_threads=1 search_parallelism=512 Hash=4096 movetime=10000: nps mean 8248 [6213, 4476, 14057], GPU memory 5512 MiB
+search_threads=2 search_parallelism=128 Hash=4096 movetime=10000: nps mean 7875 [5486, 4379, 13761], GPU memory 3468 MiB
+search_threads=2 search_parallelism=256 Hash=4096 movetime=10000: nps mean 8507 [6195, 4796, 14531], GPU memory 3454 MiB
+search_threads=2 search_parallelism=512 Hash=4096 movetime=10000: nps mean 8637 [6799, 3737, 15377], GPU memory 7315 MiB
+search_threads=4 search_parallelism=128 Hash=4096 movetime=10000: nps mean 7515 [5766, 3916, 12864], GPU memory 5487 MiB
+search_threads=4 search_parallelism=256 Hash=4096 movetime=10000: nps mean 7883 [6476, 3914, 13261], GPU memory 5487 MiB
+search_threads=4 search_parallelism=512 Hash=4096 movetime=10000: nps mean 5881 [5923, 2434, 9287], GPU memory 5500 MiB
+search_threads=2 search_parallelism=256 Hash=1024 movetime=10000: nps mean 8700 [6264, 4701, 15137], GPU memory 5480 MiB
+search_threads=2 search_parallelism=256 Hash=4096 movetime=10000: nps mean 8389 [6275, 4784, 14108], GPU memory 3447 MiB
+search_threads=2 search_parallelism=256 Hash=8192 movetime=10000: nps mean 8468 [6201, 4521, 14683], GPU memory 5496 MiB
