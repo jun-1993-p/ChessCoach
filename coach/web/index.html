@@ -12,15 +12,15 @@
 <header><h1>체스 코치</h1><button id="again" type="button" hidden>다른 대국 넣기</button></header>
 <main>
 <form id="start">
-  <label for="pgn">끝난 대국의 PGN을 붙여 넣어 주세요</label>
-  <textarea id="pgn" rows="12" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6 …"></textarea>
+  <label for="source">끝난 대국의 lichess 링크나 PGN, 또는 국면의 FEN을 넣어 주세요</label>
+  <textarea id="source" rows="8" spellcheck="false" placeholder="https://lichess.org/…"></textarea>
   <fieldset>
-    <legend>내 색</legend>
-    <label><input type="radio" name="color" value="white" checked> 백</label>
+    <legend>내 색 <small>(링크가 /white나 /black으로 끝나거나 FEN이면 고르지 않아도 돼요)</small></legend>
+    <label><input type="radio" name="color" value="white"> 백</label>
     <label><input type="radio" name="color" value="black"> 흑</label>
   </fieldset>
   <p id="error" role="alert"></p>
-  <button class="primary">복기 시작</button>
+  <button class="primary" id="begin">복기 시작</button>
 </form>
 <section id="review" hidden aria-label="복기">
   <div class="side"><h2>수 목록</h2><ol id="moves"></ol></div>

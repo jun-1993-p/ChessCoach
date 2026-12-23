@@ -35,12 +35,12 @@ def test_다른_pc의_주소로는_접속할_수_없어요(coach: Client) -> Non
 
 @pytest.mark.parametrize("headers", [{"Host": "evil.example"}, {"Origin": "https://evil.example"}])
 def test_다른_웹사이트가_보낸_요청은_거절해요(coach: Client, headers: dict[str, str]) -> None:
-    body = json.dumps({"pgn": "1. e4"}).encode()
+    body = json.dumps({"source": "1. e4"}).encode()
 
     assert coach.request("POST", "/api/games", body, headers).status == 403
 
 
-@pytest.mark.parametrize("body", [b"", b"{", b"[]", b'{"pgn": 1}', b"\xff"])
+@pytest.mark.parametrize("body", [b"", b"{", b"[]", b'{"source": 1}', b"\xff"])
 def test_모양이_잘못된_요청은_400이에요(coach: Client, body: bytes) -> None:
     assert coach.request("POST", "/api/games", body).status == 400
 

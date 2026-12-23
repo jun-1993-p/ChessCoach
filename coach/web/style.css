@@ -13,6 +13,8 @@ form > label { font-weight: 700; }
 textarea { width: 100%; padding: 10px; border: 1px solid #8d9585; border-radius: 6px; font: 15px/1.5 Consolas, monospace; }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 18px; }
 legend { font-weight: 700; padding: 0; }
+legend small { font-weight: 400; }
+button:disabled { opacity: .6; cursor: wait; }
 form .primary { justify-self: start; }
 #error { color: #a32b22; font-weight: 700; margin: 0; }
 #error:empty { display: none; }

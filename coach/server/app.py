@@ -7,7 +7,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from server.games import BadGame, read_pgn
+from server.games import BadGame
+from server.lichess import LichessUnavailable
+from server.sources import open_game
 
 HOST = "127.0.0.1"
 MAX_BODY = 1_000_000
@@ -27,12 +29,14 @@ class BadRequest(Exception):
 
 
 class Server(ThreadingHTTPServer):
+    lichess: str
     daemon_threads = True
     # Windows에서는 이 값이 켜져 있으면 이미 쓰는 포트를 다른 서버가 또 열 수 있어요.
     allow_reuse_address = sys.platform != "win32"
 
 
 class Handler(BaseHTTPRequestHandler):
+    server: Server
     timeout = 10
 
     def do_GET(self) -> None:
@@ -51,12 +55,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path != "/api/games":
                 raise BadRequest(404, "없는 주소예요.")
-            pgn = self._read_json().get("pgn")
-            if not isinstance(pgn, str):
-                raise BadRequest(400, "요청에 PGN이 없어요.")
-            self._send_json(200, asdict(read_pgn(pgn)))
+            source = self._read_json().get("source")
+            if not isinstance(source, str):
+                raise BadRequest(400, "요청에 대국이 없어요.")
+            self._send_json(200, asdict(open_game(source, self.server.lichess)))
         except BadGame as error:
             self._send_json(400, {"error": str(error)})
+        except LichessUnavailable as error:
+            self._send_json(502, {"error": str(error)})
         except BadRequest as error:
             self._send_json(error.status, {"error": str(error)})
 
@@ -99,5 +105,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-def create_server(port: int) -> Server:
-    return Server((HOST, port), Handler)
+def create_server(port: int, lichess: str = "https://lichess.org") -> Server:
+    server = Server((HOST, port), Handler)
+    server.lichess = lichess
+    return server

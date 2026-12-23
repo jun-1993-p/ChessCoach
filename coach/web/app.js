@@ -71,6 +71,11 @@ function listMoves() {
   });
 }
 
+function clockText(seconds) {
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
 function go(target) {
   ply = Math.max(0, Math.min(game.moves.length, target));
   const move = game.moves[ply - 1];
@@ -83,9 +88,9 @@ function go(target) {
     const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
     if (offset < 0 || offset > list.clientHeight - 40) list.scrollTop += offset - list.clientHeight / 2;
   } else list.scrollTop = 0;
-  if (!move) { $("#now").textContent = "시작 국면이에요."; return; }
+  if (!move) { $("#now").textContent = game.moves.length ? "시작 국면이에요." : `${game.start.split(" ")[1] === "w" ? "백" : "흑"}이 둘 차례예요.`; return; }
   const { number, white } = numbering(ply - 1);
-  $("#now").textContent = `${number}수째 ${white ? "백" : "흑"}: ${move.san}`;
+  $("#now").textContent = `${number}수째 ${white ? "백" : "흑"}: ${move.san}` + (move.clock === null ? "" : ` · 남은 시간 ${clockText(move.clock)}`);
 }
 
 function show(reviewing) {
@@ -97,26 +102,34 @@ function show(reviewing) {
 $("#start").onsubmit = async (event) => {
   event.preventDefault();
   $("#error").textContent = "";
+  const chosen = new FormData(event.target).get("color");
+  $("#begin").disabled = true;
   try {
     const reply = await fetch("/api/games", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pgn: $("#pgn").value }),
+      body: JSON.stringify({ source: $("#source").value }),
     });
     const value = await reply.json();
     if (!reply.ok) { $("#error").textContent = value.error; return; }
+    if (!chosen && !value.color) {
+      $("#error").textContent = "이 대국에서 내 색을 알 수 없어요. 백이나 흑을 골라 주세요.";
+      return;
+    }
     game = value;
   } catch {
     $("#error").textContent = "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.";
     return;
+  } finally {
+    $("#begin").disabled = false;
   }
-  flipped = new FormData(event.target).get("color") === "black";
+  flipped = (chosen ?? game.color) === "black";
   show(true);
   listMoves();
   go(0);
 };
 
-$("#again").onclick = () => { show(false); $("#pgn").focus(); };
+$("#again").onclick = () => { $("#start").reset(); show(false); $("#source").focus(); };
 $("#flip").onclick = () => { flipped = !flipped; go(ply); };
 for (const button of document.querySelectorAll("[data-go]")) {
   button.onclick = () => go({ first: 0, back: ply - 1, next: ply + 1, last: game.moves.length }[button.dataset.go]);

@@ -28,6 +28,6 @@ class Client:
         finally:
             connection.close()
 
-    def add_game(self, pgn: str) -> Response:
-        body = json.dumps({"pgn": pgn}).encode()
+    def add_game(self, source: str) -> Response:
+        body = json.dumps({"source": source}).encode()
         return self.request("POST", "/api/games", body, {"Content-Type": "application/json"})

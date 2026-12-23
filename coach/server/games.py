@@ -1,4 +1,4 @@
-"""붙여 넣은 기보를 수마다 국면이 붙은 대국으로 바꿔요."""
+"""기보나 국면을 수마다 국면이 붙은 대국으로 바꿔요. 대국자의 아이디는 읽지 않아요."""
 
 import io
 import logging
@@ -28,20 +28,42 @@ class Move:
     san: str
     uci: str
     fen: str
+    clock: float | None
+    """둔 뒤에 남은 시간(초)이에요."""
+
+
+@dataclass(frozen=True)
+class TimeControl:
+    initial: int
+    increment: int
 
 
 @dataclass(frozen=True)
 class Game:
     start: str
     moves: list[Move]
+    color: str | None
+    """입력에서 알아낸 내 색이에요. 모르면 None이에요."""
+    time: TimeControl | None
+
+
+def read_fen(text: str) -> Game:
+    try:
+        board = chess.Board(text)
+    except ValueError:
+        raise BadGame("FEN을 읽을 수 없어요. 다시 확인해 주세요.") from None
+    if not board.is_valid():
+        raise BadGame("이 FEN은 둘 수 있는 국면이 아니에요.")
+    return Game(board.fen(), [], "white" if board.turn == chess.WHITE else "black", None)
 
 
 def read_pgn(text: str) -> Game:
     text = text.lstrip("\ufeff").replace("\r\n", "\n")
-    if not text.strip():
-        raise BadGame("PGN이 비어 있어요. 대국의 PGN을 붙여 넣어 주세요.")
     sans = _main_line(text)
-    headers = chess.pgn.read_headers(io.StringIO(text)) or chess.pgn.Headers()
+    game = chess.pgn.read_game(io.StringIO(text))
+    headers = game.headers if game else chess.pgn.Headers()
+    if re.search(r'^\s*\[\s*Result\s+"\*"\s*\]', text, re.MULTILINE):
+        raise BadGame("아직 끝나지 않은 대국은 넣을 수 없어요. 대국이 끝난 뒤에 다시 넣어 주세요.")
     if headers.get("Variant", "Standard").lower() not in ("standard", "from position"):
         raise BadGame("일반 체스 대국만 넣을 수 있어요.")
     try:
@@ -50,12 +72,13 @@ def read_pgn(text: str) -> Game:
         raise BadGame("PGN의 시작 국면(FEN)이 잘못됐어요.") from None
     if not board.is_valid():
         raise BadGame("PGN의 시작 국면(FEN)이 잘못됐어요.")
-    if not sans:
+    if not sans or game is None:
         raise BadGame("PGN에 수가 없어요.")
 
     start = board.fen()
     moves = []
-    for written in sans:
+    nodes = list(game.mainline())
+    for index, written in enumerate(sans):
         try:
             move = board.parse_san(written)
         except ValueError:
@@ -63,8 +86,14 @@ def read_pgn(text: str) -> Game:
             raise BadGame(f"{board.fullmove_number}수째 {side}의 '{written}'은(는) 둘 수 없는 수예요.") from None
         san = board.san(move)
         board.push(move)
-        moves.append(Move(san, move.uci(), board.fen()))
-    return Game(start, moves)
+        clock = nodes[index].clock() if index < len(nodes) else None
+        moves.append(Move(san, move.uci(), board.fen(), clock))
+    return Game(start, moves, None, _time_control(headers.get("TimeControl", "")))
+
+
+def _time_control(text: str) -> TimeControl | None:
+    match = re.fullmatch(r"(\d+)(?:\+(\d+))?", text)
+    return TimeControl(int(match[1]), int(match[2] or 0)) if match else None
 
 
 def _main_line(text: str) -> list[str]:
