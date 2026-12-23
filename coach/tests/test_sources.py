@@ -91,7 +91,7 @@ def test_fen은_국면_하나로_열려요(coach: Client) -> None:
 
     game = coach.add_game(f" {fen}\n").json
 
-    assert game == {"start": fen, "moves": [], "color": "white", "time": None}
+    assert game == {"id": game["id"], "start": fen, "moves": [], "color": "white", "time": None}
 
 
 @pytest.mark.parametrize(

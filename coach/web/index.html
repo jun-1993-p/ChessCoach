@@ -23,6 +23,16 @@
   <button class="primary" id="begin">복기 시작</button>
 </form>
 <section id="review" hidden aria-label="복기">
+  <div id="analysis" hidden>
+    <h2>내 승률 <small><span class="mistake">●</span> 실수</small></h2>
+    <div id="graph"><p id="tip" hidden></p></div>
+    <div class="progress">
+      <progress id="progress"></progress>
+      <span id="status" role="status"></span>
+      <button type="button" id="stop">멈추기</button>
+      <button type="button" id="retry">다시 분석</button>
+    </div>
+  </div>
   <div class="side"><h2>수 목록</h2><ol id="moves"></ol></div>
   <div class="center">
     <div id="board"></div>

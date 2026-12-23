@@ -2,12 +2,14 @@ import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from http.server import HTTPServer
+from pathlib import Path
 
 import pytest
 
 from server.app import create_server
+from server.engine import Engine
 from tests.client import Client
-from tests.fakes import FakeLichess
+from tests.fakes import FakeEngine, FakeLichess
 
 
 @contextmanager
@@ -30,8 +32,13 @@ def lichess() -> Iterator[FakeLichess]:
 
 
 @pytest.fixture
-def coach(lichess: FakeLichess) -> Iterator[Client]:
+def engine(tmp_path: Path) -> FakeEngine:
+    return FakeEngine(tmp_path)
+
+
+@pytest.fixture
+def coach(lichess: FakeLichess, engine: FakeEngine) -> Iterator[Client]:
     """실제 HTTP로 이야기하는 코치 서버예요. 비어 있는 포트를 써요."""
-    server = create_server(port=0, lichess=lichess.url)
+    server = create_server(port=0, lichess=lichess.url, engine=Engine(engine.command, timeout=5, processes=2))
     with running(server):
         yield Client(server.server_address[1])

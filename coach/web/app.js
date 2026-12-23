@@ -5,6 +5,9 @@ const SVG = "http://www.w3.org/2000/svg";
 let game = null;
 let ply = 0; // 지금까지 둔 수의 개수예요. 0이면 시작 국면이에요.
 let flipped = false;
+let color = null; // 내 색이에요. 그래프와 실수는 이 색을 기준으로 해요.
+let analysis = null;
+let hovered = null; // 그래프에서 마우스가 가리키는 수예요.
 
 function make(name, attributes, text) {
   const node = document.createElementNS(SVG, name);
@@ -48,6 +51,12 @@ function numbering(index) {
   return { number: Number(number) + Math.floor(half / 2), white: half % 2 === 0 };
 }
 
+/** `target`수째에 둔 수를 "3수째 백 Nf3"처럼 불러요. */
+function moveName(target) {
+  const { number, white } = numbering(target - 1);
+  return `${number}수째 ${white ? "백" : "흑"} ${game.moves[target - 1].san}`;
+}
+
 function listMoves() {
   const list = $("#moves");
   list.replaceChildren();
@@ -65,7 +74,6 @@ function listMoves() {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = move.san;
-    button.setAttribute("aria-label", `${number}수째 ${white ? "백" : "흑"} ${move.san}`);
     button.onclick = () => go(index + 1);
     row.append(button);
   });
@@ -79,6 +87,7 @@ function clockText(seconds) {
 function go(target) {
   ply = Math.max(0, Math.min(game.moves.length, target));
   const move = game.moves[ply - 1];
+  drawGraph();
   drawBoard(move ? move.fen : game.start, move?.uci);
   const buttons = $("#moves").querySelectorAll("button");
   buttons.forEach((button, index) => button.toggleAttribute("aria-current", index === ply - 1));
@@ -89,8 +98,116 @@ function go(target) {
     if (offset < 0 || offset > list.clientHeight - 40) list.scrollTop += offset - list.clientHeight / 2;
   } else list.scrollTop = 0;
   if (!move) { $("#now").textContent = game.moves.length ? "시작 국면이에요." : `${game.start.split(" ")[1] === "w" ? "백" : "흑"}이 둘 차례예요.`; return; }
-  const { number, white } = numbering(ply - 1);
-  $("#now").textContent = `${number}수째 ${white ? "백" : "흑"}: ${move.san}` + (move.clock === null ? "" : ` · 남은 시간 ${clockText(move.clock)}`);
+  $("#now").textContent = moveName(ply) + (move.clock === null ? "" : ` · 남은 시간 ${clockText(move.clock)}`);
+}
+
+function mistakeAt(target) {
+  return analysis?.mistakes.find((mistake) => mistake.ply === target);
+}
+
+function graphScale() {
+  const [left, right, top, bottom] = [44, 10, 10, 10];
+  const { clientWidth: width, clientHeight: height } = $("#graph");
+  return {
+    width, height, left, right,
+    x: (target) => left + (target / game.moves.length) * (width - left - right),
+    y: (win) => top + (1 - win / 100) * (height - top - bottom),
+  };
+}
+
+function drawGraph() {
+  if (!game || !analysis) return;
+  const { width, height, left, right, x, y } = graphScale();
+  const svg = make("svg", { width, height, role: "img", "aria-label": "수마다의 내 승률 그래프예요. 수 목록에서도 실수를 볼 수 있어요." });
+  for (const win of [0, 50, 100]) {
+    svg.append(make("line", { x1: left, x2: width - right, y1: y(win), y2: y(win), class: "grid" }));
+    svg.append(make("text", { x: left - 6, y: y(win) + 4 }, `${win}%`));
+  }
+  const upright = (target, name) => svg.append(make("line", { x1: x(target), x2: x(target), y1: y(100), y2: y(0), class: name }));
+  upright(ply, "now");
+  if (hovered !== null) upright(hovered, "hover");
+  // 아직 분석하지 않은 국면에서는 선을 끊어요.
+  let path = "";
+  analysis.win.forEach((win, target) => {
+    if (win === null) return;
+    path += `${target > 0 && analysis.win[target - 1] !== null ? "L" : "M"}${x(target)} ${y(win)}`;
+  });
+  svg.append(make("path", { d: path, class: "line" }));
+  for (const { ply: target } of analysis.mistakes) svg.append(make("circle", { cx: x(target), cy: y(analysis.win[target]), r: 6, class: "mistakes" }));
+  if (analysis.win[ply] !== null && !mistakeAt(ply)) svg.append(make("circle", { cx: x(ply), cy: y(analysis.win[ply]), r: 4, class: "point" }));
+  $("#graph svg")?.remove();
+  $("#graph").prepend(svg);
+
+  const tip = $("#tip");
+  tip.hidden = hovered === null;
+  if (hovered === null) return;
+  const win = analysis.win[hovered];
+  const mistake = mistakeAt(hovered);
+  tip.textContent = [
+    hovered ? moveName(hovered) : "시작 국면",
+    win === null ? "아직 분석하지 않았어요" : `내 승률 ${win}%`,
+    ...(mistake ? [`실수 −${mistake.drop}%p`] : []),
+  ].join(" · ");
+  tip.style.left = `${Math.max(0, Math.min(width - tip.offsetWidth, x(hovered) + 8))}px`;
+}
+
+function markMistakes() {
+  $("#moves").querySelectorAll("button").forEach((button, index) => {
+    const mistake = mistakeAt(index + 1);
+    button.classList.toggle("mistake", Boolean(mistake));
+    button.setAttribute("aria-label", moveName(index + 1) + (mistake ? `, 실수, 승률 ${mistake.drop}%p 하락` : ""));
+  });
+}
+
+function duration(seconds) {
+  const whole = Math.round(seconds);
+  return whole < 60 ? `${whole}초` : `${Math.floor(whole / 60)}분 ${whole % 60}초`;
+}
+
+function showAnalysis(value) {
+  analysis = value;
+  const { state, done, total, mistakes, seconds, engine } = value;
+  const running = state === "running";
+  const found = mistakes.length ? `실수 ${mistakes.length}개를 찾았어요.` : "실수가 없어요.";
+  $("#progress").hidden = !running;
+  $("#progress").max = total;
+  $("#progress").value = done;
+  $("#stop").hidden = !running;
+  $("#retry").hidden = state === "done" || running;
+  $("#status").textContent = {
+    running: `분석하는 중이에요 (${done}/${total})`,
+    done: `${found} 분석하는 데 ${duration(seconds)} 걸렸어요 (${engine}).`,
+    stopped: `분석을 멈췄어요 (${done}/${total}).`,
+    failed: value.error,
+  }[state];
+  drawGraph();
+  markMistakes();
+}
+
+async function askAnalysis(method, body) {
+  const total = game.moves.length + 1;
+  let value;
+  try {
+    const reply = await fetch(`/api/games/${game.id}/analysis`, { method, body: body && JSON.stringify(body) });
+    value = await reply.json();
+  } catch {
+    value = { error: "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요." };
+  }
+  // 요청이 실패해도 지금까지 그린 그래프는 남겨 둬요.
+  return value.state ? value : { win: Array(total).fill(null), mistakes: [], done: 0, total, ...analysis, state: "failed", error: value.error };
+}
+
+async function analyse() {
+  const current = game;
+  analysis = null;
+  $("#analysis").hidden = false;
+  let value = await askAnalysis("POST", { color });
+  while (game === current) {
+    showAnalysis(value);
+    if (value.state !== "running") return;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    if (game === current) value = await askAnalysis("GET");
+  }
 }
 
 function show(reviewing) {
@@ -123,13 +240,32 @@ $("#start").onsubmit = async (event) => {
   } finally {
     $("#begin").disabled = false;
   }
-  flipped = (chosen ?? game.color) === "black";
+  color = chosen ?? game.color;
+  flipped = color === "black";
+  analysis = null;
+  hovered = null;
+  $("#analysis").hidden = true;
   show(true);
   listMoves();
+  markMistakes();
   go(0);
+  if (game.moves.length) analyse();
 };
 
-$("#again").onclick = () => { $("#start").reset(); show(false); $("#source").focus(); };
+$("#stop").onclick = () => askAnalysis("DELETE");
+$("#retry").onclick = analyse;
+$("#graph").onpointermove = (event) => {
+  const { x } = graphScale();
+  const place = event.clientX - $("#graph").getBoundingClientRect().left;
+  const target = Math.round((place - x(0)) / (x(1) - x(0)));
+  hovered = Math.max(0, Math.min(game.moves.length, target));
+  drawGraph();
+};
+$("#graph").onpointerleave = () => { hovered = null; drawGraph(); };
+$("#graph").onclick = () => { if (hovered !== null) go(hovered); };
+new ResizeObserver(() => { if (game) drawGraph(); }).observe($("#graph"));
+
+$("#again").onclick = () => { if (analysis?.state === "running") askAnalysis("DELETE"); game = null; $("#start").reset(); show(false); $("#source").focus(); };
 $("#flip").onclick = () => { flipped = !flipped; go(ply); };
 for (const button of document.querySelectorAll("[data-go]")) {
   button.onclick = () => go({ first: 0, back: ply - 1, next: ply + 1, last: game.moves.length }[button.dataset.go]);

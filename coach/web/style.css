@@ -19,10 +19,27 @@ form .primary { justify-self: start; }
 #error { color: #a32b22; font-weight: 700; margin: 0; }
 #error:empty { display: none; }
 #review { display: grid; grid-template-columns: 200px minmax(0, 600px); gap: 24px; }
+#analysis { grid-column: 1 / -1; min-width: 0; }
+#analysis small { font-weight: 400; margin-left: 8px; }
+.mistake { color: #a32b22; }
+#graph { position: relative; height: 150px; cursor: pointer; }
+#graph svg { display: block; }
+#graph text { font-size: 12px; fill: #5b6354; text-anchor: end; }
+#graph .grid { stroke: #cdd3c4; }
+#graph .line { fill: none; stroke: #2c6239; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#graph .point { fill: #2c6239; }
+#graph .now { stroke: #20251e; }
+#graph .hover { stroke: #8d9585; stroke-dasharray: 3 3; }
+#graph .mistakes { fill: #a32b22; stroke: #f3f4f0; stroke-width: 2; }
+#tip { position: absolute; top: 0; margin: 0; padding: 2px 8px; border-radius: 4px; background: #20251e; color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 40px; }
 #moves { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow: auto; }
 #moves li { display: grid; grid-template-columns: 34px 1fr 1fr; align-items: center; }
 #moves button { border: 0; background: none; padding: 3px 6px; text-align: left; }
 #moves button[aria-current] { background: #2c6239; color: #fff; }
+#moves button.mistake { color: #a32b22; font-weight: 700; }
+#moves button.mistake::after { content: "?"; }
+#moves button.mistake[aria-current] { background: #a32b22; color: #fff; }
 #board svg { display: block; width: 100%; }
 #board .light { fill: #e9ecdc; }
 #board .dark { fill: #7f9a78; }
