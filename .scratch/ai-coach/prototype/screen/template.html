@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- 시제품(PROTOTYPE): 버릴 코드예요. 복기 화면의 구성 세 가지를 ?v=A, B, C로 바꿔 봐요. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시제품: 복기 화면</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#20251e;font:16px/1.65 "Malgun Gothic",sans-serif;padding-bottom:80px}
+button{font:inherit;color:inherit;background:#fff;border:1px solid #a3aa9b;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #1f5fbf}
+button.go{background:#2c6239;border-color:#2c6239;color:#fff}button.on{background:#dfe8d8;border-color:#2c6239}
+svg{display:block;width:100%}h2,h3,p{margin:0 0 10px}h2{font-size:21px}h3{font-size:16px}
+.bad{color:#b0352a}.good{color:#1f5fbf}small{color:#596052}
+.opts{display:grid;gap:8px;margin:10px 0}.opts button{text-align:left}
+input[type=text]{font:inherit;width:100%;padding:7px;border:1px solid #a3aa9b;border-radius:6px}
+.mv{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 10px}.mv button{padding:3px 9px}
+.sum{font-weight:700;font-size:18px}
+.book{border-top:1px solid #c6ccbf;padding-top:10px;margin-top:14px;color:#596052}
+.fb{border-top:1px solid #c6ccbf;padding-top:10px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+/* A: 판과 설명을 나란히 */
+.A{max-width:1120px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(300px,480px) minmax(300px,1fr);gap:26px}
+.A .top{grid-column:1/-1}
+/* B: 한 단계씩 */
+.B{max-width:520px;margin:auto;padding:16px}.B .card{background:#fff;border-radius:10px;padding:18px;margin-top:12px}
+.B .prog{height:6px;background:#d5dacf;border-radius:3px;margin-bottom:12px}.B .prog i{display:block;height:6px;background:#2c6239;border-radius:3px}
+/* C: 판 위에서 */
+.C{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:150px minmax(320px,600px) minmax(230px,1fr);gap:20px}
+.C .list{max-height:640px;overflow:auto;font-size:14px}.C .list button{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 6px}
+.C .list .m{color:#b0352a;font-weight:700}.C .list .on{background:#dfe8d8}
+.C .say{border-left:4px solid #c6ccbf;border-radius:0;background:none;border-width:0 0 0 4px;display:block;text-align:left;width:100%;padding:8px 12px;margin-bottom:8px}.C .say.on{border-color:#2c6239;background:#e6ecdf}
+@media(max-width:820px){.A,.C{grid-template-columns:1fr}.C .list{max-height:120px;order:3}}
+#sw{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#16181f;color:#fff;border-radius:30px;padding:6px 10px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+#sw button{background:#343947;color:#fff;border:0}
+</style></head><body><div id="app"></div><div id="sw"><button data-s="-1" aria-label="이전 화면">◀</button><span></span><button data-s="1" aria-label="다음 화면">▶</button></div>
+<script>
+const D=/*DATA*/;
+const NM={A:'나란히 보기',B:'한 단계씩',C:'판 위에서 보기'};
+let v=new URLSearchParams(location.search).get('v')||'A';if(!NM[v])v='A';
+let k=0,S=[{},{}],view={line:null,step:0,sec:null},other=null;
+const $=q=>document.querySelector(q),m=()=>D.m[k],s=()=>S[k];
+const G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
+function pcs(f){const o={};f.split(' ')[0].split('/').forEach((r,i)=>{let c=0;for(const h of r)if(+h)c+=+h;else o['abcdefgh'[c++]+(8-i)]=h});return o}
+function board(f,ar=[],sq=[]){const X=q=>q.charCodeAt(0)-97,Y=q=>8-q[1];
+ let h='<svg viewBox="0 0 8.35 8.35" role="img" aria-label="체스판"><defs><marker id="a" markerWidth="3" markerHeight="3" refX="1.6" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3z" fill="context-stroke"/></marker></defs><g transform="translate(.35 0)">';
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${(x+y)%2?'#7f9a78':'#e9ecdc'}"/>`;
+ for(const[q,c]of sq)h+=`<rect x="${X(q)}" y="${Y(q)}" width="1" height="1" fill="${c}" opacity=".55"/>`;
+ for(const[q,p]of Object.entries(pcs(f))){const w=p<'a';h+=`<text transform="translate(${X(q)+.5} ${Y(q)+.8}) scale(.01)" font-size="84" text-anchor="middle" font-family="Segoe UI Symbol" paint-order="stroke" stroke-linejoin="round" fill="${w?'#fff':'#111'}" stroke="${w?'#111':'none'}" stroke-width="${w?7:0}">${G[p.toLowerCase()]}\uFE0E</text>`}
+ for(const[u,c]of ar){const x=X(u),y=Y(u),a=X(u.slice(2)),b=Y(u.slice(2)),l=Math.hypot(a-x,b-y),t=(l-.2)/l;h+=`<line x1="${x+.5}" y1="${y+.5}" x2="${x+.5+(a-x)*t}" y2="${y+.5+(b-y)*t}" stroke="${c}" stroke-width=".13" opacity=".85" marker-end="url(#a)"/>`}
+ h+='</g>';for(let i=0;i<8;i++)h+=`<text x=".17" y="${i+.6}" font-size=".25" text-anchor="middle">${8-i}</text><text x="${i+.85}" y="8.28" font-size=".25" text-anchor="middle">${'abcdefgh'[i]}</text>`;
+ return h+'</svg>'}
+const R='#b0352a',U='#1f5fbf';
+function bd(){if(other!==null){const g=D.g[other];return board(g.fen,[[g.uci,'#c79a1b']])}
+ const d=m();if(view.line){const L=d[view.line],i=view.step;return board(i?L[i-1].fen:d.fen,i?[[L[i-1].uci,view.line==='mine'?R:U]]:[])}
+ if(view.sec&&s().done){const z=d.say[view.sec];return board(d.fen,z.ar,z.sq)}
+ return board(d.fen,s().done?[[d.played,R],[d.best,U]]:[[d.played,R]])}
+const mvs=n=>`<div class="mv">${m()[n].map((x,i)=>`<button data-l="${n}" data-i="${i+1}" class="${view.line===n&&view.step===i+1?'on':''}">${x.san}</button>`).join('')}</div>`;
+const ask=()=>`<h2>${m().no}수째, ${m().playedKo}</h2><p>이 수로 무엇을 노렸나요?</p><div class="opts">${[...m().intents,'둘 만한 수를 못 찾았어요','기억 안 나요'].map(x=>`<button data-a="${x}">${x}</button>`).join('')}</div>
+ <input type="text" id="own" aria-label="직접 쓰기" placeholder="직접 쓰고 Enter를 눌러요"><p style="margin-top:10px"><label><input type="checkbox" id="tm" ${s().tm?'checked':''}> 시간이 부족했어요</label> &nbsp; <label><input type="checkbox" id="slip" ${s().slip?'checked':''}> 잘못 눌렀어요</label></p><button data-a="">건너뛰기</button>`;
+function think(){const t=s();if(t.slip||t.tm)return t.tm&&!t.slip?`<b>다음에 빨리 알아볼 신호</b><br>${m().signal}`:'';if(!t.a||t.a==='기억 안 나요')return'';if(t.a.startsWith('둘 만한'))return`<b>먼저 살펴볼 것</b><br>${m().first}`;return`<b>내 생각: ${t.a.replace(/[<&]/g,'')}</b><br>${m().think[t.a]||'직접 쓴 답에 대한 설명은 LLM이 쓸 자리예요.'}`}
+const why=()=>`<p><b>왜 놓쳤나요?</b> <small>선택</small></p><div class="fb" style="border:0;margin:0 0 10px;padding:0">${['떠올리지 못했어요','떠올렸지만 안 된다고 판단했어요','상대의 위협을 못 봤어요','이유를 몰랐어요'].map(x=>`<button data-w="${x}" class="${s().w===x?'on':''}">${x}</button>`).join('')}</div>`;
+const fb=()=>`<div class="fb"><button data-f="ok" class="${s().f==='ok'?'on':''}">이해됐어요</button><button data-f="bad" class="${s().f==='bad'?'on':''}">이 설명이 이상해요</button>${s().f==='bad'?['사실이 틀렸어요','주된 이유가 달라요','말이 어려워요','궁금한 것에 답이 없어요'].map(x=>`<button data-r="${x}" class="${s().r===x?'on':''}">${x}</button>`).join(''):''}</div>`;
+const book='<div class="book"><b>교본</b>: 개념이 같은 교본 요약과 비슷한 퍼즐이 들어갈 자리예요.</div>';
+const wr=()=>`<small>내 승률 ${m().wb}% → ${m().wa}%</small>`;
+const nxt=()=>k<1?'<button class="go" data-k="1">다음 실수</button>':'<button data-k="0">첫 실수로</button>';
+function graph(){const n=D.g.length;return`<svg viewBox="0 0 ${n} 22" preserveAspectRatio="none" style="height:70px;background:#fff" role="img" aria-label="승률 그래프"><line x1="0" x2="${n}" y1="11" y2="11" stroke="#c6ccbf" stroke-width=".2"/><polyline fill="none" stroke="#2c6239" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${D.g.map((g,i)=>`${i+.5},${21-g.w/5}`).join(' ')}"/>${D.m.map((x,i)=>`<rect data-k="${i}" x="${x.ply-1}" y="0" width="1" height="22" fill="${R}" opacity="${i===k?.75:.3}" style="cursor:pointer"/>`).join('')}</svg>`}
+const oth=()=>`<h2>${D.g[other].label}</h2><p>누른 수의 설명을 요청하는 자리예요. 상대의 수도 물어볼 수 있어요.</p><button data-k="${k}">실수로 돌아가기</button>`;
+const V={
+A(){const d=m();return`<div class="A"><div class="top"><b>내 승률</b> <small>빨간 줄은 자세히 볼 실수예요</small>${graph()}</div><div>${bd()}</div><div>${s().done?`<h2>${d.no}수째: <span class="bad">${d.playedKo}</span> 대신 <span class="good">${d.bestKo}</span></h2><p class="sum">${d.sum}</p>${wr()}<p>${think()}</p><h3>놓친 것</h3><p>${d.say.missed.t}</p><h3>최선의 수가 하는 일</h3><p>${d.say.does.t}</p><h3 class="bad">내 수 다음</h3>${mvs('mine')}<h3 class="good">최선의 수 다음</h3>${mvs('good')}${why()}${book}${fb()}<p style="margin-top:14px">${nxt()}</p>`:ask()}</div></div>`},
+B(){const d=m(),p=s().p||0,T=[()=>ask(),()=>`<p class="sum">${d.sum}</p>${wr()}<p>${think()}</p>${why()}`,()=>`<h2 class="bad">놓친 것</h2><p>${d.say.missed.t}</p>${mvs('mine')}`,()=>`<h2 class="good">최선의 수가 하는 일</h2><p>${d.say.does.t}</p>${mvs('good')}`,()=>`<h2>정리</h2><p>${d.signal}</p>${book}${fb()}`];
+ return`<div class="B"><div class="prog"><i style="width:${(k*5+p+1)*10}%"></i></div><small>실수 ${k+1}/2</small>${bd()}<div class="card">${T[p]()}${p?`<p style="margin-top:14px"><button data-p="${p-1}">이전</button> ${p<4?`<button class="go" data-p="${p+1}">다음</button>`:nxt()}</p>`:''}</div></div>`},
+C(){const d=m(),say=(n,h,t)=>`<button class="say ${view.sec===n&&!view.line?'on':''}" data-c="${n}"><b>${h}</b><br>${t}</button>`;
+ return`<div class="C"><div class="list">${D.g.map((g,i)=>`<button data-o="${i}" class="${g.key!==undefined?'m ':''}${(other===i||other===null&&d.ply===i+1)?'on':''}">${g.label}</button>`).join('')}</div><div>${bd()}${s().done&&other===null?`<p style="margin-top:10px"><b class="bad">내 수</b></p>${mvs('mine')}<p><b class="good">최선</b></p>${mvs('good')}`:''}</div><div>${other!==null?oth():s().done?`<p class="sum">${d.sum}</p>${wr()}<p>${think()}</p><small>문장을 누르면 판에 표시해요</small>${say('missed','놓친 것',d.say.missed.t)}${say('does','최선의 수가 하는 일',d.say.does.t)}${why()}${book}${fb()}<p style="margin-top:14px">${nxt()}</p>`:ask()}</div></div>`}};
+function draw(){$('#app').innerHTML=V[v]();$('#sw span').textContent=`${v}. ${NM[v]}`;const o=$('#own');if(o)o.onkeydown=e=>{if(e.key==='Enter'&&o.value.trim())answer(o.value.trim())}}
+function answer(a){s().tm=$('#tm').checked;s().slip=$('#slip').checked;s().a=a;s().done=1;s().p=1;view={line:null,step:0,sec:'missed'};if(v!=='C')view.sec=null;draw()}
+document.onclick=e=>{const t=e.target.closest('[data-s],[data-a],[data-l],[data-w],[data-f],[data-r],[data-k],[data-p],[data-c],[data-o]');if(!t)return;const d=t.dataset;
+ if(d.s){const K='ABC';v=K[(K.indexOf(v)+ +d.s+3)%3];try{history.replaceState(0,'','?v='+v)}catch(_){}view={line:null,step:0,sec:null};other=null}
+ else if(d.a!==undefined)return answer(d.a);
+ else if(d.l){view.line=d.l;view.step=+d.i}
+ else if(d.w)s().w=d.w;else if(d.f){s().f=d.f}else if(d.r)s().r=d.r;
+ else if(d.k!==undefined){k=+d.k;other=null;view={line:null,step:0,sec:null}}
+ else if(d.p!==undefined){s().p=+d.p;view={line:null,step:0,sec:null};if(d.p==='2')view.sec='missed';if(d.p==='3')view.sec='does'}
+ else if(d.c){view={line:null,step:0,sec:d.c}}
+ else if(d.o){const g=D.g[+d.o];view={line:null,step:0,sec:null};if(g.key!==undefined){k=g.key;other=null}else other=+d.o}
+ draw()};
+document.onkeydown=e=>{if(e.target.tagName==='INPUT'||!view.line)return;const n=m()[view.line].length;if(e.key==='ArrowRight')view.step=Math.min(n,view.step+1);else if(e.key==='ArrowLeft')view.step=Math.max(0,view.step-1);else return;e.preventDefault();draw()};
+draw();/*TEST*/
+</script></body></html>

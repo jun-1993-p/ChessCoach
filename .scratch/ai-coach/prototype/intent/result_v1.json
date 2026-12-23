@@ -1,0 +1,661 @@
+[
+ {
+  "id": 1,
+  "V": 497,
+  "played": 129,
+  "noact": 657,
+  "push": 1235,
+  "material": 0,
+  "missed": "Qd1-c1 Ng8-e7 a2-a3",
+  "missed_target": "c1",
+  "kind": "threat",
+  "target": "c3",
+  "tags": [],
+  "move": "Qb4xb2",
+  "line": "Nc3-a4",
+  "ref": [
+   "gain b2"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 2,
+  "V": 196,
+  "played": 24,
+  "noact": 169,
+  "push": 130,
+  "material": 0,
+  "missed": "Ke1-g1 Qa5-c5 Bg3-h4",
+  "missed_target": "d4",
+  "kind": "prevent",
+  "target": "d4",
+  "tags": [],
+  "move": "Nf6-d5",
+  "line": "Be2-f3",
+  "ref": [
+   "threat c3"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 3,
+  "V": 323,
+  "played": 172,
+  "noact": 104,
+  "push": 844,
+  "material": 0,
+  "missed": "Qg4-f5 g7-g6 Qf5-g5",
+  "missed_target": "g5",
+  "kind": "threat",
+  "target": "g4",
+  "tags": [
+   "매달린 기물"
+  ],
+  "move": "f7-f5",
+  "line": "Qg4-f3 Qa5-b5 b2-b4 f5-f4",
+  "ref": [
+   "threat g4"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 4,
+  "V": 1290,
+  "played": -591,
+  "noact": 11289,
+  "push": null,
+  "material": 7,
+  "missed": "Qd7xe8+ Kg8-h7 Rb1-e1",
+  "missed_target": "e8",
+  "kind": "gain",
+  "target": "b1",
+  "tags": [
+   "매달린 기물",
+   "포크"
+  ],
+  "move": "Qh7xb1+",
+  "line": "Kg1-h2 Re8-e5 g2-g4 Qb1xb2",
+  "ref": [
+   "gain b1"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 5,
+  "V": 151,
+  "played": -67,
+  "noact": 260,
+  "push": 477,
+  "material": 0,
+  "missed": "Nf3xd4 Bc5xd4 g2-g4",
+  "missed_target": "d4",
+  "kind": "threat",
+  "target": "g2",
+  "tags": [
+   "매달린 기물"
+  ],
+  "move": "Bh5xf3",
+  "line": "Bh4xf6 Qd8xf6 Nc3-d5 Qf6-d8",
+  "ref": [
+   "quiet f3",
+   "prevent g4"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 6,
+  "V": 33,
+  "played": -238,
+  "noact": 422,
+  "push": 589,
+  "material": 0,
+  "missed": "Bh4xf6 g7xf6 Nc3-d5",
+  "missed_target": "f6",
+  "kind": "threat",
+  "target": "d2",
+  "tags": [
+   "디스커버드 어택"
+  ],
+  "move": "Nf6xe4",
+  "line": "d3xe4 Qd8xh4 f2-f4 Bd4xc3",
+  "ref": [
+   "gain e4"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 7,
+  "V": 77,
+  "played": -47,
+  "noact": 180,
+  "push": 374,
+  "material": 0,
+  "missed": "Nc3-d5 Qd7-d8 c2-c3",
+  "missed_target": "d5",
+  "kind": "prevent",
+  "target": "d5",
+  "tags": [],
+  "move": "b7-b5",
+  "line": "Ba4-b3 Qd7-a7 Kc1-b1 b5-b4",
+  "ref": [
+   "threat a4",
+   "threat c3"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 8,
+  "V": 170,
+  "played": -265,
+  "noact": 452,
+  "push": 270,
+  "material": 3,
+  "missed": "Ba4-b3 d6-d5 e4xd5",
+  "missed_target": "d5",
+  "kind": "prevent",
+  "target": "d5",
+  "tags": [],
+  "move": "Ke8-c8",
+  "line": "Nh8xf7 Qd7xf7 Kc1-b1 h5xg4",
+  "ref": [
+   "threat h8"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 9,
+  "V": 10,
+  "played": -169,
+  "noact": 276,
+  "push": 626,
+  "material": 0,
+  "missed": "Nc6xe5 Nf3xe5 Bd7xb5",
+  "missed_target": "e5",
+  "kind": "prevent",
+  "target": "e5",
+  "tags": [],
+  "move": "Bb5xc6",
+  "line": "Bd7xc6 d2-d4 c5xd4 Nf3xd4",
+  "ref": [
+   "prevent e5"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 10,
+  "V": -15,
+  "played": -817,
+  "noact": 840,
+  "push": 66,
+  "material": 0,
+  "missed": "Nb4xc2 Bc1-b2 Nc2xa1",
+  "missed_target": "c2",
+  "kind": "prevent",
+  "target": "c2",
+  "tags": [],
+  "move": "Nb1-a3",
+  "line": "Ng8-e7 h2-h4 Ne7-f5 Rf1-e1",
+  "ref": [
+   "prevent c2"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 11,
+  "V": 258,
+  "played": 122,
+  "noact": 757,
+  "push": 444,
+  "material": 0,
+  "missed": "Nc6xe5 Ba4-c2 Ne5xf3+",
+  "missed_target": "e5",
+  "kind": "threat",
+  "target": "h7",
+  "tags": [],
+  "move": "Bb5-d3",
+  "line": "Bd7-e6 Qd5-e4 g7-g6 Nf3-g5",
+  "ref": [
+   "threat h7",
+   "prevent b5"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 12,
+  "V": 655,
+  "played": 272,
+  "noact": 655,
+  "push": 9344,
+  "material": 1,
+  "missed": "g7-g6 Bf4-g3 Be6-f5",
+  "missed_target": "c2",
+  "kind": "threat",
+  "target": "h7",
+  "tags": [],
+  "move": "Nf3-g5",
+  "line": "g7-g6 Ng5xe6 f7xe6 Bb3xe6+",
+  "ref": [
+   "threat h7",
+   "threat e6"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 13,
+  "V": 202,
+  "played": 72,
+  "noact": 192,
+  "push": 117,
+  "material": 0,
+  "missed": "Rf8-e8 Qe4-h4 Nc6xe5",
+  "missed_target": "e5",
+  "kind": "prevent",
+  "target": "c2",
+  "tags": [],
+  "move": "Ra1-d1",
+  "line": "Rf8-e8 Qe4-e3 Ra8-c8 Bf4-g3",
+  "ref": [
+   "quiet d7"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 14,
+  "V": 448,
+  "played": -628,
+  "noact": 10447,
+  "push": 9550,
+  "material": 2,
+  "missed": "Kg8xf8 Qc1-d2 Bf3xg2",
+  "missed_target": "f8",
+  "kind": "threat",
+  "target": "f8",
+  "tags": [],
+  "move": "Qc1-b2",
+  "line": "f7-f6 Ra1-f1 Qg4-d7 Re8-e7",
+  "ref": [
+   "threat f8",
+   "prevent g2"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 15,
+  "V": -21,
+  "played": -309,
+  "noact": 34,
+  "push": 41,
+  "material": 0,
+  "missed": "Bh4xf6 g7xf6 Qd4-e3",
+  "missed_target": "f6",
+  "kind": "quiet",
+  "target": "c6",
+  "tags": [],
+  "move": "c7-c6",
+  "line": "f2-f4 Qd8-b6 Qd4xb6 a7xb6",
+  "ref": [
+   "quiet d5"
+  ],
+  "ok": false,
+  "kind_ok": true,
+  "strict": false
+ },
+ {
+  "id": 16,
+  "V": 158,
+  "played": -40,
+  "noact": 325,
+  "push": 988,
+  "material": 3,
+  "missed": "Rf1-e1 Be7-d6 Qf4-c4",
+  "missed_target": "e8",
+  "kind": "threat",
+  "target": "f4",
+  "tags": [
+   "매달린 기물",
+   "디스커버드 어택"
+  ],
+  "move": "Nf6-h5",
+  "line": "Bh4xe7 Nh5xf4 Be7xd8 Ra8xd8",
+  "ref": [
+   "threat f4"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 17,
+  "V": 225,
+  "played": 55,
+  "noact": 206,
+  "push": 354,
+  "material": 0,
+  "missed": "Bf8-g7 a2-a4 Bc8-b7",
+  "missed_target": "b5",
+  "kind": "prevent",
+  "target": "b5",
+  "tags": [],
+  "move": "a2-a4",
+  "line": "Ra8-b8 a4xb5 a6xb5 g2-g3",
+  "ref": [
+   "threat b5"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 18,
+  "V": 111,
+  "played": -18,
+  "noact": 148,
+  "push": 455,
+  "material": 0,
+  "missed": "Ke8-g8 Rf1-b1 Nc6-a7",
+  "missed_target": "g8",
+  "kind": "threat",
+  "target": "a7",
+  "tags": [],
+  "move": "Qc2-b2",
+  "line": "Ke8-g8 Be3-f4 Qc7xf4 Qb2xb7",
+  "ref": [
+   "threat b7"
+  ],
+  "ok": false,
+  "kind_ok": true,
+  "strict": false
+ },
+ {
+  "id": 19,
+  "V": 659,
+  "played": 94,
+  "noact": 564,
+  "push": 85,
+  "material": 6,
+  "missed": "e6-e5 Be3-d2 Nh5-f4+",
+  "missed_target": "e5",
+  "kind": "prevent",
+  "target": "e5",
+  "tags": [],
+  "move": "Be3-d4",
+  "line": "a5-a4 Bd4xf6+ Kg7xf6 Qe4-d4+",
+  "ref": [
+   "threat f6"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 20,
+  "V": 103,
+  "played": -462,
+  "noact": 834,
+  "push": 224,
+  "material": 0,
+  "missed": "Qe7xb7+ f2-f3 Qb7-b2+",
+  "missed_target": "b7",
+  "kind": "prevent",
+  "target": "b7",
+  "tags": [
+   "매달린 기물"
+  ],
+  "move": "Bb7-f3",
+  "line": "Nh5-f4+ Be3xf4 e5xf4 Qa4xf4",
+  "ref": [
+   "prevent b7"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 21,
+  "V": -13,
+  "played": -253,
+  "noact": 148,
+  "push": 1,
+  "material": 0,
+  "missed": "Qd5-e5+ Kg3-f2 Qe5xe3+",
+  "missed_target": "e3",
+  "kind": "quiet",
+  "target": "h3",
+  "tags": [],
+  "move": "Kg3-h3",
+  "line": "Qd5-e6+ Kh3-g2 Qe6-e5 Qf4-g4",
+  "ref": [
+   "prevent e5"
+  ],
+  "ok": false,
+  "kind_ok": false,
+  "strict": false
+ },
+ {
+  "id": 22,
+  "V": 36,
+  "played": -548,
+  "noact": 562,
+  "push": 184,
+  "material": 0,
+  "missed": "Na5xc4 Nd2xc4 b7-b5",
+  "missed_target": "c4",
+  "kind": "prevent",
+  "target": "c4",
+  "tags": [],
+  "move": "Bc4-d3",
+  "line": "d7-d6 b2-b4 Na5-c4 Nd2xc4",
+  "ref": [
+   "prevent c4"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 23,
+  "V": 44,
+  "played": -117,
+  "noact": 323,
+  "push": 500,
+  "material": 1,
+  "missed": "Nc6-b4 Qc2-b3 d6-d5",
+  "missed_target": "b4",
+  "kind": "gain",
+  "target": "c6",
+  "tags": [],
+  "move": "Ba4xc6",
+  "line": "d4xc3 Bc6xb7 c3xd2+ Nf3xd2",
+  "ref": [
+   "gain c6",
+   "gain d4"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 24,
+  "V": 101,
+  "played": -513,
+  "noact": 364,
+  "push": 132,
+  "material": 0,
+  "missed": "Bc5xe3 Qd1-e2 Be3xf2+",
+  "missed_target": "e3",
+  "kind": "prevent",
+  "target": "f2",
+  "tags": [],
+  "move": "Qd1-e2",
+  "line": "Qb6-a6 Qe2xa6 Ra8xa6 Bc1-f4",
+  "ref": [
+   "prevent f2"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 25,
+  "V": 150,
+  "played": -23,
+  "noact": 275,
+  "push": 291,
+  "material": -1,
+  "missed": "Bf8-e7 Bg5xf6 Be7xf6",
+  "missed_target": "f6",
+  "kind": "threat",
+  "target": "e5",
+  "tags": [],
+  "move": "Qd1-b3",
+  "line": "Nc6-a5 Bc4xf7+ Ke8-e7 Qb3-a3",
+  "ref": [
+   "threat f7",
+   "threat b7"
+  ],
+  "ok": false,
+  "kind_ok": true,
+  "strict": false
+ },
+ {
+  "id": 26,
+  "V": -22,
+  "played": -197,
+  "noact": 224,
+  "push": 472,
+  "material": 0,
+  "missed": "e5xd4 c3xd4 Ke8-g8",
+  "missed_target": "d4",
+  "kind": "prevent",
+  "target": "d4",
+  "tags": [],
+  "move": "d4-d5",
+  "line": "Nc6-b8 Nb1-d2 Ke8-g8 h2-h3",
+  "ref": [
+   "prevent d4",
+   "threat c6"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 27,
+  "V": 290,
+  "played": -676,
+  "noact": 1265,
+  "push": 1646,
+  "material": -1,
+  "missed": "Rh1xh3 Ra8-a5 Bd5xe6",
+  "missed_target": "h3",
+  "kind": "prevent",
+  "target": "h3",
+  "tags": [
+   "매달린 기물"
+  ],
+  "move": "Rh3xh1",
+  "line": "Rd1xh1 Nd4-e6 g6xf7+ Kg8xf7",
+  "ref": [
+   "gain h1",
+   "prevent h3"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": false
+ },
+ {
+  "id": 28,
+  "V": 9993,
+  "played": 0,
+  "noact": 9993,
+  "push": null,
+  "material": 0,
+  "missed": "Qe4-d3+ Kd2-c1 Qd3xc3+",
+  "missed_target": "c3",
+  "kind": "mate",
+  "target": "",
+  "tags": [
+   "메이트 위협"
+  ],
+  "move": "Qd6-c7+",
+  "line": "Kf7-e8 Rf1-g1 Qe4-e2+ Kd2-c1",
+  "ref": [
+   "mate"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ },
+ {
+  "id": 29,
+  "V": -100,
+  "played": -515,
+  "noact": 512,
+  "push": 705,
+  "material": 0,
+  "missed": "Bc4-b5+ Ke8-f8 b2-b4",
+  "missed_target": "a5",
+  "kind": "prevent",
+  "target": "a5",
+  "tags": [],
+  "move": "Na5xc4",
+  "line": "Na3xc4 Ke8-g8 Qd1-a4 Bc8-d7",
+  "ref": [
+   "prevent c4",
+   "gain c4"
+  ],
+  "ok": false,
+  "kind_ok": true,
+  "strict": false
+ },
+ {
+  "id": 30,
+  "V": 186,
+  "played": -462,
+  "noact": 816,
+  "push": 611,
+  "material": 0,
+  "missed": "Ne5xg6 f7xg6 Ra1-d1",
+  "missed_target": "g6",
+  "kind": "threat",
+  "target": "g3",
+  "tags": [],
+  "move": "Ne7-f5",
+  "line": "Qg3-f4 Nf5xh4 Qf4xh4 Ke8-g8",
+  "ref": [
+   "threat g3",
+   "prevent e7"
+  ],
+  "ok": true,
+  "kind_ok": true,
+  "strict": true
+ }
+]

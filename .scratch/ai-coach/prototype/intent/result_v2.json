@@ -1,0 +1,601 @@
+[
+ {
+  "id": 1,
+  "ok": false,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "c3",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 900,
+    "tags": []
+   },
+   {
+    "kind": "gain",
+    "target": "b2",
+    "why": "잡고 나서 되잡혀도 이득이에요",
+    "score": 400,
+    "tags": [
+     "매달린 기물"
+    ]
+   },
+   {
+    "kind": "prevent",
+    "target": "e5",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 361,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "gain b2"
+  ]
+ },
+ {
+  "id": 2,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "c3",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 130,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat c3"
+  ]
+ },
+ {
+  "id": 3,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "g4",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 844,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "threat g4"
+  ]
+ },
+ {
+  "id": 4,
+  "ok": false,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "e8",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 900,
+    "tags": [
+     "매달린 기물",
+     "포크"
+    ]
+   },
+   {
+    "kind": "gain",
+    "target": "b1",
+    "why": "잡고 나서 되잡혀도 이득이에요",
+    "score": 800,
+    "tags": [
+     "매달린 기물",
+     "포크"
+    ]
+   }
+  ],
+  "ref": [
+   "gain b1"
+  ]
+ },
+ {
+  "id": 5,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "g2",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 477,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "quiet f3",
+   "prevent g4"
+  ]
+ },
+ {
+  "id": 6,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "d2",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 589,
+    "tags": [
+     "디스커버드 어택"
+    ]
+   }
+  ],
+  "ref": [
+   "gain e4"
+  ]
+ },
+ {
+  "id": 7,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "a4",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 374,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat a4",
+   "threat c3"
+  ]
+ },
+ {
+  "id": 8,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "h8",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 270,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "threat h8"
+  ]
+ },
+ {
+  "id": 9,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "quiet",
+    "target": "c6",
+    "why": "뚜렷한 위협이 없어요",
+    "score": 0,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent e5"
+  ]
+ },
+ {
+  "id": 10,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "c2",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 840,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent c2"
+  ]
+ },
+ {
+  "id": 11,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "b5",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 416,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat h7",
+   "prevent b5"
+  ]
+ },
+ {
+  "id": 12,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "h7",
+    "why": "상대가 쉬면 메이트예요",
+    "score": 1000,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat h7",
+   "threat e6"
+  ]
+ },
+ {
+  "id": 13,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "quiet",
+    "target": "d1",
+    "why": "뚜렷한 위협이 없어요",
+    "score": 0,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "quiet d7"
+  ]
+ },
+ {
+  "id": 14,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "f8",
+    "why": "상대가 쉬면 메이트예요",
+    "score": 1000,
+    "tags": []
+   },
+   {
+    "kind": "prevent",
+    "target": "g2",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 495,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat f8",
+   "prevent g2"
+  ]
+ },
+ {
+  "id": 15,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "quiet",
+    "target": "c6",
+    "why": "뚜렷한 위협이 없어요",
+    "score": 0,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "quiet d5"
+  ]
+ },
+ {
+  "id": 16,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "f4",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 900,
+    "tags": [
+     "매달린 기물",
+     "디스커버드 어택"
+    ]
+   },
+   {
+    "kind": "prevent",
+    "target": "h6",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 179,
+    "tags": [
+     "매달린 기물",
+     "디스커버드 어택"
+    ]
+   }
+  ],
+  "ref": [
+   "threat f4"
+  ]
+ },
+ {
+  "id": 17,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "quiet",
+    "target": "a4",
+    "why": "뚜렷한 위협이 없어요",
+    "score": 0,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat b5"
+  ]
+ },
+ {
+  "id": 18,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "a7",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 318,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat b7"
+  ]
+ },
+ {
+  "id": 19,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "f6",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 532,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat f6"
+  ]
+ },
+ {
+  "id": 20,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "b7",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 834,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "prevent b7"
+  ]
+ },
+ {
+  "id": 21,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "quiet",
+    "target": "h3",
+    "why": "뚜렷한 위협이 없어요",
+    "score": 0,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent e5"
+  ]
+ },
+ {
+  "id": 22,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "e5",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 184,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "prevent c4"
+  ]
+ },
+ {
+  "id": 23,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "b7",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 500,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "gain c6",
+   "gain d4"
+  ]
+ },
+ {
+  "id": 24,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "f2",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 200,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent f2"
+  ]
+ },
+ {
+  "id": 25,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "prevent",
+    "target": "e4",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 151,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "threat f7",
+   "threat b7"
+  ]
+ },
+ {
+  "id": 26,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "c6",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 472,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent d4",
+   "threat c6"
+  ]
+ },
+ {
+  "id": 27,
+  "ok": false,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "d1",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 900,
+    "tags": []
+   },
+   {
+    "kind": "prevent",
+    "target": "h3",
+    "why": "가만히 있으면 상대가 이 기물을 잡아요",
+    "score": 900,
+    "tags": [
+     "매달린 기물"
+    ]
+   }
+  ],
+  "ref": [
+   "gain h1",
+   "prevent h3"
+  ]
+ },
+ {
+  "id": 28,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "mate",
+    "target": "",
+    "why": "최선의 수순이 메이트로 끝나요",
+    "score": 9999,
+    "tags": [
+     "메이트 위협"
+    ]
+   }
+  ],
+  "ref": [
+   "mate"
+  ]
+ },
+ {
+  "id": 29,
+  "ok": false,
+  "candidate_ok": false,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "e5",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 705,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "prevent c4",
+   "gain c4"
+  ]
+ },
+ {
+  "id": 30,
+  "ok": true,
+  "candidate_ok": true,
+  "intents": [
+   {
+    "kind": "threat",
+    "target": "g3",
+    "why": "상대가 쉬면 이 기물을 잡아요",
+    "score": 611,
+    "tags": []
+   }
+  ],
+  "ref": [
+   "threat g3",
+   "prevent e7"
+  ]
+ }
+]

@@ -1,0 +1,2048 @@
+[
+ {
+  "game": 1,
+  "ply": 18,
+  "me": "b",
+  "fen": "r1b1kbnr/p1p2ppp/2p5/4p3/1q6/2N3B1/PPP2PPP/R2QKB1R b KQkq - 3 9",
+  "san": "Bd6",
+  "played": "f8d6",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 525,
+    "pv": [
+     "b4b2",
+     "c3a4",
+     "f8b4",
+     "e1e2",
+     "c8a6",
+     "e2f3",
+     "b2a3",
+     "c2c3",
+     "b4c3",
+     "d1b3"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 154,
+    "pv": [
+     "f8d6",
+     "a1b1",
+     "h7h5",
+     "a2a3",
+     "b4g4",
+     "f2f3",
+     "g4e6",
+     "f1d3",
+     "h5h4",
+     "g3f2"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 83,
+    "pv": [
+     "f7f6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 24,
+   "type": "cp",
+   "score": 135,
+   "pv": [
+    "f8d6"
+   ]
+  },
+  "id": 1
+ },
+ {
+  "game": 1,
+  "ply": 24,
+  "me": "b",
+  "fen": "r1b1k2r/p1p2ppp/2pb1n2/q3p3/8/P1N3B1/1PP1BPPP/1R1QK2R b Kkq - 2 12",
+  "san": "Bd7",
+  "played": "c8d7",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 212,
+    "pv": [
+     "f6d5"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 204,
+    "pv": [
+     "f6e4",
+     "b2b4",
+     "e4c3",
+     "b4a5",
+     "c3d1",
+     "e1d1",
+     "c8e6",
+     "b1b7",
+     "f7f6",
+     "a5a6"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 93,
+    "pv": [
+     "e8g8",
+     "e1g1",
+     "c8f5",
+     "b2b4",
+     "a5b6",
+     "c3a4",
+     "b6b8",
+     "f1e1",
+     "b8c8",
+     "a4c5"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 24,
+   "type": "cp",
+   "score": 16,
+   "pv": [
+    "c8d7"
+   ]
+  },
+  "id": 2
+ },
+ {
+  "game": 1,
+  "ply": 36,
+  "me": "b",
+  "fen": "1r3rk1/p1p2ppp/3b4/q2pp3/6QP/P5B1/1PP2PP1/1R3RK1 b - - 0 18",
+  "san": "Qd2",
+  "played": "a5d2",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 394,
+    "pv": [
+     "f7f5",
+     "g4e2",
+     "f5f4",
+     "g3h2",
+     "a5b5",
+     "e2b5",
+     "b8b5",
+     "b2b4",
+     "d5d4",
+     "g2g3"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 327,
+    "pv": [
+     "a5b5",
+     "g4f5",
+     "g7g6",
+     "f5f6",
+     "f8e8",
+     "f1d1",
+     "d5d4",
+     "f6g5",
+     "f7f5",
+     "h4h5"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 258,
+    "pv": [
+     "b8e8"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": 178,
+   "pv": [
+    "a5d2",
+    "g4f5"
+   ]
+  },
+  "id": 3
+ },
+ {
+  "game": 1,
+  "ply": 52,
+  "me": "b",
+  "fen": "4r1k1/p1pQ1ppq/5b1p/7P/8/P7/1P3PP1/1R4K1 b - - 1 26",
+  "san": "Qc2",
+  "played": "h7c2",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 1417,
+    "pv": [
+     "h7b1"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 766,
+    "pv": [
+     "h7e4",
+     "b1f1",
+     "c7c5",
+     "d7b5",
+     "c5c4",
+     "f1d1",
+     "c4c3",
+     "b5e8",
+     "e4e8",
+     "b2c3"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 664,
+    "pv": [
+     "e8f8",
+     "b1e1",
+     "f6b2",
+     "d7c7",
+     "h7d3",
+     "c7g3",
+     "d3d2",
+     "g3e3",
+     "d2a5",
+     "e1d1"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 29,
+   "type": "cp",
+   "score": -623,
+   "pv": [
+    "h7c2",
+    "d7e8"
+   ]
+  },
+  "id": 4
+ },
+ {
+  "game": 2,
+  "ply": 18,
+  "me": "b",
+  "fen": "r2qk2r/ppp2pp1/2np1n1p/2b1p2b/2B1P2B/2NP1N1P/PPPQ1PP1/R3K2R b KQkq - 2 9",
+  "san": "Nd4",
+  "played": "c6d4",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 170,
+    "pv": [
+     "h5f3",
+     "h4f6",
+     "d8f6",
+     "c3d5",
+     "f6d8",
+     "g2f3",
+     "c6d4",
+     "d2d1",
+     "d4e6",
+     "c2c3"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 25,
+    "pv": [
+     "g7g5",
+     "g2g4",
+     "g5h4",
+     "g4h5",
+     "c6a5",
+     "f3h4",
+     "c5b4",
+     "d2e2",
+     "b4c3",
+     "b2c3"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 6,
+    "pv": [
+     "c6a5",
+     "h4f6",
+     "a5c4",
+     "f6d8",
+     "c4d2",
+     "f3d2",
+     "a8d8",
+     "d2b3",
+     "c5b4",
+     "a2a3"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -84,
+   "pv": [
+    "c6d4",
+    "f3d4"
+   ]
+  },
+  "id": 5
+ },
+ {
+  "game": 2,
+  "ply": 24,
+  "me": "b",
+  "fen": "r2qk2r/ppp2pp1/3p1nbp/4p3/2BbP1PB/2NP3P/PPPQ1P2/2KR3R b kq - 2 12",
+  "san": "Qd7",
+  "played": "d8d7",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 42,
+    "pv": [
+     "f6e4",
+     "h4d8",
+     "e4d2",
+     "d8c7",
+     "d2c4",
+     "d3c4",
+     "d4f2",
+     "c3b5",
+     "f7f6",
+     "b5d6"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -62,
+    "pv": [
+     "e8g8",
+     "c3d5",
+     "f6e4",
+     "h4d8",
+     "e4d2",
+     "d8c7",
+     "d2c4",
+     "d3c4",
+     "g6e4",
+     "d5e7"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -71,
+    "pv": [
+     "c7c6",
+     "c3e2",
+     "d4c5",
+     "d3d4",
+     "e5d4",
+     "d2f4",
+     "e8g8",
+     "g4g5",
+     "h6g5",
+     "h4g5"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 24,
+   "type": "cp",
+   "score": -218,
+   "pv": [
+    "d8d7"
+   ]
+  },
+  "id": 6
+ },
+ {
+  "game": 2,
+  "ply": 32,
+  "me": "b",
+  "fen": "r3k2r/1p1q1p2/2pp1pbp/p3p3/B2bP1P1/P1NP3P/1PPQ1P2/2KR3R b kq - 0 16",
+  "san": "h5",
+  "played": "h6h5",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 112,
+    "pv": [
+     "b7b5"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 47,
+    "pv": [
+     "e8f8",
+     "f2f4",
+     "b7b5",
+     "c3e2",
+     "b5a4",
+     "f4f5",
+     "f8g7",
+     "f5g6",
+     "f7g6",
+     "h1f1"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 25,
+    "pv": [
+     "d7d8",
+     "a4b3",
+     "b7b5",
+     "a3a4",
+     "d8b6",
+     "c1b1",
+     "b5a4",
+     "c3a4",
+     "b6b4",
+     "d2c1"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -76,
+   "pv": [
+    "h6h5",
+    "c3d5",
+    "d7d8",
+    "c2c3",
+    "e8f8",
+    "f2f4",
+    "c6d5",
+    "f4f5",
+    "g6f5",
+    "g4f5"
+   ]
+  },
+  "id": 7
+ },
+ {
+  "game": 2,
+  "ply": 42,
+  "me": "b",
+  "fen": "r3k2N/1p1q1p2/2pp4/p3p1pp/B3P1P1/P2P3P/1PP5/2KR3R b q - 0 21",
+  "san": "h4",
+  "played": "h5h4",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 160,
+    "pv": [
+     "e8c8",
+     "h8f7",
+     "d7f7",
+     "c1b1",
+     "d8f8",
+     "a4b3",
+     "f7g6",
+     "g4h5",
+     "g6h5",
+     "d1g1"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 8,
+    "pv": [
+     "e8e7",
+     "h8f7",
+     "e7f7",
+     "d1f1",
+     "f7e7",
+     "a4b3",
+     "a8f8",
+     "f1f8",
+     "e7f8",
+     "h1f1"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": -60,
+    "pv": [
+     "f7f6",
+     "a4b3"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": -250,
+   "pv": [
+    "h5h4"
+   ]
+  },
+  "id": 8
+ },
+ {
+  "game": 3,
+  "ply": 11,
+  "me": "w",
+  "fen": "r2qkbnr/pp1b1ppp/2n1p3/1BppP3/8/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 6",
+  "san": "d4",
+  "played": "d2d4",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 9,
+    "pv": [
+     "b5c6",
+     "d7c6",
+     "d2d4",
+     "g8e7",
+     "e1g1",
+     "e7g6",
+     "f1e1",
+     "a7a5",
+     "g2g3",
+     "c5d4"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -25,
+    "pv": [
+     "b5a4",
+     "d5d4"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": -40,
+    "pv": [
+     "a2a4",
+     "g8e7",
+     "e1g1",
+     "a7a6",
+     "b5c6",
+     "e7c6",
+     "h2h3",
+     "f8e7",
+     "f1e1",
+     "d5d4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 24,
+   "type": "cp",
+   "score": -188,
+   "pv": [
+    "d2d4",
+    "c6e5"
+   ]
+  },
+  "id": 9
+ },
+ {
+  "game": 3,
+  "ply": 21,
+  "me": "w",
+  "fen": "2r1kbnr/1p1b1ppp/pq2p3/3pP3/1n1P4/5N2/PPB2PPP/RNBQ1RK1 w k - 6 11",
+  "san": "b3",
+  "played": "b2b3",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 8,
+    "pv": [
+     "b1a3",
+     "b4c2",
+     "a3c2",
+     "g8e7",
+     "f1e1",
+     "a6a5",
+     "h2h4",
+     "h7h6",
+     "h4h5",
+     "e7f5"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": -25,
+    "pv": [
+     "c2b3"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -20,
+    "pv": [
+     "c2a4",
+     "d7a4",
+     "d1a4",
+     "b6c6",
+     "a4c6",
+     "b4c6",
+     "c1e3",
+     "g8e7",
+     "b1c3",
+     "h7h5"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 27,
+   "type": "cp",
+   "score": -825,
+   "pv": [
+    "b2b3",
+    "b4c2"
+   ]
+  },
+  "id": 10
+ },
+ {
+  "game": 6,
+  "ply": 27,
+  "me": "w",
+  "fen": "rn1q1rk1/1p1b1ppp/p1n5/1B1QP3/8/2P2N2/P4PPP/R1B2RK1 w - - 0 14",
+  "san": "Ba4",
+  "played": "b5a4",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 285,
+    "pv": [
+     "b5d3",
+     "g7g6"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 211,
+    "pv": [
+     "b5e2",
+     "d7f5",
+     "d5b3",
+     "b8d7",
+     "f3d4",
+     "d7c5",
+     "b3d1",
+     "f5d7",
+     "f2f4",
+     "a8c8"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 151,
+    "pv": [
+     "b5c4",
+     "d7e6",
+     "d5e4",
+     "e6c4",
+     "e4c4",
+     "b8d7",
+     "f1e1",
+     "d8e7",
+     "e5e6",
+     "f7e6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 24,
+   "type": "cp",
+   "score": 115,
+   "pv": [
+    "b5a4"
+   ]
+  },
+  "id": 11
+ },
+ {
+  "game": 6,
+  "ply": 35,
+  "me": "w",
+  "fen": "r4rk1/2qn1ppp/p1n1b3/1p2P3/4QB2/1BP2N2/P4PPP/R4RK1 w - - 6 18",
+  "san": "Bc2",
+  "played": "b3c2",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 759,
+    "pv": [
+     "f3g5",
+     "g7g6",
+     "g5e6",
+     "f7e6",
+     "b3e6",
+     "g8h8",
+     "e6d7",
+     "c7d7",
+     "e5e6",
+     "a8e8"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 238,
+    "pv": [
+     "b3e6",
+     "d7c5"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 241,
+    "pv": [
+     "b3c2",
+     "g7g6",
+     "f4g3",
+     "e6f5",
+     "e4e2",
+     "f5c2",
+     "e5e6",
+     "c7b7",
+     "e2c2",
+     "f7e6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": 240,
+   "pv": [
+    "b3c2",
+    "g7g6"
+   ]
+  },
+  "id": 12
+ },
+ {
+  "game": 6,
+  "ply": 37,
+  "me": "w",
+  "fen": "r4rk1/2qn1p1p/p1n1b1p1/1p2P3/4QB2/2P2N2/P1B2PPP/R4RK1 w - - 0 19",
+  "san": "Bh6",
+  "played": "f4h6",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 261,
+    "pv": [
+     "a1d1",
+     "a8c8",
+     "f4g3",
+     "f8d8",
+     "f3g5",
+     "d7f8",
+     "e4h4",
+     "c7e7",
+     "d1d6",
+     "d8d6"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 233,
+    "pv": [
+     "f4g3",
+     "e6f5",
+     "e4e2",
+     "f5c2",
+     "e5e6",
+     "c7b7",
+     "e2c2",
+     "f7e6",
+     "f1e1",
+     "a8e8"
+    ]
+   },
+   {
+    "depth": 19,
+    "type": "cp",
+    "score": 221,
+    "pv": [
+     "f1e1",
+     "e6f5",
+     "e5e6",
+     "c7b7",
+     "e4e2",
+     "f5e6",
+     "e2d2",
+     "e6c4",
+     "f4h6",
+     "f8e8"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 23,
+   "type": "cp",
+   "score": 76,
+   "pv": [
+    "f4h6"
+   ]
+  },
+  "id": 13
+ },
+ {
+  "game": 6,
+  "ply": 63,
+  "me": "w",
+  "fen": "r2BRnk1/5p1p/p5p1/1p6/6q1/5b2/P5PP/R1Q3K1 w - - 2 32",
+  "san": "Rxf8+",
+  "played": "e8f8",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": 464,
+    "pv": [
+     "c1b2",
+     "f7f6",
+     "a1f1",
+     "g4d7",
+     "e8e7",
+     "d7d6",
+     "f1f3",
+     "a8d8",
+     "b2f6",
+     "d6f6"
+    ]
+   },
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": -169,
+    "pv": [
+     "c1d2",
+     "f3g2",
+     "d2g2",
+     "g4d4",
+     "g1f1",
+     "a8d8",
+     "a1e1",
+     "d8d6",
+     "g2e4",
+     "d6f6"
+    ]
+   },
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": -212,
+    "pv": [
+     "c1f1"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -628,
+   "pv": [
+    "e8f8",
+    "g8f8",
+    "c1d2",
+    "f3g2",
+    "d2h6",
+    "f8g8",
+    "h6h4",
+    "g4f5",
+    "d8g5",
+    "g2c6"
+   ]
+  },
+  "id": 14
+ },
+ {
+  "game": 7,
+  "ply": 20,
+  "me": "b",
+  "fen": "r1bq1rk1/ppp1bpp1/3p1n1p/8/3QP2B/2NB4/PPP2PPP/R4RK1 b - - 1 10",
+  "san": "b6",
+  "played": "b7b6",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": -15,
+    "pv": [
+     "c7c6",
+     "a2a4",
+     "g7g5",
+     "h4g3",
+     "f6h5",
+     "e4e5",
+     "d6d5",
+     "a4a5",
+     "f7f6",
+     "e5f6"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": -27,
+    "pv": [
+     "f8e8",
+     "a2a4",
+     "c8e6",
+     "a4a5",
+     "a7a6",
+     "f1e1",
+     "f6g4",
+     "h4e7",
+     "d8e7",
+     "d3e2"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": -31,
+    "pv": [
+     "a7a6",
+     "a2a4",
+     "f8e8",
+     "f1e1",
+     "c7c6",
+     "f2f4",
+     "c8e6",
+     "a4a5",
+     "c6c5",
+     "d4a4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -355,
+   "pv": [
+    "b7b6",
+    "h4f6",
+    "g7f6",
+    "d4d5",
+    "c8e6",
+    "d5h5",
+    "g8g7",
+    "f2f4",
+    "f8g8",
+    "f1f3"
+   ]
+  },
+  "id": 15
+ },
+ {
+  "game": 7,
+  "ply": 28,
+  "me": "b",
+  "fen": "r2q1rk1/pbp1bp2/1p3npp/8/5Q1B/2NB4/PPP2PPP/R4RK1 b - - 1 14",
+  "san": "Kg7",
+  "played": "g8g7",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": 171,
+    "pv": [
+     "f6h5",
+     "h4e7",
+     "h5f4",
+     "e7d8",
+     "a8d8",
+     "f2f3",
+     "f4d3",
+     "c2d3",
+     "d8d7",
+     "b2b4"
+    ]
+   },
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": 0,
+    "pv": [
+     "f6d5",
+     "f4h6",
+     "e7h4",
+     "d3g6",
+     "f7g6",
+     "h6g6",
+     "g8h8",
+     "g6h6",
+     "h8g8"
+    ]
+   },
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": -35,
+    "pv": [
+     "g8h7",
+     "f4e5",
+     "f6d5",
+     "h4e7",
+     "d8e7",
+     "e5e7",
+     "d5e7",
+     "f1e1",
+     "e7c6",
+     "a1d1"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -14,
+   "pv": [
+    "g8g7",
+    "f1d1",
+    "f6d5",
+    "c3d5",
+    "e7h4",
+    "d3e4",
+    "b7d5",
+    "e4d5",
+    "a8b8",
+    "f4a4"
+   ]
+  },
+  "id": 16
+ },
+ {
+  "game": 8,
+  "ply": 29,
+  "me": "w",
+  "fen": "r1b1kb1r/2q2p1p/p1n1pnp1/1p6/3P4/1BP1BN2/P2N1PPP/R2Q1RK1 w kq - 0 15",
+  "san": "Qc2",
+  "played": "d1c2",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 218,
+    "pv": [
+     "a2a4",
+     "a8b8",
+     "a4b5",
+     "a6b5",
+     "c3c4",
+     "b5c4",
+     "b3a4",
+     "c4c3",
+     "f3e5",
+     "c8d7"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 203,
+    "pv": [
+     "c3c4",
+     "f8e7",
+     "e3h6",
+     "e7f8",
+     "h6g5",
+     "f8g7",
+     "d4d5",
+     "b5c4",
+     "g5f6",
+     "g7f6"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 151,
+    "pv": [
+     "f1e1",
+     "f8e7",
+     "a1c1",
+     "e8g8",
+     "c3c4",
+     "f8d8",
+     "d4d5",
+     "b5c4",
+     "d5c6",
+     "c4b3"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": 45,
+   "pv": [
+    "d1c2",
+    "f8g7"
+   ]
+  },
+  "id": 17
+ },
+ {
+  "game": 8,
+  "ply": 35,
+  "me": "w",
+  "fen": "r3k2r/1bq2pbp/p1n1pnp1/8/B2P4/2P1BN2/2QN1PPP/R4RK1 w kq - 1 18",
+  "san": "Nc4",
+  "played": "d2c4",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 137,
+    "pv": [
+     "c2b2",
+     "e8g8",
+     "e3f4",
+     "c7f4",
+     "b2b7",
+     "c6a7",
+     "b7a6",
+     "f6e4",
+     "g2g3",
+     "f4d6"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 109,
+    "pv": [
+     "d4d5"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 92,
+    "pv": [
+     "c2b3",
+     "e8g8",
+     "e3f4",
+     "c7e7",
+     "d2c4",
+     "f8d8",
+     "f1b1",
+     "a8a7",
+     "b3b2",
+     "h7h6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 23,
+   "type": "cp",
+   "score": -17,
+   "pv": [
+    "d2c4",
+    "e8g8"
+   ]
+  },
+  "id": 18
+ },
+ {
+  "game": 8,
+  "ply": 61,
+  "me": "w",
+  "fen": "2B5/5pkp/4pqp1/p6n/4Q3/4B3/5PKP/8 w - - 1 31",
+  "san": "Bb7",
+  "played": "c8b7",
+  "kind": "종반",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 671,
+    "pv": [
+     "e3d4",
+     "g7f8",
+     "d4f6",
+     "h5f6",
+     "e4e5",
+     "f6h5",
+     "e5h8",
+     "f8e7",
+     "h8h7",
+     "a5a4"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 139,
+    "pv": [
+     "h2h3",
+     "e6e5"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 126,
+    "pv": [
+     "c8d7",
+     "e6e5",
+     "h2h3",
+     "h5f4",
+     "g2h2",
+     "f6d6",
+     "d7b5",
+     "f4e6",
+     "b5c4",
+     "e6d4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": 86,
+   "pv": [
+    "c8b7",
+    "e6e5"
+   ]
+  },
+  "id": 19
+ },
+ {
+  "game": 8,
+  "ply": 65,
+  "me": "w",
+  "fen": "8/1B2qpkp/6p1/p3p2n/Q7/4B3/5PKP/8 w - - 2 33",
+  "san": "Qxa5",
+  "played": "a4a5",
+  "kind": "종반",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 133,
+    "pv": [
+     "b7f3",
+     "h5f4",
+     "e3f4",
+     "e5f4",
+     "a4a5",
+     "g7h6",
+     "a5d2",
+     "e7g5",
+     "g2h1",
+     "g5f5"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 93,
+    "pv": [
+     "b7d5",
+     "e7f6",
+     "a4a5",
+     "h5f4",
+     "g2f1",
+     "f6f5",
+     "e3f4",
+     "f5f4",
+     "a5c7",
+     "g7g8"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 87,
+    "pv": [
+     "b7c6",
+     "e7f6",
+     "g2f1",
+     "h7h6",
+     "a4c4",
+     "h5f4",
+     "c6f3",
+     "f6h4",
+     "c4e4",
+     "g7h7"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": -499,
+   "pv": [
+    "a4a5"
+   ]
+  },
+  "id": 20
+ },
+ {
+  "game": 8,
+  "ply": 83,
+  "me": "w",
+  "fen": "8/6k1/5ppp/3q4/5Q1P/5PK1/8/8 w - - 0 42",
+  "san": "Qe3",
+  "played": "f4e3",
+  "kind": "종반",
+  "best": [
+   {
+    "depth": 25,
+    "type": "cp",
+    "score": -13,
+    "pv": [
+     "g3h3",
+     "d5e6",
+     "h3g2",
+     "e6e5",
+     "f4g4",
+     "e5e2",
+     "g2g3",
+     "e2e8",
+     "g4b4",
+     "e8e5"
+    ]
+   },
+   {
+    "depth": 25,
+    "type": "cp",
+    "score": -13,
+    "pv": [
+     "f4c7",
+     "d5f7",
+     "c7c5",
+     "f7e8",
+     "c5a7",
+     "g7g8",
+     "a7a2",
+     "g8f8",
+     "a2d2",
+     "f8g7"
+    ]
+   },
+   {
+    "depth": 25,
+    "type": "cp",
+    "score": -13,
+    "pv": [
+     "g3g2",
+     "d5e5",
+     "f4g4",
+     "e5e2",
+     "g2g3",
+     "e2e8",
+     "g4b4",
+     "e8e5",
+     "g3h3",
+     "e5e6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 30,
+   "type": "cp",
+   "score": -1310,
+   "pv": [
+    "f4e3",
+    "d5e5",
+    "e3e5",
+    "f6e5",
+    "f3f4",
+    "e5e4",
+    "g3g4",
+    "g7f6",
+    "g4h3",
+    "f6f5"
+   ]
+  },
+  "id": 21
+ },
+ {
+  "game": 11,
+  "ply": 19,
+  "me": "w",
+  "fen": "r1bq1rk1/bp1p1ppp/p1p2n2/n3p3/Q1BPP3/2P2N2/PP1N1PPP/R1B1K2R w KQ - 0 10",
+  "san": "b4",
+  "played": "b2b4",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 36,
+    "pv": [
+     "c4d3",
+     "c6c5",
+     "d4e5",
+     "f6g4",
+     "e1g1",
+     "b7b5",
+     "a4d1",
+     "a5c6",
+     "a2a4",
+     "c5c4"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": -41,
+    "pv": [
+     "c4e2",
+     "e5d4",
+     "c3d4",
+     "d7d5",
+     "e4e5",
+     "f6h5",
+     "d2b3",
+     "a5b3",
+     "a4b3",
+     "f7f6"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": -83,
+    "pv": [
+     "f3e5",
+     "a5c4",
+     "a4c4",
+     "d7d6",
+     "e5f3",
+     "d6d5",
+     "e4d5",
+     "f8e8",
+     "f3e5",
+     "f6d5"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": -524,
+   "pv": [
+    "b2b4"
+   ]
+  },
+  "id": 22
+ },
+ {
+  "game": 12,
+  "ply": 21,
+  "me": "w",
+  "fen": "r2q1rk1/1pp1bppp/2np1n2/8/B2pP1b1/2P2N2/PPQN1PPP/R1B1K2R w KQ - 0 11",
+  "san": "cxd4",
+  "played": "c3d4",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 88,
+    "pv": [
+     "a4c6",
+     "d4d3",
+     "c2d3",
+     "b7c6",
+     "e1g1",
+     "g4h5",
+     "f1e1",
+     "f8e8",
+     "a2a4",
+     "d6d5"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 26,
+    "pv": [
+     "f3d4",
+     "c6d4",
+     "c3d4",
+     "g4h5",
+     "a4b5",
+     "h5g6",
+     "b5d3",
+     "c7c5",
+     "d4d5",
+     "b7b5"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": -81,
+    "pv": [
+     "c3d4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 25,
+   "type": "cp",
+   "score": -87,
+   "pv": [
+    "c3d4",
+    "c6b4"
+   ]
+  },
+  "id": 23
+ },
+ {
+  "game": 12,
+  "ply": 35,
+  "me": "w",
+  "fen": "r4rk1/1p3ppp/1q6/2bpP3/1n2n3/1B3N2/PP3PPP/R1BQ1RK1 w - - 2 18",
+  "san": "Be3",
+  "played": "c1e3",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 100,
+    "pv": [
+     "d1e2",
+     "b6a6"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": -151,
+    "pv": [
+     "c1g5",
+     "e4f2",
+     "d1b1",
+     "b4d3",
+     "g5h4",
+     "f2e4",
+     "g1h1",
+     "d3f2",
+     "h4f2",
+     "e4f2"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": -178,
+    "pv": [
+     "g1h1",
+     "e4f2",
+     "f1f2",
+     "c5f2",
+     "d1e2",
+     "f2c5",
+     "c1d2",
+     "b6a6",
+     "e2a6",
+     "b7a6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 28,
+   "type": "cp",
+   "score": -521,
+   "pv": [
+    "c1e3",
+    "c5e3",
+    "d1e2",
+    "e3f2",
+    "f1f2",
+    "b4d3",
+    "e2d3",
+    "b6f2",
+    "g1h1",
+    "f2b2"
+   ]
+  },
+  "id": 24
+ },
+ {
+  "game": 13,
+  "ply": 11,
+  "me": "w",
+  "fen": "r2qkb1r/ppp2ppp/2np1n2/4p3/2BPP1b1/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6",
+  "san": "Bg5",
+  "played": "c1g5",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 199,
+    "pv": [
+     "d1b3",
+     "c6a5",
+     "c4f7",
+     "e8e7",
+     "b3a3",
+     "e7f7",
+     "a3a5",
+     "e5d4",
+     "c3d4",
+     "c7c5"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 74,
+    "pv": [
+     "d4d5",
+     "c6b8",
+     "c4d3",
+     "f8e7",
+     "h2h3",
+     "g4h5",
+     "c3c4",
+     "b8a6",
+     "b1c3",
+     "a6c5"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": 58,
+    "pv": [
+     "e1g1",
+     "f8e7",
+     "d4d5",
+     "c6b8",
+     "h2h3",
+     "g4h5",
+     "c4d3",
+     "h5g6",
+     "f1e1",
+     "b8d7"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 23,
+   "type": "cp",
+   "score": -20,
+   "pv": [
+    "c1g5",
+    "f8e7"
+   ]
+  },
+  "id": 25
+ },
+ {
+  "game": 13,
+  "ply": 15,
+  "me": "w",
+  "fen": "r2qk2r/ppp2ppp/2np1b2/4p3/2BPP1b1/2P2N2/PP3PPP/RN1QK2R w KQkq - 0 8",
+  "san": "Bb5",
+  "played": "c4b5",
+  "kind": "조용한 수",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -5,
+    "pv": [
+     "d4d5"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -43,
+    "pv": [
+     "d4e5",
+     "c6e5",
+     "c4e2",
+     "e5g6",
+     "e1g1",
+     "g6f4",
+     "f1e1",
+     "f4e2",
+     "d1e2",
+     "e8g8"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -95,
+    "pv": [
+     "d1b3",
+     "e8g8",
+     "d4e5",
+     "c6a5",
+     "b3b4",
+     "a5c4",
+     "b4c4",
+     "g4f3",
+     "e5f6",
+     "f3e4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 27,
+   "type": "cp",
+   "score": -186,
+   "pv": [
+    "c4b5",
+    "e5d4"
+   ]
+  },
+  "id": 26
+ },
+ {
+  "game": 14,
+  "ply": 58,
+  "me": "b",
+  "fen": "r5k1/1p3pp1/1p3bP1/3B4/3n4/P2P3r/1P6/1K1R3R b - - 0 29",
+  "san": "Ne6",
+  "played": "d4e6",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 381,
+    "pv": [
+     "h3h1"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 348,
+    "pv": [
+     "h3h6",
+     "h1h6",
+     "g7h6",
+     "d1f1",
+     "g8g7",
+     "g6f7",
+     "a8d8",
+     "a3a4",
+     "d4c6",
+     "d5a2"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": -79,
+    "pv": [
+     "h3h4",
+     "h1h4",
+     "f6h4",
+     "d1h1",
+     "d4f5",
+     "d5f7",
+     "g8f8",
+     "f7e6",
+     "a8a5",
+     "h1f1"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 26,
+   "type": "cp",
+   "score": -688,
+   "pv": [
+    "d4e6",
+    "h1h3"
+   ]
+  },
+  "id": 27
+ },
+ {
+  "game": 15,
+  "ply": 61,
+  "me": "w",
+  "fen": "8/5k2/3Qp2p/1b1pB3/3Pq3/2P5/P2K1P2/R4R2 w - - 5 31",
+  "san": "Qd8",
+  "played": "d6d8",
+  "kind": "종반",
+  "best": [
+   {
+    "depth": 24,
+    "type": "mate",
+    "score": 9,
+    "pv": [
+     "d6c7",
+     "f7e8",
+     "c7b8",
+     "e8f7",
+     "b8b7",
+     "f7e8",
+     "b7b5",
+     "e8f7",
+     "b5d7",
+     "f7g6"
+    ]
+   },
+   {
+    "depth": 24,
+    "type": "cp",
+    "score": 2212,
+    "pv": [
+     "c3c4"
+    ]
+   },
+   {
+    "depth": 23,
+    "type": "cp",
+    "score": 1041,
+    "pv": [
+     "f1d1",
+     "e4d3",
+     "d2c1",
+     "d3c3",
+     "c1b1",
+     "h6h5",
+     "d6c7",
+     "c3c7",
+     "e5c7",
+     "f7f6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 39,
+   "type": "cp",
+   "score": 0,
+   "pv": [
+    "d6d8",
+    "e4d3",
+    "d2c1",
+    "d3c3",
+    "c1d1",
+    "c3d3",
+    "d1c1"
+   ]
+  },
+  "id": 28
+ },
+ {
+  "game": 16,
+  "ply": 24,
+  "me": "b",
+  "fen": "r1bqk2r/ppp1npp1/1b1p3p/n2PP3/2B4B/N4N2/PP3PPP/R2Q1RK1 b kq - 1 12",
+  "san": "Bg4",
+  "played": "c8g4",
+  "kind": "전술",
+  "best": [
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": -89,
+    "pv": [
+     "a5c4"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": -139,
+    "pv": [
+     "d6e5",
+     "f3e5",
+     "a5c4",
+     "d1a4",
+     "c8d7",
+     "a4c4",
+     "e8g8",
+     "d5d6",
+     "c7d6",
+     "e5g6"
+    ]
+   },
+   {
+    "depth": 20,
+    "type": "cp",
+    "score": -294,
+    "pv": [
+     "g7g5",
+     "e5d6",
+     "c7d6",
+     "c4b5",
+     "c8d7",
+     "h4g3",
+     "e8g8",
+     "b5d7",
+     "d8d7",
+     "b2b4"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 23,
+   "type": "cp",
+   "score": -521,
+   "pv": [
+    "c8g4"
+   ]
+  },
+  "id": 29
+ },
+ {
+  "game": 16,
+  "ply": 34,
+  "me": "b",
+  "fen": "r3k2r/ppp1npp1/1b5p/3qN3/7B/6QP/PP3PP1/R4RK1 b kq - 1 17",
+  "san": "Ng6",
+  "played": "e7g6",
+  "kind": "방어",
+  "best": [
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 209,
+    "pv": [
+     "e7f5",
+     "g3f4",
+     "f5h4",
+     "f4h4",
+     "e8g8",
+     "e5c4",
+     "b6d4",
+     "a1d1",
+     "c7c5",
+     "c4e3"
+    ]
+   },
+   {
+    "depth": 22,
+    "type": "cp",
+    "score": 71,
+    "pv": [
+     "g7g5",
+     "a1d1",
+     "b6d4",
+     "g3g4",
+     "c7c5",
+     "h4g3",
+     "e8g8",
+     "f1e1",
+     "a8e8",
+     "h3h4"
+    ]
+   },
+   {
+    "depth": 21,
+    "type": "cp",
+    "score": 72,
+    "pv": [
+     "f7f6",
+     "f1e1",
+     "e8c8",
+     "g3g4",
+     "c8b8",
+     "a1d1",
+     "b6d4",
+     "e5f3",
+     "e7c6",
+     "g4g6"
+    ]
+   }
+  ],
+  "after": {
+   "depth": 27,
+   "type": "cp",
+   "score": -586,
+   "pv": [
+    "e7g6",
+    "e5g6",
+    "f7g6",
+    "a1d1",
+    "d5f5",
+    "f1e1",
+    "e8f8",
+    "e1e5",
+    "f5f7",
+    "g3a3"
+   ]
+  },
+  "id": 30
+ }
+]

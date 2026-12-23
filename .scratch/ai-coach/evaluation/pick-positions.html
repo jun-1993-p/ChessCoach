@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평가 국면 고르기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f2;color:#22271f;font:16px/1.6 "Malgun Gothic",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:24px;margin:0 0 4px}
+#nav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}
+#nav button{width:34px;height:32px;padding:0}
+#nav .on{outline:3px solid #22271f}
+#nav .pick{background:#2f6b3c;color:#fff}
+#nav .seen:not(.pick){background:#cfd4c9}
+.row{display:flex;flex-wrap:wrap;gap:24px}
+#bd{flex:1 1 360px;max-width:480px}
+#side{flex:1 1 320px}
+svg{width:100%;display:block}
+button{font:inherit;border:1px solid #9aa292;background:#fff;color:inherit;border-radius:6px;padding:6px 14px;cursor:pointer}
+button.main{background:#2f6b3c;border-color:#2f6b3c;color:#fff}
+textarea{width:100%;font:inherit;padding:8px;border:1px solid #9aa292;border-radius:6px}
+#ans{border-left:4px solid #2f6b3c;padding-left:12px;margin:14px 0}
+label.ck{display:block;font-weight:700;margin:14px 0}
+input[type=checkbox]{width:20px;height:20px;vertical-align:-4px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #c9cec3;padding:10px 16px;display:flex;gap:14px;justify-content:center;align-items:center}
+#out{width:100%;height:160px;margin-top:20px}
+</style></head><body><main>
+<h1>설명이 궁금한 국면을 골라 주세요</h1>
+<div>먼저 그 수로 무엇을 노렸는지 적고, 최선의 수를 본 다음 표시하면 돼요. 기억나지 않으면 비워 두세요.</div>
+<div id="nav"></div>
+<div class="row"><div id="bd"></div><div id="side"></div></div>
+<textarea id="out" hidden readonly></textarea>
+</main><footer><span id="cnt"></span><button class="main" id="copy">결과 복사</button></footer>
+<script>
+const D=[{"id": 1, "game": 1, "no": 9, "me": "b", "fen": "r1b1kbnr/p1p2ppp/2p5/4p3/1q6/2N3B1/PPP2PPP/R2QKB1R b KQkq - 3 9", "prev": "b1c3", "played": "f8d6", "best": "b4b2", "be": ["cp", 525], "ae": ["cp", 135]}, {"id": 2, "game": 1, "no": 12, "me": "b", "fen": "r1b1k2r/p1p2ppp/2pb1n2/q3p3/8/P1N3B1/1PP1BPPP/1R1QK2R b Kkq - 2 12", "prev": "f1e2", "played": "c8d7", "best": "f6d5", "be": ["cp", 212], "ae": ["cp", 16]}, {"id": 3, "game": 1, "no": 18, "me": "b", "fen": "1r3rk1/p1p2ppp/3b4/q2pp3/6QP/P5B1/1PP2PP1/1R3RK1 b - - 0 18", "prev": "h3h4", "played": "a5d2", "best": "f7f5", "be": ["cp", 394], "ae": ["cp", 178]}, {"id": 4, "game": 1, "no": 26, "me": "b", "fen": "4r1k1/p1pQ1ppq/5b1p/7P/8/P7/1P3PP1/1R4K1 b - - 1 26", "prev": "g4d7", "played": "h7c2", "best": "h7b1", "be": ["cp", 1417], "ae": ["cp", -623]}, {"id": 5, "game": 2, "no": 9, "me": "b", "fen": "r2qk2r/ppp2pp1/2np1n1p/2b1p2b/2B1P2B/2NP1N1P/PPPQ1PP1/R3K2R b KQkq - 2 9", "prev": "d1d2", "played": "c6d4", "best": "h5f3", "be": ["cp", 170], "ae": ["cp", -84]}, {"id": 6, "game": 2, "no": 12, "me": "b", "fen": "r2qk2r/ppp2pp1/3p1nbp/4p3/2BbP1PB/2NP3P/PPPQ1P2/2KR3R b kq - 2 12", "prev": "e1c1", "played": "d8d7", "best": "f6e4", "be": ["cp", 42], "ae": ["cp", -218]}, {"id": 7, "game": 2, "no": 16, "me": "b", "fen": "r3k2r/1p1q1p2/2pp1pbp/p3p3/B2bP1P1/P1NP3P/1PPQ1P2/2KR3R b kq - 0 16", "prev": "a2a3", "played": "h6h5", "best": "b7b5", "be": ["cp", 112], "ae": ["cp", -76]}, {"id": 8, "game": 2, "no": 21, "me": "b", "fen": "r3k2N/1p1q1p2/2pp4/p3p1pp/B3P1P1/P2P3P/1PP5/2KR3R b q - 0 21", "prev": "g6h8", "played": "h5h4", "best": "e8c8", "be": ["cp", 160], "ae": ["cp", -250]}, {"id": 9, "game": 3, "no": 6, "me": "w", "fen": "r2qkbnr/pp1b1ppp/2n1p3/1BppP3/8/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 6", "prev": "c8d7", "played": "d2d4", "best": "b5c6", "be": ["cp", 9], "ae": ["cp", -188]}, {"id": 10, "game": 3, "no": 11, "me": "w", "fen": "2r1kbnr/1p1b1ppp/pq2p3/3pP3/1n1P4/5N2/PPB2PPP/RNBQ1RK1 w k - 6 11", "prev": "c6b4", "played": "b2b3", "best": "b1a3", "be": ["cp", 8], "ae": ["cp", -825]}, {"id": 11, "game": 6, "no": 14, "me": "w", "fen": "rn1q1rk1/1p1b1ppp/p1n5/1B1QP3/8/2P2N2/P4PPP/R1B2RK1 w - - 0 14", "prev": "a7a6", "played": "b5a4", "best": "b5d3", "be": ["cp", 285], "ae": ["cp", 115]}, {"id": 12, "game": 6, "no": 18, "me": "w", "fen": "r4rk1/2qn1ppp/p1n1b3/1p2P3/4QB2/1BP2N2/P4PPP/R4RK1 w - - 6 18", "prev": "b8d7", "played": "b3c2", "best": "f3g5", "be": ["cp", 759], "ae": ["cp", 240]}, {"id": 13, "game": 6, "no": 19, "me": "w", "fen": "r4rk1/2qn1p1p/p1n1b1p1/1p2P3/4QB2/2P2N2/P1B2PPP/R4RK1 w - - 0 19", "prev": "g7g6", "played": "f4h6", "best": "a1d1", "be": ["cp", 261], "ae": ["cp", 76]}, {"id": 14, "game": 6, "no": 32, "me": "w", "fen": "r2BRnk1/5p1p/p5p1/1p6/6q1/5b2/P5PP/R1Q3K1 w - - 2 32", "prev": "d7f8", "played": "e8f8", "best": "c1b2", "be": ["cp", 464], "ae": ["cp", -628]}, {"id": 15, "game": 7, "no": 10, "me": "b", "fen": "r1bq1rk1/ppp1bpp1/3p1n1p/8/3QP2B/2NB4/PPP2PPP/R4RK1 b - - 1 10", "prev": "g5h4", "played": "b7b6", "best": "c7c6", "be": ["cp", -15], "ae": ["cp", -355]}, {"id": 16, "game": 7, "no": 14, "me": "b", "fen": "r2q1rk1/pbp1bp2/1p3npp/8/5Q1B/2NB4/PPP2PPP/R4RK1 b - - 1 14", "prev": "f5f4", "played": "g8g7", "best": "f6h5", "be": ["cp", 171], "ae": ["cp", -14]}, {"id": 17, "game": 8, "no": 15, "me": "w", "fen": "r1b1kb1r/2q2p1p/p1n1pnp1/1p6/3P4/1BP1BN2/P2N1PPP/R2Q1RK1 w kq - 0 15", "prev": "g7g6", "played": "d1c2", "best": "a2a4", "be": ["cp", 218], "ae": ["cp", 45]}, {"id": 18, "game": 8, "no": 18, "me": "w", "fen": "r3k2r/1bq2pbp/p1n1pnp1/8/B2P4/2P1BN2/2QN1PPP/R4RK1 w kq - 1 18", "prev": "c8b7", "played": "d2c4", "best": "c2b2", "be": ["cp", 137], "ae": ["cp", -17]}, {"id": 19, "game": 8, "no": 31, "me": "w", "fen": "2B5/5pkp/4pqp1/p6n/4Q3/4B3/5PKP/8 w - - 1 31", "prev": "g8g7", "played": "c8b7", "best": "e3d4", "be": ["cp", 671], "ae": ["cp", 86]}, {"id": 20, "game": 8, "no": 33, "me": "w", "fen": "8/1B2qpkp/6p1/p3p2n/Q7/4B3/5PKP/8 w - - 2 33", "prev": "f6e7", "played": "a4a5", "best": "b7f3", "be": ["cp", 133], "ae": ["cp", -499]}, {"id": 21, "game": 8, "no": 42, "me": "w", "fen": "8/6k1/5ppp/3q4/5Q1P/5PK1/8/8 w - - 0 42", "prev": "f7f6", "played": "f4e3", "best": "g3h3", "be": ["cp", -13], "ae": ["cp", -1310]}, {"id": 22, "game": 11, "no": 10, "me": "w", "fen": "r1bq1rk1/bp1p1ppp/p1p2n2/n3p3/Q1BPP3/2P2N2/PP1N1PPP/R1B1K2R w KQ - 0 10", "prev": "c7c6", "played": "b2b4", "best": "c4d3", "be": ["cp", 36], "ae": ["cp", -524]}, {"id": 23, "game": 12, "no": 11, "me": "w", "fen": "r2q1rk1/1pp1bppp/2np1n2/8/B2pP1b1/2P2N2/PPQN1PPP/R1B1K2R w KQ - 0 11", "prev": "e5d4", "played": "c3d4", "best": "a4c6", "be": ["cp", 88], "ae": ["cp", -87]}, {"id": 24, "game": 12, "no": 18, "me": "w", "fen": "r4rk1/1p3ppp/1q6/2bpP3/1n2n3/1B3N2/PP3PPP/R1BQ1RK1 w - - 2 18", "prev": "d8b6", "played": "c1e3", "best": "d1e2", "be": ["cp", 100], "ae": ["cp", -521]}, {"id": 25, "game": 13, "no": 6, "me": "w", "fen": "r2qkb1r/ppp2ppp/2np1n2/4p3/2BPP1b1/2P2N2/PP3PPP/RNBQK2R w KQkq - 1 6", "prev": "g8f6", "played": "c1g5", "best": "d1b3", "be": ["cp", 199], "ae": ["cp", -20]}, {"id": 26, "game": 13, "no": 8, "me": "w", "fen": "r2qk2r/ppp2ppp/2np1b2/4p3/2BPP1b1/2P2N2/PP3PPP/RN1QK2R w KQkq - 0 8", "prev": "e7f6", "played": "c4b5", "best": "d4d5", "be": ["cp", -5], "ae": ["cp", -186]}, {"id": 27, "game": 14, "no": 29, "me": "b", "fen": "r5k1/1p3pp1/1p3bP1/3B4/3n4/P2P3r/1P6/1K1R3R b - - 0 29", "prev": "h5g6", "played": "d4e6", "best": "h3h1", "be": ["cp", 381], "ae": ["cp", -688]}, {"id": 28, "game": 15, "no": 31, "me": "w", "fen": "8/5k2/3Qp2p/1b1pB3/3Pq3/2P5/P2K1P2/R4R2 w - - 5 31", "prev": "d7b5", "played": "d6d8", "best": "d6c7", "be": ["mate", 9], "ae": ["cp", 0]}, {"id": 29, "game": 16, "no": 12, "me": "b", "fen": "r1bqk2r/ppp1npp1/1b1p3p/n2PP3/2B4B/N4N2/PP3PPP/R2Q1RK1 b kq - 1 12", "prev": "g5h4", "played": "c8g4", "best": "a5c4", "be": ["cp", -89], "ae": ["cp", -521]}, {"id": 30, "game": 16, "no": 17, "me": "b", "fen": "r3k2r/ppp1npp1/1b5p/3qN3/7B/6QP/PP3PP1/R4RK1 b kq - 1 17", "prev": "f3g3", "played": "e7g6", "best": "e7f5", "be": ["cp", 209], "ae": ["cp", -586]}];
+const KEY='coach-eval-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let k=0;const $=q=>document.querySelector(q),st=()=>S[D[k].id]??={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const N={p:'폰',n:'나이트',b:'비숍',r:'룩',q:'퀸',k:'킹'},G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
+function pieces(f){const o={};f.split(' ')[0].split('/').forEach((r,i)=>{let c=0;for(const h of r)if(+h)c+=+h;else{o['abcdefgh'[c]+(8-i)]=h;c++}});return o}
+function name(d,u){const p=pieces(d.fen);
+ if(p[u.slice(0,2)].toLowerCase()==='k'&&Math.abs(u.charCodeAt(0)-u.charCodeAt(2))===2)return u[2]==='g'?'킹 쪽 캐슬링':'퀸 쪽 캐슬링';
+ return `${N[p[u.slice(0,2)].toLowerCase()]} ${u.slice(0,2)} → ${u.slice(2,4)}`+(p[u.slice(2,4)]?` (${N[p[u.slice(2,4)].toLowerCase()]} 잡기)`:'')}
+function board(d,show){const b=d.me==='b',xy=s=>{let x=s.charCodeAt(0)-97,y=8-s[1];return b?[7-x,7-y]:[x,y]};
+ let h='<svg viewBox="0 0 8.4 8.4" role="img" aria-label="체스판"><defs><marker id="a" markerWidth="3" markerHeight="3" refX="1.6" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3z" fill="context-stroke"/></marker></defs><g transform="translate(.4 0)">';
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${(x+y)%2?'#7f9a78':'#e9ecdc'}"/>`;
+ if(d.prev)for(const s of[d.prev.slice(0,2),d.prev.slice(2,4)]){const[x,y]=xy(s);h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#e2c13d" opacity=".55"/>`}
+ for(const[s,p]of Object.entries(pieces(d.fen))){const[x,y]=xy(s),w=p<'a';h+=`<text transform="translate(${x+.5} ${y+.8}) scale(.01)" font-size="84" text-anchor="middle" font-family="Segoe UI Symbol" paint-order="stroke" stroke-linejoin="round" fill="${w?'#fff':'#111'}" stroke="${w?'#111':'none'}" stroke-width="${w?7:0}">${G[p.toLowerCase()]}\uFE0E</text>`}
+ const ar=(u,c)=>{const[x,y]=xy(u.slice(0,2)),[X,Y]=xy(u.slice(2,4)),l=Math.hypot(X-x,Y-y),t=(l-.2)/l;return`<line x1="${x+.5}" y1="${y+.5}" x2="${x+.5+(X-x)*t}" y2="${y+.5+(Y-y)*t}" stroke="${c}" stroke-width=".13" opacity=".85" marker-end="url(#a)"/>`};
+ h+=ar(d.played,'#c0392b');if(show)h+=ar(d.best,'#1f5fbf');
+ h+='</g>';for(let i=0;i<8;i++){h+=`<text x=".2" y="${i+.6}" font-size=".26" text-anchor="middle">${b?i+1:8-i}</text><text x="${i+.9}" y="8.3" font-size=".26" text-anchor="middle">${'abcdefgh'[b?7-i:i]}</text>`}
+ return h+'</svg>'}
+const ev=(t,s)=>t==='mate'?(s>0?`${s}수 안에 메이트`:`${-s}수 안에 메이트를 당함`):(s>0?'+':'')+(s/100).toFixed(1);
+function draw(){const d=D[k],s=st();
+ $('#nav').innerHTML=D.map((x,i)=>{const t=S[x.id]||{};return`<button data-i="${i}" class="${i===k?'on ':''}${t.pick?'pick ':''}${t.show?'seen':''}" aria-label="${x.id}번 국면">${x.id}</button>`}).join('');
+ $('#bd').innerHTML=board(d,s.show);
+ $('#side').innerHTML=`<b>${d.id}번 국면</b><div>대국 ${d.game}의 ${d.no}수째, 내 색은 ${d.me==='w'?'백':'흑'}이에요. 노란 칸은 상대가 방금 둔 수예요.</div>
+ <p><b style="color:#c0392b">내가 둔 수</b>: ${name(d,d.played)}</p>
+ <label>이 수로 무엇을 노렸나요?<textarea id="aim" rows="2"></textarea></label>
+ ${s.show?`<div id="ans"><b style="color:#1f5fbf">최선의 수</b>: ${name(d,d.best)}<br>평가: 최선 ${ev(...d.be)}, 내 수 ${ev(...d.ae)} <br><small>+는 내가 유리하다는 뜻이에요.</small></div>
+ <label class="ck"><input type="checkbox" id="pick" ${s.pick?'checked':''}> 왜 좋은 수인지 설명이 궁금해요</label>
+ <label>특히 궁금한 점 (선택)<textarea id="ask" rows="2"></textarea></label>`:'<p><button class="main" id="show">최선의 수 보기</button></p>'}
+ <p><button id="pv" ${k?'':'disabled'}>이전</button> <button id="nx" ${k<D.length-1?'':'disabled'}>다음</button></p>`;
+ $('#aim').value=s.aim||'';$('#aim').oninput=e=>{s.aim=e.target.value;save()};
+ if(s.show){$('#ask').value=s.ask||'';$('#ask').oninput=e=>{s.ask=e.target.value;save()};$('#pick').onchange=e=>{s.pick=e.target.checked;save();draw()}}
+ else $('#show').onclick=()=>{s.show=1;save();draw()};
+ $('#pv').onclick=()=>{k--;draw()};$('#nx').onclick=()=>{k++;draw()};
+ $('#cnt').textContent=`고른 국면 ${D.filter(x=>S[x.id]?.pick).length}개`}
+$('#nav').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){k=+i;draw()}};
+$('#copy').onclick=async()=>{const c=x=>(x||'').replace(/\s+/g,' ').trim();
+ const t=D.filter(x=>{const s=S[x.id]||{};return s.pick||c(s.aim)||c(s.ask)}).map(x=>{const s=S[x.id];return`${x.id}번${s.pick?' [궁금]':''}`+(c(s.aim)?` / 노림: ${c(s.aim)}`:'')+(c(s.ask)?` / 질문: ${c(s.ask)}`:'')}).join('\n')||'고른 국면이 없어요';
+ const o=$('#out');o.hidden=false;o.value=t;o.select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}
+ $('#copy').textContent=ok?'복사했어요':'위 글을 직접 복사해 주세요';setTimeout(()=>$('#copy').textContent='결과 복사',2500)};
+if(location.hash==='#test'){S={1:{show:1,pick:true,aim:'시험'}};}
+draw();
+</script></body></html>
