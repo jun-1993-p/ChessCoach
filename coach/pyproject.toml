@@ -1,0 +1,17 @@
+[project]
+name = "coach"
+version = "0.1.0"
+description = "둔 수의 의도를 설명하는 체스 코치예요."
+requires-python = "==3.14.*"
+dependencies = ["chess==2.0.0"]
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0"]
+
+[tool.mypy]
+strict = true
+files = ["server", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
