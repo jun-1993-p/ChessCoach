@@ -10,6 +10,10 @@
 - 트리아지 상태는 각 이슈 파일 상단의 `Status:` 줄에 기록해요(라벨 문자열은 `triage-labels.md` 참고).
 - 댓글과 대화 기록은 파일 끝의 `## Comments` 제목 아래에 덧붙여요.
 
+## 구현 티켓을 끝낼 때
+
+완료 조건을 확인한 것만 체크하고, `Status: resolved`로 바꾸고, 구현하며 정한 것과 남긴 것을 `## Comments`에 날짜와 함께 적어요. 이 변경은 구현과 같은 커밋에 넣어요.
+
 ## 스킬이 "publish to the issue tracker"라고 할 때
 
 `.scratch/<feature-slug>/` 아래에 새 파일을 만들어요(디렉터리가 없으면 함께 만들어요).

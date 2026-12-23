@@ -13,9 +13,12 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8765, help="쓸 포트 번호예요(기본 8765)")
     parser.add_argument("--no-browser", action="store_true", help="브라우저를 열지 않아요")
     parser.add_argument("--engine", default=str(STOCKFISH), help="쓸 UCI 엔진의 경로예요")
+    parser.add_argument("--nodes", type=int, default=Engine.nodes, help=f"국면마다 볼 노드 수예요(기본 {Engine.nodes}). 줄이면 빠르지만 덜 정확해요")
     options = parser.parse_args()
+    if options.nodes < 1:
+        parser.error("--nodes는 1 이상이어야 해요.")
     try:
-        server = create_server(options.port, engine=Engine([options.engine]))
+        server = create_server(options.port, engine=Engine([options.engine], nodes=options.nodes))
     except OSError:
         sys.exit(f"{options.port}번 포트를 쓸 수 없어요. 이미 켜져 있는지 확인하거나 --port로 다른 번호를 골라 주세요.")
     address = f"http://{HOST}:{server.server_address[1]}/"

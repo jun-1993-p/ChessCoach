@@ -15,6 +15,7 @@
 /
 ├── GLOSSARY.md
 ├── docs/adr/
+├── coach/
 ├── cpp/
 └── py/
 ```

@@ -7,7 +7,12 @@
 ```
 uv run python -m server     # 코치를 켜고 브라우저를 열어요
 uv run python -m tests      # 타입 검사와 테스트를 돌려요
+node tools/check_screen.mjs # 화면을 Chrome에서 눌러 보고 스크린샷을 남겨요
 ```
+
+`web/`을 고치면 `check_screen.mjs`를 돌리고 `tools/screenshots/`의 모양도 직접 봐요. 화면은 `python -m tests`가 확인하지 않아요. Node.js 22 이상, Chrome, Stockfish가 필요하고, Chrome이 다른 곳에 있으면 환경 변수 `CHROME`에 경로를 적어요.
+
+화면을 만들며 직접 볼 때는 `uv run python -m server --nodes 60000`으로 분석을 빨리 끝내요. 결과가 부정확해서 실제 복기에는 쓰지 않아요.
 
 ## 체스 엔진
 
