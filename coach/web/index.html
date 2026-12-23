@@ -23,22 +23,12 @@
   <button class="primary" id="begin">복기 시작</button>
 </form>
 <section id="review" hidden aria-label="복기">
-  <div id="analysis" hidden>
-    <h2>내 승률 <small><span class="mistake">●</span> 실수</small></h2>
-    <div id="graph"><p id="tip" hidden></p></div>
-    <div class="progress">
-      <progress id="progress"></progress>
-      <span id="status" role="status"></span>
-      <button type="button" id="stop">멈추기</button>
-      <button type="button" id="retry">다시 분석</button>
-    </div>
-    <div id="moments" hidden>
-      <h2>자세히 볼 수</h2>
-      <ul id="picked"></ul>
-      <details id="rest"><summary></summary><ul></ul></details>
-    </div>
+  <div class="progress" id="analysis">
+    <progress id="progress" aria-label="분석 진행"></progress>
+    <span id="status" role="status"></span>
+    <button type="button" id="stop">멈추기</button>
+    <button type="button" id="retry">다시 분석</button>
   </div>
-  <div class="side"><h2>수 목록</h2><ol id="moves"></ol></div>
   <div class="center">
     <div id="board"></div>
     <div class="controls">
@@ -47,8 +37,50 @@
       <button type="button" data-go="next" aria-label="다음 수">▶</button>
       <button type="button" data-go="last" aria-label="마지막으로">⏭</button>
       <button type="button" id="flip">판 뒤집기</button>
+      <button type="button" id="leave" hidden>대국으로 돌아가기</button>
     </div>
     <p id="now" aria-live="polite"></p>
+    <div id="lines" hidden>
+      <div class="sequence" data-line="played"><h2 class="mistake">내 수</h2><ol></ol><button type="button" class="more"></button></div>
+      <div class="sequence" data-line="best"><h2 class="best">최선의 수</h2><ol></ol><button type="button" class="more"></button></div>
+    </div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> 한 수씩 · <kbd>Home</kbd> <kbd>End</kbd> 처음과 끝 · <kbd>Esc</kbd> 수순에서 대국으로</p>
+  </div>
+  <div id="panel">
+    <h2 id="title" tabindex="-1"></h2>
+    <div id="overview">
+      <p id="waiting"></p>
+      <div id="moments" hidden>
+        <ul id="picked"></ul>
+        <details id="rest"><summary></summary><ul></ul></details>
+      </div>
+    </div>
+    <div id="detail">
+      <p id="change"></p>
+      <p id="reason"></p>
+      <div id="steps" hidden>
+        <section data-step="0">
+          <p>최선의 수를 보기 전에, 이 수로 무엇을 노렸는지 떠올려 보세요.</p>
+          <button type="button" class="primary" id="reveal">최선의 수 보기</button>
+          <p id="reveal-error" class="mistake" role="alert"></p>
+        </section>
+        <section data-step="1"><h3>요약</h3><p id="summary"></p></section>
+        <section data-step="2"><h3 class="mistake">놓친 것</h3><p id="missed"></p></section>
+        <section data-step="3"><h3 class="best">최선의 수가 하는 일</h3><p id="does"></p></section>
+        <section data-step="4"><h3>정리</h3><p id="wrap"></p><button type="button" class="primary" id="onward"></button></section>
+        <div id="pager">
+          <button type="button" id="previous">이전</button>
+          <span id="place" role="status"></span>
+          <button type="button" class="primary" id="following">다음</button>
+        </div>
+      </div>
+      <button type="button" id="back">자세히 볼 수 목록</button>
+    </div>
+  </div>
+  <details id="list"><summary>수 목록</summary><h2>수 목록</h2><ol id="moves"></ol></details>
+  <div id="flow">
+    <h2>내 승률 <small><span class="mistake">●</span> 실수</small></h2>
+    <div id="graph"><p id="tip" hidden></p></div>
   </div>
 </section>
 </main>

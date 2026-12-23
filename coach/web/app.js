@@ -8,6 +8,16 @@ let flipped = false;
 let color = null; // 내 색이에요. 그래프와 실수는 이 색을 기준으로 해요.
 let analysis = null;
 let hovered = null; // 그래프에서 마우스가 가리키는 수예요.
+let revealed = new Map(); // 최선의 수를 본 실수마다의 수순이에요. 열쇠는 몇 번째 수인지예요.
+let step = 0; // 좁은 화면에서 보는 단계예요. 0은 최선의 수를 보기 전이에요.
+let playing = null; // 판에서 재생하는 수순이에요. { name: "played" | "best", index: 지금까지 둔 수의 개수 }
+let expanded = new Set(); // 6수 뒤까지 펼친 수순의 이름이에요.
+
+const NO_SERVER = "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.";
+const PIECES = { N: "나이트", B: "비숍", R: "룩", Q: "퀸", K: "킹" };
+const LAST_STEP = 4;
+const SHORT = 6; // 수순은 처음에 여기까지만 보여줘요.
+const WIDE = matchMedia("(min-width: 960px)"); // style.css의 기준과 같아요.
 
 function make(name, attributes, text) {
   const node = document.createElementNS(SVG, name);
@@ -16,7 +26,17 @@ function make(name, attributes, text) {
   return node;
 }
 
-function drawBoard(fen, lastMove) {
+/** 칸의 가운데를 잇는 화살표예요. */
+function arrow([x1, y1], [x2, y2], name) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const [dx, dy] = [(x2 - x1) / length, (y2 - y1) / length];
+  const point = (along, side) => `${x1 + dx * along - dy * side},${y1 + dy * along + dx * side}`;
+  const neck = length - 38;
+  const points = [point(0, 7), point(neck, 7), point(neck, 22), point(length, 0), point(neck, -22), point(neck, -7), point(0, -7)];
+  return make("polygon", { points: points.join(" "), class: `arrow ${name}` });
+}
+
+function drawBoard({ fen, last: lastMove, arrows }) {
   const svg = make("svg", { viewBox: "0 0 830 830", role: "img", "aria-label": flipped ? "흑 쪽에서 본 체스판" : "백 쪽에서 본 체스판" });
   const place = (file, rank) => (flipped ? [30 + (7 - file) * 100, rank * 100] : [30 + file * 100, (7 - rank) * 100]);
   const last = lastMove ? [lastMove.slice(0, 2), lastMove.slice(2, 4)] : [];
@@ -37,6 +57,8 @@ function drawBoard(fen, lastMove) {
       svg.append(make("text", { x: x + 50, y: y + 80, "font-size": 84, class: `piece ${color}` }, GLYPHS[letter.toLowerCase()] + "\uFE0E"));
     }
   });
+  const middle = (square) => place("abcdefgh".indexOf(square[0]), square[1] - 1).map((edge) => edge + 50);
+  for (const [uci, name] of arrows) svg.append(arrow(middle(uci.slice(0, 2)), middle(uci.slice(2, 4)), name));
   for (let i = 0; i < 8; i++) {
     svg.append(make("text", { x: 14, y: place(0, i)[1] + 58, class: "name" }, i + 1));
     svg.append(make("text", { x: place(i, 0)[0] + 50, y: 824, class: "name" }, "abcdefgh"[i]));
@@ -52,9 +74,17 @@ function numbering(index) {
 }
 
 /** `target`수째에 둔 수를 "3수째 백 Nf3"처럼 불러요. */
-function moveName(target) {
+function moveName(target, san = game.moves[target - 1].san) {
   const { number, white } = numbering(target - 1);
-  return `${number}수째 ${white ? "백" : "흑"} ${game.moves[target - 1].san}`;
+  return `${number}수째 ${white ? "백" : "흑"} ${san}`;
+}
+
+/** 글에서 쓰는 수의 이름이에요. `Na3`은 "나이트 a3", `h8=Q`는 "폰 h8 퀸 승진"이에요. */
+function spoken(san) {
+  if (san.startsWith("O-O-O")) return "퀸사이드 캐슬링";
+  if (san.startsWith("O-O")) return "킹사이드 캐슬링";
+  const [, square, promoted] = san.match(/([a-h][1-8])(?:=([NBRQ]))?[+#]?$/);
+  return `${PIECES[san[0]] ?? "폰"} ${square}${promoted ? ` ${PIECES[promoted]} 승진` : ""}`;
 }
 
 function listMoves() {
@@ -74,7 +104,7 @@ function listMoves() {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = move.san;
-    button.onclick = () => go(index + 1);
+    button.onclick = () => pick(index + 1);
     row.append(button);
   });
 }
@@ -84,21 +114,237 @@ function clockText(seconds) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
+/** 대국의 `target`수째로 가요. 재생하던 수순에서는 나와요. */
 function go(target) {
   ply = Math.max(0, Math.min(game.moves.length, target));
-  const move = game.moves[ply - 1];
-  drawGraph();
-  drawBoard(move ? move.fen : game.start, move?.uci);
-  const buttons = $("#moves").querySelectorAll("button");
-  buttons.forEach((button, index) => button.toggleAttribute("aria-current", index === ply - 1));
+  playing = null;
+  expanded = new Set();
+  step = revealed.has(ply) ? 1 : 0;
+  write("#reveal-error", "");
+  draw();
+}
+
+/** 목록이나 그래프에서 수를 골라요. 좁은 화면에서는 판이 위에 있어서 판까지 올라가요. */
+function pick(target) {
+  go(target);
+  if (!WIDE.matches) $("#board").scrollIntoView({ block: "nearest" });
+}
+
+/** 같은 국면에서 시작하는 두 수순이에요. 내 수순은 실제로 둔 수부터 시작해요. */
+function lineMoves(name) {
+  const lines = revealed.get(ply);
+  if (!lines) return [];
+  return name === "best" ? lines.best : [game.moves[ply - 1], ...lines.played];
+}
+
+function shownMoves(name) {
+  return expanded.has(name) ? lineMoves(name) : lineMoves(name).slice(0, SHORT);
+}
+
+function play(name, index) {
+  playing = { name, index: Math.max(0, Math.min(shownMoves(name).length, index)) };
+  step = name === "played" ? 2 : 3; // 창이 좁아져도 재생하는 수순이 보이는 단계예요.
+  draw();
+}
+
+function leaveLine() {
+  playing = null;
+  draw();
+  // 초점이 수순에 남으면 화살표 키가 다시 수순을 재생해요.
+  if (document.activeElement.closest(".sequence")) $("#title").focus();
+}
+
+/** 버튼과 키보드로 넘겨요. 수순을 재생하고 있으면 그 수순 안에서 움직여요. */
+function move(where) {
+  const [now, end] = playing ? [playing.index, shownMoves(playing.name).length] : [ply, game.moves.length];
+  const target = { first: 0, back: now - 1, next: now + 1, last: end }[where];
+  if (playing) play(playing.name, target);
+  else go(target);
+}
+
+function fenAfter(target) {
+  return target ? game.moves[target - 1].fen : game.start;
+}
+
+/** 지금 판에 보여줄 국면과 화살표예요. */
+function position() {
+  if (playing?.index) {
+    const { fen, uci } = lineMoves(playing.name)[playing.index - 1];
+    return { fen, last: uci, arrows: [[uci, playing.name]] };
+  }
+  if (playing) return { fen: fenAfter(ply - 1), arrows: [] };
+  const played = game.moves[ply - 1];
+  // 실수는 두기 전의 국면에서 봐야 최선의 수와 비교할 수 있어요.
+  if (mistakeAt(ply)) {
+    const best = revealed.get(ply)?.best[0];
+    return { fen: fenAfter(ply - 1), arrows: [[played.uci, "played"], ...(best ? [[best.uci, "best"]] : [])] };
+  }
+  return { fen: fenAfter(ply), last: played?.uci, arrows: [] };
+}
+
+function nowText() {
+  if (playing) {
+    const label = playing.name === "best" ? "최선의 수 수순" : "내 수 수순";
+    const { index, name } = playing;
+    return `${label} ${index}/${shownMoves(name).length} · ${index ? moveName(ply + index - 1, lineMoves(name)[index - 1].san) : "두기 전 국면"}`;
+  }
+  if (!game.moves.length) return `${game.start.split(" ")[1] === "w" ? "백" : "흑"}이 둘 차례예요.`;
+  if (!ply) return "시작 국면이에요.";
+  const { clock } = game.moves[ply - 1];
+  return [moveName(ply), ...(mistakeAt(ply) ? ["두기 전 국면"] : []), ...(clock === null ? [] : [`남은 시간 ${clockText(clock)}`])].join(" · ");
+}
+
+/** 같은 글을 다시 넣으면 화면 낭독기가 또 읽을 수 있어서, 바뀔 때만 넣어요. */
+function write(selector, text) {
+  if ($(selector).textContent !== text) $(selector).textContent = text;
+}
+
+/** 목록에서 지금 수를 표시해요. Tab으로는 목록마다 한 번만 멈추고, 그 안에서는 화살표 키로 움직여요. */
+function markCurrent(buttons, current) {
+  const focused = [...buttons].includes(document.activeElement);
+  buttons.forEach((button, index) => {
+    if (index === current) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+    button.tabIndex = index === Math.max(0, current) ? 0 : -1;
+  });
+  if (focused) buttons[Math.max(0, current)].focus({ preventScroll: true });
+}
+
+function drawMoves() {
   const list = $("#moves");
+  const buttons = list.querySelectorAll("button");
+  markCurrent(buttons, ply - 1);
   const current = buttons[ply - 1];
-  if (current) {
-    const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
-    if (offset < 0 || offset > list.clientHeight - 40) list.scrollTop += offset - list.clientHeight / 2;
-  } else list.scrollTop = 0;
-  if (!move) { $("#now").textContent = game.moves.length ? "시작 국면이에요." : `${game.start.split(" ")[1] === "w" ? "백" : "흑"}이 둘 차례예요.`; return; }
-  $("#now").textContent = moveName(ply) + (move.clock === null ? "" : ` · 남은 시간 ${clockText(move.clock)}`);
+  if (!current) { list.scrollTop = 0; return; }
+  const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (offset < 0 || offset > list.clientHeight - 40) list.scrollTop += offset - list.clientHeight / 2;
+}
+
+function drawLines() {
+  $("#lines").hidden = !(mistakeAt(ply) && revealed.has(ply));
+  $("#lines").dataset.step = step;
+  if ($("#lines").hidden) return;
+  for (const box of document.querySelectorAll(".sequence")) {
+    const name = box.dataset.line;
+    const moves = shownMoves(name);
+    const list = box.querySelector("ol");
+    // 버튼을 다시 만들면 키보드 초점을 잃어서, 수순이 바뀔 때만 만들어요.
+    const key = `${game.id} ${ply} ${moves.length}`;
+    if (list.dataset.key !== key) {
+      list.dataset.key = key;
+      list.replaceChildren(...moves.map(({ san }, index) => {
+        const item = document.createElement("li");
+        const button = Object.assign(document.createElement("button"), { type: "button", textContent: san });
+        button.setAttribute("aria-label", moveName(ply + index, san));
+        button.onclick = () => play(name, index + 1);
+        item.append(button);
+        return item;
+      }));
+    }
+    markCurrent(list.querySelectorAll("button"), playing?.name === name ? playing.index - 1 : -1);
+    const rest = lineMoves(name).length - SHORT;
+    const more = box.querySelector(".more");
+    more.hidden = rest <= 0;
+    more.textContent = expanded.has(name) ? "접기" : `${rest}수 더 보기`;
+    more.setAttribute("aria-expanded", expanded.has(name));
+  }
+}
+
+function drawPanel() {
+  const mistake = mistakeAt(ply);
+  const moments = analysis?.moments;
+  const picked = pickedMistakes();
+  const order = picked.findIndex((moment) => moment.ply === ply);
+  $("#panel").hidden = !game.moves.length;
+  $("#overview").hidden = ply > 0;
+  $("#detail").hidden = ply === 0;
+  if (!ply) {
+    write("#title", moments ? "자세히 볼 수" : "대국 훑어보기");
+    $("#waiting").hidden = Boolean(moments);
+    write("#waiting", !analysis || analysis.state === "running"
+      ? "분석이 끝나면 자세히 볼 수를 골라 드려요. 그동안 대국을 넘겨 봐도 돼요."
+      : "분석이 끝나지 않아서 자세히 볼 수를 고르지 못했어요.");
+    return;
+  }
+
+  write("#title", moveName(ply));
+  const [before, after] = [analysis?.win[ply - 1] ?? null, analysis?.win[ply] ?? null];
+  const mine = numbering(ply - 1).white === (color === "white");
+  const label = mistake ? "실수" : mine ? "내 수" : "상대의 수";
+  write("#change", `${label} · ${before === null || after === null ? "아직 분석하지 않았어요" : `내 승률 ${before}% → ${after}%`}`);
+  const moment = moments?.mistakes.find((each) => each.ply === ply);
+  write("#reason", moment ? mistakeReason(moment) : moments?.good?.ply === ply ? goodReason(moments.good) : "");
+  $("#reason").hidden = !$("#reason").textContent;
+
+  const lines = mistake && revealed.get(ply);
+  $("#steps").hidden = !mistake;
+  $("#steps").dataset.step = step;
+  // 넓은 화면에서는 최선의 수를 본 뒤의 단계를 한꺼번에 보여줘요.
+  for (const section of $("#steps").querySelectorAll("section")) section.hidden = (section.dataset.step === "0") === Boolean(lines);
+  $("#pager").hidden = !lines;
+  if (!lines) return;
+  const [played, reply] = lineMoves("played");
+  const best = lines.best[0];
+  write("#summary", `${spoken(played.san)} 대신 ${spoken(best.san)}, 승률 ${mistake.drop}%p 차이예요.`);
+  write("#missed", reply ? `상대의 가장 좋은 응수: ${spoken(reply.san)}` : "이 수로 대국이 끝났어요.");
+  write("#does", `최선의 수: ${spoken(best.san)}`);
+  write("#wrap", !moments ? "분석이 끝나면 자세히 볼 실수를 골라 드려요." : order < 0 ? "자세히 보려고 고른 실수는 아니에요." : `자세히 볼 실수 ${picked.length}개 가운데 ${order + 1}번째예요.`);
+  write("#onward", nextPicked() ? "다음 실수" : "자세히 볼 수 목록");
+  write("#place", `${step}/${LAST_STEP}`);
+  $("#previous").hidden = step === 1;
+  $("#following").hidden = step === LAST_STEP;
+}
+
+function draw() {
+  const focused = document.activeElement;
+  drawGraph();
+  drawBoard(position());
+  drawMoves();
+  drawLines();
+  drawPanel();
+  write("#now", nowText());
+  $("#leave").hidden = !playing;
+  // 누른 버튼이 사라졌으면 키보드 초점을 제목으로 옮겨요.
+  if (focused !== document.body && !focused.checkVisibility()) $("#title").focus();
+}
+
+/** 좁은 화면에서 단계를 넘기고, 단계에 맞는 수를 판에 보여줘요. */
+function showStep(target) {
+  step = target;
+  playing = null;
+  if (step === 2) play("played", 2); // 상대의 응수예요.
+  else if (step === 3) play("best", 1);
+  else draw();
+}
+
+async function reveal() {
+  const [current, target, found] = [game, ply, revealed];
+  if (found.has(target)) { showStep(1); return; }
+  write("#reveal-error", "");
+  let value;
+  try {
+    const reply = await fetch(`/api/games/${game.id}/analysis/mistakes/${target}/reveal`, { method: "POST", body: "{}" });
+    value = await reply.json();
+  } catch {
+    value = { error: NO_SERVER };
+  }
+  if (game !== current || revealed !== found) return; // 다른 대국을 넣었거나 다시 분석했어요.
+  if (value.best) found.set(target, value);
+  if (ply !== target) return; // 기다리는 동안 다른 수로 갔어요.
+  if (value.best) showStep(1);
+  else write("#reveal-error", value.error);
+}
+
+/** 자세히 볼 실수를 볼 순서대로 알려줘요. */
+function pickedMistakes() {
+  return (analysis?.moments?.mistakes ?? []).filter(({ order }) => order !== null).sort((a, b) => a.order - b.order);
+}
+
+/** 지금 실수 다음에 볼 실수예요. 없으면 undefined예요. */
+function nextPicked() {
+  const picked = pickedMistakes();
+  const index = picked.findIndex((moment) => moment.ply === ply);
+  return index < 0 ? undefined : picked[index + 1];
 }
 
 function mistakeAt(target) {
@@ -116,7 +362,7 @@ function graphScale() {
 }
 
 function drawGraph() {
-  if (!game || !analysis) return;
+  if (!game || !analysis || $("#flow").hidden) return;
   const { width, height, left, right, x, y } = graphScale();
   const svg = make("svg", { width, height, role: "img", "aria-label": "수마다의 내 승률 그래프예요. 수 목록에서도 실수를 볼 수 있어요." });
   for (const win of [0, 50, 100]) {
@@ -170,10 +416,14 @@ function mistakeReason({ ply: target, order, same_as: same, decided, hurried }) 
   return postponed ? `${postponed} 먼저 볼 실수가 모자라서 골랐어요.` : "승률이 크게 떨어져서 골랐어요.";
 }
 
+function goodReason({ gap }) {
+  return `유일하게 좋은 수였어요. 다른 수를 뒀으면 승률이 ${gap}%p 이상 낮았어요.`;
+}
+
 function momentItem(target, kind, label, reason) {
   const item = document.createElement("li");
   const button = Object.assign(document.createElement("button"), { type: "button", textContent: moveName(target) });
-  button.onclick = () => go(target);
+  button.onclick = () => pick(target);
   item.append(button, Object.assign(document.createElement("strong"), { className: kind, textContent: label }), reason);
   return item;
 }
@@ -183,12 +433,12 @@ function showMoments() {
   $("#moments").hidden = !moments;
   if (!moments) return;
   const item = (moment) => momentItem(moment.ply, "mistake", `실수 −${mistakeAt(moment.ply).drop}%p`, mistakeReason(moment));
-  const picked = moments.mistakes.filter(({ order }) => order !== null).sort((a, b) => a.order - b.order);
+  const picked = pickedMistakes();
   const rest = moments.mistakes.filter(({ order }) => order === null);
   const { good } = moments;
   $("#picked").replaceChildren(
     ...(picked.length ? picked.map(item) : [Object.assign(document.createElement("li"), { textContent: "자세히 볼 실수가 없어요." })]),
-    ...(good ? [momentItem(good.ply, "good", "잘 둔 수", `유일하게 좋은 수였어요. 다른 수를 뒀으면 승률이 ${good.gap}%p 이상 낮았어요.`)] : []),
+    ...(good ? [momentItem(good.ply, "good", "잘 둔 수", goodReason(good))] : []),
   );
   $("#rest").hidden = !rest.length;
   $("#rest summary").textContent = `나머지 실수 ${rest.length}개`;
@@ -205,6 +455,7 @@ function showAnalysis(value) {
   const { state, done, total, mistakes, seconds, engine } = value;
   const running = state === "running";
   const found = mistakes.length ? `실수 ${mistakes.length}개를 찾았어요.` : "실수가 없어요.";
+  $("#review").dataset.state = state;
   $("#progress").hidden = !running;
   $("#progress").max = total;
   $("#progress").value = done;
@@ -216,9 +467,9 @@ function showAnalysis(value) {
     stopped: `분석을 멈췄어요 (${done}/${total}).`,
     failed: value.error,
   }[state];
-  drawGraph();
   markMistakes();
   showMoments();
+  draw();
 }
 
 async function askAnalysis(method, body) {
@@ -228,7 +479,7 @@ async function askAnalysis(method, body) {
     const reply = await fetch(`/api/games/${game.id}/analysis`, { method, body: body && JSON.stringify(body) });
     value = await reply.json();
   } catch {
-    value = { error: "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요." };
+    value = { error: NO_SERVER };
   }
   // 요청이 실패해도 지금까지 그린 그래프는 남겨 둬요.
   return value.state ? value : { win: Array(total).fill(null), mistakes: [], moments: null, done: 0, total, ...analysis, state: "failed", error: value.error };
@@ -237,7 +488,10 @@ async function askAnalysis(method, body) {
 async function analyse() {
   const current = game;
   analysis = null;
+  revealed = new Map();
   $("#analysis").hidden = false;
+  $("#flow").hidden = false;
+  go(ply);
   let value = await askAnalysis("POST", { color });
   while (game === current) {
     showAnalysis(value);
@@ -272,7 +526,7 @@ $("#start").onsubmit = async (event) => {
     }
     game = value;
   } catch {
-    $("#error").textContent = "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.";
+    $("#error").textContent = NO_SERVER;
     return;
   } finally {
     $("#begin").disabled = false;
@@ -280,8 +534,12 @@ $("#start").onsubmit = async (event) => {
   color = chosen ?? game.color;
   flipped = color === "black";
   analysis = null;
+  revealed = new Map();
   hovered = null;
   $("#analysis").hidden = true;
+  $("#flow").hidden = true;
+  $("#moments").hidden = true;
+  $("#list").hidden = !game.moves.length;
   show(true);
   listMoves();
   markMistakes();
@@ -299,18 +557,40 @@ $("#graph").onpointermove = (event) => {
   drawGraph();
 };
 $("#graph").onpointerleave = () => { hovered = null; drawGraph(); };
-$("#graph").onclick = () => { if (hovered !== null) go(hovered); };
+$("#graph").onclick = () => { if (hovered !== null) pick(hovered); };
 new ResizeObserver(() => { if (game) drawGraph(); }).observe($("#graph"));
 
 $("#again").onclick = () => { if (analysis?.state === "running") askAnalysis("DELETE"); game = null; $("#start").reset(); show(false); $("#source").focus(); };
-$("#flip").onclick = () => { flipped = !flipped; go(ply); };
-for (const button of document.querySelectorAll("[data-go]")) {
-  button.onclick = () => go({ first: 0, back: ply - 1, next: ply + 1, last: game.moves.length }[button.dataset.go]);
+$("#flip").onclick = () => { flipped = !flipped; draw(); };
+$("#leave").onclick = leaveLine;
+$("#back").onclick = () => go(0);
+$("#reveal").onclick = reveal;
+$("#previous").onclick = () => showStep(step - 1);
+$("#following").onclick = () => showStep(step + 1);
+$("#onward").onclick = () => pick(nextPicked()?.ply ?? 0);
+for (const button of document.querySelectorAll(".more")) {
+  button.onclick = () => {
+    const { line: name } = button.closest(".sequence").dataset;
+    if (!expanded.delete(name)) expanded.add(name);
+    if (playing?.name === name) play(name, playing.index);
+    else draw();
+  };
 }
+for (const button of document.querySelectorAll("[data-go]")) button.onclick = () => move(button.dataset.go);
+
+const fitList = () => { $("#list").open = WIDE.matches; };
+WIDE.addEventListener("change", fitList);
+fitList();
+
 document.addEventListener("keydown", (event) => {
-  if ($("#review").hidden || event.ctrlKey || event.altKey || event.metaKey) return;
-  const target = { ArrowLeft: ply - 1, ArrowRight: ply + 1, Home: 0, End: game.moves.length }[event.key];
-  if (target === undefined) return;
+  if ($("#review").hidden || event.ctrlKey || event.altKey || event.metaKey || event.target.matches("input, textarea")) return;
+  if (event.key === "Escape" && playing) { leaveLine(); return; }
+  const where = { ArrowLeft: "back", ArrowRight: "next", Home: "first", End: "last" }[event.key];
+  if (!where) return;
   event.preventDefault();
-  go(target);
+  // 초점이 있는 목록을 움직여요. 다른 곳에 있으면 재생하던 수순이나 대국을 움직여요.
+  if (event.target.closest("#moves")) playing = null;
+  const name = event.target.closest(".sequence ol")?.parentElement.dataset.line;
+  if (name && playing?.name !== name) playing = { name, index: 0 };
+  move(where);
 });
