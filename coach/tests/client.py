@@ -46,6 +46,15 @@ class Client:
     def lines(self, game: str, ply: int) -> Response:
         return self.request("POST", f"/api/games/{game}/analysis/mistakes/{ply}/reveal", b"{}")
 
+    def answer(self, game: str, ply: int, aim: Any = None, **checks: Any) -> Response:
+        """무엇을 노렸는지 답해요. `aim`이 없으면 건너뛰어요."""
+        body = {"aim": aim, "hurried": False, "slipped": False} | checks
+        return self.request("POST", f"/api/games/{game}/analysis/mistakes/{ply}/answer", json.dumps(body).encode())
+
+    def reason(self, game: str, ply: int, reason: Any) -> Response:
+        body = json.dumps({"reason": reason}).encode()
+        return self.request("POST", f"/api/games/{game}/analysis/mistakes/{ply}/reason", body)
+
     def analyse(self, source: str, color: str = "white", limit: float = 20) -> Any:
         game = self.add_game(source).json["id"]
         assert self.start_analysis(game, color).status == 202

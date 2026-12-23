@@ -10,6 +10,7 @@ const COACH = join(import.meta.dirname, "..");
 const SHOTS = join(import.meta.dirname, "screenshots");
 const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const GAME = readFileSync(join(COACH, "positions/games.txt"), "utf8").split("\n").find((line) => line.startsWith("2|")).split("|")[4];
+const WRITTEN = `<img src=x onerror="throw 1"> 중앙을\n${"길게".repeat(60)}`;
 const KEYS = { Tab: 9, Enter: 13, Escape: 27, End: 35, Home: 36, ArrowLeft: 37, ArrowRight: 39 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -136,13 +137,30 @@ async function checkWide(page) {
   seen = await page.see();
   check("최선의 수를 보기 전에는 내 수만 보여요", seen.arrows === "played" && !seen.lines && seen.steps === "0", seen);
   const mistake = seen.now;
+  const aims = await page.run(`document.querySelectorAll("#ask .aims label").length`);
+  check("노린 의도의 후보를 3개까지 물어봐요", aims >= 3 && aims <= 6, aims);
+  await page.shot("wide-question");
 
-  await page.tabTo("#reveal");
+  await page.tabTo("#ask .aims input");
+  await page.focus("#ask textarea");
+  await page.send("Input.insertText", { text: WRITTEN });
+  await page.key("ArrowLeft");
+  await page.run(`document.querySelector("#moves button").click(); document.querySelector("#back").click(); document.querySelector("#picked button").click()`);
+  const kept = await page.run(`[document.querySelector("#ask textarea").value, document.querySelector("#ask [value=written]").checked]`);
+  check("다른 수를 보고 와도 쓰던 답이 남아요", kept[0] === WRITTEN && kept[1], kept);
+  await page.tabTo("#ask .primary");
   await page.key("Enter");
   await page.until(`!document.querySelector("#lines").hidden`);
   seen = await page.see();
-  check("최선의 수를 보면 두 수순과 모든 단계가 보여요", seen.arrows === "played best" && seen.lines === "played best" && seen.steps === "1234", seen);
+  check("최선의 수를 보면 두 수순과 모든 단계가 보여요", seen.arrows === "played best" && seen.lines === "played best" && seen.steps === "11234", seen);
   check("누른 버튼이 사라져도 키보드 초점이 남아요", seen.focused, seen);
+  const aim = await page.run(`[document.querySelector("#aim").textContent, document.querySelector("#aim").children.length]`);
+  check("직접 쓴 답이 그대로 보이고 화면을 깨뜨리지 않아요", aim[0] === WRITTEN && aim[1] === 0 && !seen.overflow, aim);
+  check("설명 자리에 LLM 연결 안내가 보여요", await page.run(`document.querySelector("#steps .llm").checkVisibility() && document.querySelector("#steps .llm").textContent.includes("LLM을 연결해 주세요")`));
+  await page.run(`document.querySelector("#why [value=threat]").click()`);
+  await page.run("new Promise((resolve) => setTimeout(resolve, 300))");
+  const why = await page.run(`[document.querySelector("#why").elements.reason.value, document.querySelector("#why-error").textContent]`);
+  check("왜 놓쳤는지 답할 수 있어요", why[0] === "threat" && why[1] === "", why);
   await page.shot("wide-revealed");
 
   const lengths = () => page.run(`[...document.querySelectorAll(".sequence ol")].map((list) => list.children.length)`);
@@ -183,11 +201,12 @@ async function checkNarrow(page) {
   // 넓은 화면에서 이미 최선의 수를 본 실수라서 요약부터 시작해요.
   for (let i = 0; i < 4; i++) {
     seen = await page.see();
+    if (i < 3) check(`좁은 화면의 ${i + 1}단계에도 LLM 연결 안내가 보여요`, await page.run(`[...document.querySelectorAll("#steps .llm")].filter((node) => node.checkVisibility()).length === 1`));
     steps.push([seen.steps, seen.lines, seen.arrows].join("|"));
     await page.shot(`narrow-step-${i + 1}`);
     if (i < 3) await page.run(`document.querySelector("#following").click()`);
   }
-  const expected = ["1||played best", "2|played|played", "3|best|best", "4||played best"];
+  const expected = ["11||played best", "2|played|played", "3|best|best", "4||played best"];
   check("좁은 화면에서는 한 단계씩, 단계에 맞는 수순과 화살표를 보여줘요", steps.join() === expected.join(), steps);
 
   await page.tabTo("#list summary");
@@ -199,12 +218,19 @@ async function checkNarrow(page) {
 }
 
 async function checkOthers(page, address) {
-  await open(page, address, "1. f3 e5 2. g4 Qh4#", "white");
+  await page.size(390, 844);
+  await open(page, address, '[TimeControl "300+0"]\n\n1. f3 { [%clk 0:00:10] } e5 2. g4 { [%clk 0:00:05] } Qh4#', "white");
   await page.until(`document.querySelector("#review").dataset.state === "done"`);
-  await page.run(`document.querySelector("#picked button").click(); document.querySelector("#reveal").click()`);
+  await page.run(`document.querySelector("#picked button").click()`);
+  const asked = await page.run(`(({ hurried, slipped }) => [hurried.checked, slipped.checked])(document.querySelector("#ask form").elements)`);
+  check("시간이 거의 없었으면 미리 체크해요", asked[0] && !asked[1], asked);
+  check("좁은 화면에서 질문이 넘치지 않아요", !(await page.see()).overflow);
+  await page.shot("narrow-question");
+  await page.run(`document.querySelector("#ask .skip").click()`);
   await page.until(`!document.querySelector("#lines").hidden`);
+  await page.size(1280, 800);
   const played = await page.run(`document.querySelector(".sequence[data-line=played] ol").innerText.trim().split(/\\s+/).join(" ")`);
-  check("메이트로 끝난 수순도 보여요", played === "g4 Qh4#", played);
+  check("건너뛰어도 볼 수 있고, 메이트로 끝난 수순도 보여요", played === "g4 Qh4#", played);
 
   await open(page, address, "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", "white");
   const seen = await page.see();

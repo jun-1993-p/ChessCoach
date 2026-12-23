@@ -58,15 +58,32 @@
     <div id="detail">
       <p id="change"></p>
       <p id="reason"></p>
+      <p id="good-llm" class="llm" hidden></p>
       <div id="steps" hidden>
         <section data-step="0">
-          <p>최선의 수를 보기 전에, 이 수로 무엇을 노렸는지 떠올려 보세요.</p>
+          <p id="too-early">분석이 끝나면 최선의 수를 볼 수 있어요.</p>
+          <div id="ask"></div>
           <button type="button" class="primary" id="reveal">최선의 수 보기</button>
           <p id="reveal-error" class="mistake" role="alert"></p>
         </section>
-        <section data-step="1"><h3>요약</h3><p id="summary"></p></section>
-        <section data-step="2"><h3 class="mistake">놓친 것</h3><p id="missed"></p></section>
-        <section data-step="3"><h3 class="best">최선의 수가 하는 일</h3><p id="does"></p></section>
+        <section data-step="1"><h3>요약</h3><p id="summary"></p><p class="llm"></p></section>
+        <section data-step="1" id="thought">
+          <h3>내 생각</h3>
+          <p id="aim"></p>
+          <p id="checks"></p>
+          <form id="why">
+            <fieldset>
+              <legend>왜 놓쳤나요? <small>(답하지 않아도 돼요)</small></legend>
+              <label><input type="radio" name="reason" value="unseen"> 떠올리지 못했어요</label>
+              <label><input type="radio" name="reason" value="rejected"> 떠올렸지만 안 된다고 판단했어요</label>
+              <label><input type="radio" name="reason" value="threat"> 상대의 위협을 못 봤어요</label>
+              <label><input type="radio" name="reason" value="unexplained"> 좋은 수인 줄은 알았지만 이유를 몰랐어요</label>
+            </fieldset>
+          </form>
+          <p id="why-error" class="mistake" role="alert"></p>
+        </section>
+        <section data-step="2"><h3 class="mistake">놓친 것</h3><p id="missed"></p><p class="llm narrow"></p></section>
+        <section data-step="3"><h3 class="best">최선의 수가 하는 일</h3><p id="does"></p><p class="llm narrow"></p></section>
         <section data-step="4"><h3>정리</h3><p id="wrap"></p><button type="button" class="primary" id="onward"></button></section>
         <div id="pager">
           <button type="button" id="previous">이전</button>
@@ -84,5 +101,25 @@
   </div>
 </section>
 </main>
+<template id="question">
+  <form class="question">
+    <fieldset class="aims">
+      <legend>이 수로 무엇을 노렸나요?</legend>
+      <label><input type="radio" name="aim" value="not_found"> 둘 만한 수를 못 찾았어요</label>
+      <label><input type="radio" name="aim" value="forgotten"> 기억 안 나요</label>
+      <label><input type="radio" name="aim" value="written"> 직접 쓰기</label>
+      <textarea name="text" rows="2" aria-label="직접 쓴 답"></textarea>
+    </fieldset>
+    <fieldset>
+      <legend>해당하면 체크해 주세요</legend>
+      <label><input type="checkbox" name="hurried"> 시간이 부족했어요</label>
+      <label><input type="checkbox" name="slipped"> 잘못 눌렀어요</label>
+    </fieldset>
+    <div class="send">
+      <button class="primary">답하고 최선의 수 보기</button>
+      <button type="button" class="skip">건너뛰기</button>
+    </div>
+  </form>
+</template>
 </body>
 </html>

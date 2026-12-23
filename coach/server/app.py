@@ -13,10 +13,11 @@ from typing import Any
 
 import chess
 
-from server.analysis import Analysis
+from server.analysis import Analysis, NotYet
 from server.engine import Engine
 from server.games import BadGame, Game
 from server.lichess import LichessUnavailable
+from server.questions import Answer, BadAnswer, read_reason
 from server.sources import open_game
 
 HOST = "127.0.0.1"
@@ -44,6 +45,7 @@ class Games:
         self._engine = engine
         self._games: dict[str, Game] = {}
         self._analyses: dict[str, Analysis] = {}
+        self._answers: dict[str, dict[int, Answer]] = {}
         self._starting = threading.Lock()
 
     def __contains__(self, key: str) -> bool:
@@ -61,7 +63,7 @@ class Games:
         """한 번에 하나만 분석해요. 다른 대국을 분석하고 있었으면 멈춰요."""
         with self._starting:
             self.stop()
-            self._analyses[key] = analysis = Analysis(self._games[key], color, self._engine)
+            self._analyses[key] = analysis = Analysis(self._games[key], color, self._engine, self._answers.setdefault(key, {}))
             return analysis
 
     def stop(self) -> None:
@@ -133,6 +135,16 @@ class Handler(BaseHTTPRequestHandler):
             raise BadRequest(404, "실수로 표시된 수가 아니에요.")
         return 200, {name: [asdict(move) for move in line] for name, line in lines.items()}
 
+    def _answer_question(self, key: str, ply: str) -> tuple[int, Any]:
+        """최선의 수를 보기 전의 질문에 답하거나 건너뛰어요. 최선의 수도 함께 보내요."""
+        answer = _answer_or_404(self._analysis(key).answer(int(ply), self._read_json()))
+        status, lines = self._reveal_lines(key, ply)
+        return status, answer | lines
+
+    def _explain_miss(self, key: str, ply: str) -> tuple[int, Any]:
+        """왜 놓쳤는지 남겨요. 최선의 수를 본 뒤에만 받아요."""
+        return 200, _answer_or_404(self._analysis(key).explain_miss(int(ply), read_reason(self._read_json())))
+
     def _analysis(self, key: str) -> Analysis:
         analysis = self.server.games.analysis(key)
         if analysis is None:
@@ -149,8 +161,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             action, values = self._route()
             self._send_json(*action(self, *values))
-        except BadGame as error:
+        except (BadGame, BadAnswer) as error:
             self._send_json(400, {"error": str(error)})
+        except NotYet as error:
+            self._send_json(409, {"error": str(error)})
         except LichessUnavailable as error:
             self._send_json(502, {"error": str(error)})
         except BadRequest as error:
@@ -200,6 +214,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def _answer_or_404(answer: Answer | None) -> dict[str, Any]:
+    if answer is None:
+        raise BadRequest(404, "자세히 볼 실수가 아니에요.")
+    return {"answer": asdict(answer)}
+
+
 ANALYSIS = r"/api/games/([\w-]+)/analysis"
 ROUTES: list[tuple[str, str, Callable[..., tuple[int, Any]]]] = [
     ("POST", r"/api/games", Handler._add_game),
@@ -207,6 +227,8 @@ ROUTES: list[tuple[str, str, Callable[..., tuple[int, Any]]]] = [
     ("GET", ANALYSIS, Handler._read_analysis),
     ("DELETE", ANALYSIS, Handler._stop_analysis),
     ("POST", ANALYSIS + r"/mistakes/([0-9]{1,4})/reveal", Handler._reveal_lines),
+    ("POST", ANALYSIS + r"/mistakes/([0-9]{1,4})/answer", Handler._answer_question),
+    ("POST", ANALYSIS + r"/mistakes/([0-9]{1,4})/reason", Handler._explain_miss),
 ]
 
 

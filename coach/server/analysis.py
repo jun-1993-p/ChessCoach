@@ -6,6 +6,7 @@ import threading
 import time
 import traceback
 from collections import deque
+from dataclasses import replace
 from itertools import pairwise
 from typing import Any, Literal
 
@@ -15,20 +16,28 @@ import chess.engine
 from server.engine import Engine, EngineFailed, Evaluation
 from server.games import Game, Move
 from server.moments import Moment, pick, target_square
+from server.questions import Answer, possible_aims, read_answer
 
 MISTAKE = 140
 """내 승률이 한 번에 이만큼(천분율) 이상 떨어진 수가 실수예요."""
 ONLY_GOOD = 140
 """두 번째로 좋은 수의 승률이 이만큼(천분율) 이상 낮으면 유일하게 좋은 수예요."""
+ASK_FIRST = "먼저 질문에 답하거나 건너뛰어 주세요."
 
 State = Literal["running", "done", "stopped", "failed"]
 
 
+class NotYet(Exception):
+    """아직 최선의 수를 보여줄 수 없는 이유예요."""
+
+
 class Analysis:
-    def __init__(self, game: Game, color: chess.Color, engine: Engine) -> None:
+    def __init__(self, game: Game, color: chess.Color, engine: Engine, answers: dict[int, Answer]) -> None:
         self._game = game
         self._color = color
         self._engine = engine
+        self._answers = answers
+        """몇 번째 수에 한 답인지예요. 다시 분석해도 남게 대국마다 하나를 함께 써요."""
         self._engine_name: str | None = None
         self._boards = _boards(game)
         self._evaluations: list[Evaluation | None] = [None] * len(self._boards)
@@ -69,7 +78,7 @@ class Analysis:
             "win": [None if win is None else win / 10 for win in wins],
             "mistakes": [{"ply": ply, "drop": drop / 10} for ply, drop in self._mistakes(wins)],
             # 일부만 보고 고르면 분석이 이어질 때 바뀌어요. 끝난 뒤에만 골라요.
-            "moments": self._moments(wins) if state == "done" else None,
+            "moments": self._moments_with_aims(wins) if state == "done" else None,
             "seconds": round(seconds, 1),
             "engine": self._engine_name,
             "nodes": self._engine.nodes,
@@ -77,15 +86,44 @@ class Analysis:
 
     def lines(self, ply: int) -> dict[str, list[Move]] | None:
         """실수 대신 둘 최선의 수부터의 수순과, 내 수 다음의 수순이에요. `ply`가 실수가 아니면 None이에요."""
+        if self._state != "done":
+            raise NotYet("분석이 끝나면 볼 수 있어요.")  # 물어봐야 하는 실수인지 아직 몰라요.
         if ply not in (mistake for mistake, _ in self._mistakes(self._wins())):
             return None
+        if ply in self._picked() and ply not in self._answers:
+            raise NotYet(ASK_FIRST)
         return {"best": self._line(ply - 1), "played": self._line(ply)}
+
+    def answer(self, ply: int, value: dict[str, Any]) -> Answer | None:
+        """최선의 수를 보기 전의 답을 남겨요. 이미 답했으면 처음 답을 지켜요. 자세히 볼 실수가 아니면 None이에요."""
+        if ply not in self._picked():
+            return None
+        return self._answers.setdefault(ply, read_answer(value, self._aims(ply)))
+
+    def explain_miss(self, ply: int, reason: str) -> Answer | None:
+        """최선의 수를 본 뒤에 왜 놓쳤는지 남겨요. 다시 답하면 바뀌어요. 자세히 볼 실수가 아니면 None이에요."""
+        if ply not in self._picked():
+            return None
+        if ply not in self._answers:
+            raise NotYet(ASK_FIRST)
+        self._answers[ply] = answer = replace(self._answers[ply], reason=reason)
+        return answer
+
+    def _picked(self) -> set[int]:
+        """자세히 볼 실수가 몇 번째 수인지예요. 분석이 끝나지 않았으면 비어 있어요."""
+        if self._state != "done":
+            return set()
+        return {mistake["ply"] for mistake in self._moments(self._wins())["mistakes"] if mistake["order"] is not None}
 
     def _line(self, ply: int) -> list[Move]:
         evaluation = self._evaluations[ply]
         board = self._boards[ply].copy(stack=False)
-        line = []
+        line: list[Move] = []
+        # 아직 답하지 않은 실수를 두기 전의 국면이에요. 수순이 여기에 닿으면 그다음 수가 그 실수의 최선의 수예요.
+        hidden = {self._boards[mistake - 1].epd() for mistake in self._picked() - self._answers.keys()}
         for move in evaluation.line if evaluation else []:
+            if line and board.epd() in hidden:
+                break
             san = board.san(move)
             board.push(move)
             line.append(Move(san, move.uci(), board.fen(), None))
@@ -120,6 +158,16 @@ class Analysis:
             [self._moment(ply, drop, wins) for ply, drop in self._mistakes(wins)],
             [self._moment(ply, gap, wins) for ply, gap in self._good_moves(wins)],
         )
+
+    def _moments_with_aims(self, wins: list[int | None]) -> dict[str, Any]:
+        """자세히 볼 실수에는 물어볼 노린 의도의 후보(`aims`)도 붙여요."""
+        moments = self._moments(wins)
+        for mistake in moments["mistakes"]:
+            mistake["aims"] = [] if mistake["order"] is None else self._aims(mistake["ply"])
+        return moments
+
+    def _aims(self, ply: int) -> list[dict[str, str]]:
+        return possible_aims(self._boards[ply - 1], self._boards[ply].peek())
 
     def _moment(self, ply: int, change: int, wins: list[int | None]) -> Moment:
         before, evaluation = wins[ply - 1], self._evaluations[ply]

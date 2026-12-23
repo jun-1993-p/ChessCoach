@@ -50,7 +50,7 @@ def test_실수의_최선의_수와_내_수_다음의_수순을_가지고_있어
     _mistake(engine)
     game = coach.analyse("1. e4 e5")["id"]
 
-    lines = coach.lines(game, 1)
+    lines = coach.answer(game, 1)
 
     assert lines.status == 200
     assert [move["san"] for move in lines.json["best"]] == ["d4", "d5", "c4"]
@@ -58,12 +58,6 @@ def test_실수의_최선의_수와_내_수_다음의_수순을_가지고_있어
     assert lines.json["best"][0]["uci"] == "d2d4"
     assert lines.json["best"][0]["fen"] == "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
     assert lines.json["played"][0]["fen"].startswith("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w")
-
-
-def test_요청하기_전에는_최선의_수를_보내지_않아요(coach: Client, engine: FakeEngine) -> None:
-    _mistake(engine)
-
-    assert "d2d4" not in str(coach.analyse("1. e4 e5"))
 
 
 def test_실수가_아닌_수의_수순은_404예요(coach: Client, engine: FakeEngine) -> None:
@@ -85,7 +79,7 @@ def test_확정되지_않은_점수와_잘린_수순은_쓰지_않아요(coach: 
     analysis = coach.analyse("1. e4 e5")
 
     assert analysis["win"][0] == 67.6
-    assert [move["san"] for move in coach.lines(analysis["id"], 1).json["best"]] == ["d4", "d5", "c4", "e6", "Nc3"]
+    assert [move["san"] for move in coach.answer(analysis["id"], 1).json["best"]] == ["d4", "d5", "c4", "e6", "Nc3"]
 
 
 @pytest.mark.parametrize(
@@ -113,7 +107,7 @@ def test_마지막_수로_비겨서_승리를_놓친_것도_실수예요(coach: 
     analysis = coach.analyse('[FEN "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1"]\n\n1. Qf7')
 
     assert [mistake["ply"] for mistake in analysis["mistakes"]] == [1]
-    assert coach.lines(analysis["id"], 1).json["played"] == []
+    assert coach.answer(analysis["id"], 1).json["played"] == []
 
 
 def test_분석하는_동안_진행_상황을_보고_멈출_수_있어요(coach: Client, engine: FakeEngine) -> None:

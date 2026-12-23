@@ -25,7 +25,7 @@ def test_고정한_버전의_엔진이_실수와_수순을_찾아요(coach: Clie
     assert analysis["engine"] == "Stockfish 19"
     assert analysis["win"][-1] == 0
     assert [mistake["ply"] for mistake in analysis["mistakes"]] == [6]
-    lines = coach.lines(analysis["id"], 6).json
+    lines = coach.answer(analysis["id"], 6).json
     assert lines["best"][0]["san"] in ("g6", "Qe7", "Qf6")
     assert [move["san"] for move in lines["played"]] == ["Qxf7#"]
 

@@ -9,12 +9,18 @@ let color = null; // 내 색이에요. 그래프와 실수는 이 색을 기준�
 let analysis = null;
 let hovered = null; // 그래프에서 마우스가 가리키는 수예요.
 let revealed = new Map(); // 최선의 수를 본 실수마다의 수순이에요. 열쇠는 몇 번째 수인지예요.
+let answers = new Map(); // 실수마다 한 답이에요. 다시 분석해도 남아요.
+let questions = new Map(); // 실수마다의 질문 양식이에요. 다른 수를 보고 와도 고르던 답이 남아요.
+let saving = Promise.resolve(); // 놓친 이유를 고른 순서대로 보내요.
 let step = 0; // 좁은 화면에서 보는 단계예요. 0은 최선의 수를 보기 전이에요.
 let playing = null; // 판에서 재생하는 수순이에요. { name: "played" | "best", index: 지금까지 둔 수의 개수 }
 let expanded = new Set(); // 6수 뒤까지 펼친 수순의 이름이에요.
 
 const NO_SERVER = "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요.";
 const PIECES = { N: "나이트", B: "비숍", R: "룩", Q: "퀸", K: "킹" };
+const AIMS = { not_found: "둘 만한 수를 못 찾았어요", forgotten: "기억 안 나요" };
+const MAX_TEXT = 500; // server/questions.py의 값과 같아요.
+const NEED_LLM = "설명을 보려면 LLM을 연결해 주세요. 연결하는 기능은 아직 준비하고 있어요. 승률과 실수, 수순은 그대로 볼 수 있어요.";
 const LAST_STEP = 4;
 const SHORT = 6; // 수순은 처음에 여기까지만 보여줘요.
 const WIDE = matchMedia("(min-width: 960px)"); // style.css의 기준과 같아요.
@@ -121,6 +127,7 @@ function go(target) {
   expanded = new Set();
   step = revealed.has(ply) ? 1 : 0;
   write("#reveal-error", "");
+  write("#why-error", "");
   draw();
 }
 
@@ -250,6 +257,68 @@ function drawLines() {
   }
 }
 
+/** 노린 의도의 후보를 사람 말로 바꿔요. 타깃의 칸은 실수를 두기 전 국면의 칸이에요. */
+function aimText(target, { kind, target: square }) {
+  if (kind === "mate") return "체크메이트 위협하기";
+  const rank = fenAfter(target - 1).split(" ")[0].split("/")[8 - square[1]].replace(/\d/g, (count) => " ".repeat(count));
+  const letter = rank["abcdefgh".indexOf(square[0])].toUpperCase();
+  if (letter === "K") return kind === "attack" ? "체크하기" : "체크 막기";
+  const name = `${PIECES[letter] ?? "폰"} ${square}`;
+  if (kind === "capture") return `상대 ${name} 잡기`;
+  if (kind === "attack") return `상대 ${name} 공격하기`;
+  return game.moves[target - 1].uci.startsWith(square) ? `공격받는 ${name} 살리기` : `내 ${name} 지키기`;
+}
+
+function makeQuestion({ ply: target, aims, hurried }) {
+  const form = $("#question").content.cloneNode(true).querySelector("form");
+  const { text } = form.elements;
+  form.querySelector("legend").after(...aims.map((each, index) => {
+    const label = document.createElement("label");
+    label.append(Object.assign(document.createElement("input"), { type: "radio", name: "aim", value: index }), ` ${aimText(target, each)}`);
+    return label;
+  }));
+  form.elements.hurried.checked = hurried;
+  text.maxLength = MAX_TEXT;
+  text.oninput = () => { form.querySelector("[value=written]").checked = true; };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const chosen = form.elements.aim.value;
+    if (chosen === "written" && !text.value.trim()) {
+      write("#reveal-error", "노린 것을 적거나 다른 답을 골라 주세요.");
+      text.focus();
+      return;
+    }
+    const answer = chosen === "" ? null : chosen === "written" ? { kind: chosen, text: text.value } : aims[chosen] ?? { kind: chosen };
+    reveal({ aim: answer, hurried: form.elements.hurried.checked, slipped: form.elements.slipped.checked });
+  };
+  form.querySelector(".skip").onclick = () => reveal({ aim: null, hurried: false, slipped: false });
+  return form;
+}
+
+/** 최선의 수를 보기 전이에요. 자세히 볼 실수면 먼저 물어요. */
+function drawQuestion(moment) {
+  const early = analysis.state !== "done";
+  const asking = Boolean(moment) && moment.order !== null && !answers.has(ply);
+  $("#too-early").hidden = !early;
+  $("#ask").hidden = !asking;
+  $("#reveal").hidden = early || asking;
+  if (!asking) return;
+  if (!questions.has(ply)) questions.set(ply, makeQuestion(moment));
+  const form = questions.get(ply);
+  if ($("#ask").firstChild !== form) $("#ask").replaceChildren(form);
+}
+
+/** 최선의 수를 보기 전에 한 답과, 본 뒤의 질문이에요. */
+function drawThought() {
+  const answer = answers.get(ply);
+  $("#thought").hidden = !answer;
+  if (!answer) return;
+  const { aim, hurried, slipped, reason } = answer;
+  write("#aim", !aim ? "노린 의도를 답하지 않았어요." : aim.kind === "written" ? aim.text : AIMS[aim.kind] ?? aimText(ply, aim));
+  write("#checks", [...(hurried ? ["시간이 부족했어요"] : []), ...(slipped ? ["잘못 눌렀어요"] : [])].join(" · "));
+  for (const input of $("#why").elements.reason) input.checked = input.value === reason;
+}
+
 function drawPanel() {
   const mistake = mistakeAt(ply);
   const moments = analysis?.moments;
@@ -275,6 +344,7 @@ function drawPanel() {
   const moment = moments?.mistakes.find((each) => each.ply === ply);
   write("#reason", moment ? mistakeReason(moment) : moments?.good?.ply === ply ? goodReason(moments.good) : "");
   $("#reason").hidden = !$("#reason").textContent;
+  $("#good-llm").hidden = moments?.good?.ply !== ply;
 
   const lines = mistake && revealed.get(ply);
   $("#steps").hidden = !mistake;
@@ -282,7 +352,11 @@ function drawPanel() {
   // 넓은 화면에서는 최선의 수를 본 뒤의 단계를 한꺼번에 보여줘요.
   for (const section of $("#steps").querySelectorAll("section")) section.hidden = (section.dataset.step === "0") === Boolean(lines);
   $("#pager").hidden = !lines;
-  if (!lines) return;
+  if (!lines) {
+    if (mistake) drawQuestion(moment);
+    return;
+  }
+  drawThought();
   const [played, reply] = lineMoves("played");
   const best = lines.best[0];
   write("#summary", `${spoken(played.san)} 대신 ${spoken(best.san)}, 승률 ${mistake.drop}%p 차이예요.`);
@@ -317,22 +391,58 @@ function showStep(target) {
   else draw();
 }
 
-async function reveal() {
+async function askMistake(target, action, body = {}) {
+  try {
+    const reply = await fetch(`/api/games/${game.id}/analysis/mistakes/${target}/${action}`, { method: "POST", body: JSON.stringify(body) });
+    return await reply.json();
+  } catch {
+    return { error: NO_SERVER };
+  }
+}
+
+/** 최선의 수를 받아요. 질문에 한 답이 있으면 함께 보내요. */
+async function reveal(answer) {
   const [current, target, found] = [game, ply, revealed];
   if (found.has(target)) { showStep(1); return; }
   write("#reveal-error", "");
-  let value;
-  try {
-    const reply = await fetch(`/api/games/${game.id}/analysis/mistakes/${target}/reveal`, { method: "POST", body: "{}" });
-    value = await reply.json();
-  } catch {
-    value = { error: NO_SERVER };
+  const value = await askMistake(target, answer ? "answer" : "reveal", answer);
+  if (game !== current) return; // 다른 대국을 넣었어요.
+  if (value.answer) answers.set(target, { ...value.answer, saved: value.answer.reason });
+  if (revealed !== found) return; // 다시 분석했어요.
+  if (value.best) {
+    // 이 실수의 최선의 수가 들어 있어서 서버가 잘라서 보낸 수순이 있을 수 있어요. 앞에서 본 수순을 다시 받아요.
+    if (answer) for (const other of found.keys()) refresh(other);
+    found.set(target, value);
   }
-  if (game !== current || revealed !== found) return; // 다른 대국을 넣었거나 다시 분석했어요.
-  if (value.best) found.set(target, value);
   if (ply !== target) return; // 기다리는 동안 다른 수로 갔어요.
   if (value.best) showStep(1);
   else write("#reveal-error", value.error);
+}
+
+async function refresh(target) {
+  const found = revealed;
+  const value = await askMistake(target, "reveal");
+  if (!game || revealed !== found || !value.best) return;
+  found.set(target, value);
+  if (ply === target) draw();
+}
+
+/** 왜 놓쳤는지 고르면 바로 남겨요. */
+function saveReason(reason) {
+  const [target, all] = [ply, answers];
+  const answer = all.get(target); // `reason`은 고른 이유이고 `saved`는 서버에 남은 이유예요.
+  answer.reason = reason;
+  write("#why-error", "");
+  saving = saving.then(async () => {
+    if (!game || answers !== all) return; // 다른 대국을 넣으러 갔어요.
+    const value = await askMistake(target, "reason", { reason });
+    if (value.answer) answer.saved = reason;
+    if (value.answer || answer.reason !== reason) return;
+    answer.reason = answer.saved;
+    if (!game || answers !== all || ply !== target) return;
+    draw();
+    write("#why-error", value.error);
+  });
 }
 
 /** 자세히 볼 실수를 볼 순서대로 알려줘요. */
@@ -489,6 +599,7 @@ async function analyse() {
   const current = game;
   analysis = null;
   revealed = new Map();
+  questions = new Map();
   $("#analysis").hidden = false;
   $("#flow").hidden = false;
   go(ply);
@@ -535,6 +646,7 @@ $("#start").onsubmit = async (event) => {
   flipped = color === "black";
   analysis = null;
   revealed = new Map();
+  answers = new Map();
   hovered = null;
   $("#analysis").hidden = true;
   $("#flow").hidden = true;
@@ -564,7 +676,10 @@ $("#again").onclick = () => { if (analysis?.state === "running") askAnalysis("DE
 $("#flip").onclick = () => { flipped = !flipped; draw(); };
 $("#leave").onclick = leaveLine;
 $("#back").onclick = () => go(0);
-$("#reveal").onclick = reveal;
+$("#reveal").onclick = () => reveal();
+$("#why").onchange = (event) => saveReason(event.target.value);
+$("#why").onsubmit = (event) => event.preventDefault();
+for (const notice of document.querySelectorAll(".llm")) notice.textContent = NEED_LLM;
 $("#previous").onclick = () => showStep(step - 1);
 $("#following").onclick = () => showStep(step + 1);
 $("#onward").onclick = () => pick(nextPicked()?.ply ?? 0);
