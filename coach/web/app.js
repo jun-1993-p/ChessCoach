@@ -159,6 +159,42 @@ function markMistakes() {
   });
 }
 
+/** 이 실수를 고른 이유나 미룬 이유예요. */
+function mistakeReason({ ply: target, order, same_as: same, decided, hurried }) {
+  if (same !== null) return `${moveName(same)}와 원인이 같아서 함께 묶었어요.`;
+  const postponed = [
+    ...(decided ? [`두기 전에 이미 크게 이기고 있었어요(내 승률 ${analysis.win[target - 1]}%).`] : []),
+    ...(hurried ? [`두기 전에 시간이 거의 없었어요(남은 시간 ${clockText(game.moves[target - 3].clock)}).`] : []),
+  ].join(" ");
+  if (order === null) return postponed ? `${postponed} 그래서 뒤로 미뤘어요.` : "승률이 더 크게 떨어진 실수를 먼저 골랐어요.";
+  return postponed ? `${postponed} 먼저 볼 실수가 모자라서 골랐어요.` : "승률이 크게 떨어져서 골랐어요.";
+}
+
+function momentItem(target, kind, label, reason) {
+  const item = document.createElement("li");
+  const button = Object.assign(document.createElement("button"), { type: "button", textContent: moveName(target) });
+  button.onclick = () => go(target);
+  item.append(button, Object.assign(document.createElement("strong"), { className: kind, textContent: label }), reason);
+  return item;
+}
+
+function showMoments() {
+  const moments = analysis.moments;
+  $("#moments").hidden = !moments;
+  if (!moments) return;
+  const item = (moment) => momentItem(moment.ply, "mistake", `실수 −${mistakeAt(moment.ply).drop}%p`, mistakeReason(moment));
+  const picked = moments.mistakes.filter(({ order }) => order !== null).sort((a, b) => a.order - b.order);
+  const rest = moments.mistakes.filter(({ order }) => order === null);
+  const { good } = moments;
+  $("#picked").replaceChildren(
+    ...(picked.length ? picked.map(item) : [Object.assign(document.createElement("li"), { textContent: "자세히 볼 실수가 없어요." })]),
+    ...(good ? [momentItem(good.ply, "good", "잘 둔 수", `유일하게 좋은 수였어요. 다른 수를 뒀으면 승률이 ${good.gap}%p 이상 낮았어요.`)] : []),
+  );
+  $("#rest").hidden = !rest.length;
+  $("#rest summary").textContent = `나머지 실수 ${rest.length}개`;
+  $("#rest ul").replaceChildren(...rest.map(item));
+}
+
 function duration(seconds) {
   const whole = Math.round(seconds);
   return whole < 60 ? `${whole}초` : `${Math.floor(whole / 60)}분 ${whole % 60}초`;
@@ -182,6 +218,7 @@ function showAnalysis(value) {
   }[state];
   drawGraph();
   markMistakes();
+  showMoments();
 }
 
 async function askAnalysis(method, body) {
@@ -194,7 +231,7 @@ async function askAnalysis(method, body) {
     value = { error: "코치 서버에 연결할 수 없어요. 서버가 켜져 있는지 확인해 주세요." };
   }
   // 요청이 실패해도 지금까지 그린 그래프는 남겨 둬요.
-  return value.state ? value : { win: Array(total).fill(null), mistakes: [], done: 0, total, ...analysis, state: "failed", error: value.error };
+  return value.state ? value : { win: Array(total).fill(null), mistakes: [], moments: null, done: 0, total, ...analysis, state: "failed", error: value.error };
 }
 
 async function analyse() {

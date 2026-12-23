@@ -53,7 +53,7 @@ class FakeEngine:
         self._save()
 
     def answer(self, moves: str, *infos: str) -> None:
-        """`moves`(UCI) 뒤의 국면에서 할 말이에요. 점수는 UCI대로 둘 차례인 쪽에서 본 값이에요.
+        """`moves`(UCI) 뒤의 국면에서 할 말이에요. 끝에 `-e2e4`를 붙이면 그 수를 빼고 찾을 때의 답이에요. 점수는 UCI대로 둘 차례인 쪽에서 본 값이에요.
 
         `crash`는 엔진이 꺼지고, `hang`은 아무 답도 하지 않아요.
         """

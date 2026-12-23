@@ -32,6 +32,11 @@ form .primary { justify-self: start; }
 #graph .hover { stroke: #8d9585; stroke-dasharray: 3 3; }
 #graph .mistakes { fill: #a32b22; stroke: #f3f4f0; stroke-width: 2; }
 #tip { position: absolute; top: 0; margin: 0; padding: 2px 8px; border-radius: 4px; background: #20251e; color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; }
+#moments ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#moments li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#moments button { padding: 2px 10px; }
+#moments summary { cursor: pointer; margin: 8px 0; }
+.good { color: #2c6239; }
 .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 40px; }
 #moves { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow: auto; }
 #moves li { display: grid; grid-template-columns: 34px 1fr 1fr; align-items: center; }

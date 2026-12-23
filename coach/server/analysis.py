@@ -14,20 +14,26 @@ import chess.engine
 
 from server.engine import Engine, EngineFailed, Evaluation
 from server.games import Game, Move
+from server.moments import Moment, pick, target_square
 
 MISTAKE = 140
 """내 승률이 한 번에 이만큼(천분율) 이상 떨어진 수가 실수예요."""
+ONLY_GOOD = 140
+"""두 번째로 좋은 수의 승률이 이만큼(천분율) 이상 낮으면 유일하게 좋은 수예요."""
 
 State = Literal["running", "done", "stopped", "failed"]
 
 
 class Analysis:
     def __init__(self, game: Game, color: chess.Color, engine: Engine) -> None:
+        self._game = game
         self._color = color
         self._engine = engine
         self._engine_name: str | None = None
         self._boards = _boards(game)
         self._evaluations: list[Evaluation | None] = [None] * len(self._boards)
+        self._without_best: dict[int, Evaluation] = {}
+        """내가 최선의 수를 뒀을 때, 그 수를 빼고 본 평가예요. 열쇠는 그 수가 몇 번째 수인지예요."""
         self._waiting: deque[int] = deque()
         for ply, board in enumerate(self._boards):
             self._evaluations[ply] = _finished(board, last=ply == len(game.moves))
@@ -62,6 +68,8 @@ class Analysis:
             "total": len(wins),
             "win": [None if win is None else win / 10 for win in wins],
             "mistakes": [{"ply": ply, "drop": drop / 10} for ply, drop in self._mistakes(wins)],
+            # 일부만 보고 고르면 분석이 이어질 때 바뀌어요. 끝난 뒤에만 골라요.
+            "moments": self._moments(wins) if state == "done" else None,
             "seconds": round(seconds, 1),
             "engine": self._engine_name,
             "nodes": self._engine.nodes,
@@ -94,18 +102,49 @@ class Analysis:
                 mistakes.append((ply, before - after))
         return mistakes
 
+    def _good_moves(self, wins: list[int | None]) -> list[tuple[int, int]]:
+        """유일하게 좋은 수마다 몇 번째 수인지와 두 번째로 좋은 수보다 높은 승률(천분율)이에요."""
+        found = []
+        for ply, other in sorted(self._without_best.items()):
+            before, after = wins[ply - 1], wins[ply]
+            if before is None or after is None:
+                continue
+            # 엔진이 한 수 뒤에야 나쁜 점을 볼 수 있어서, 두기 전과 둔 뒤의 승률 중 낮은 쪽으로 비교해요.
+            gap = min(before, after) - self._win(other)
+            if gap >= ONLY_GOOD:
+                found.append((ply, gap))
+        return found
+
+    def _moments(self, wins: list[int | None]) -> dict[str, Any]:
+        return pick(
+            [self._moment(ply, drop, wins) for ply, drop in self._mistakes(wins)],
+            [self._moment(ply, gap, wins) for ply, gap in self._good_moves(wins)],
+        )
+
+    def _moment(self, ply: int, change: int, wins: list[int | None]) -> Moment:
+        before, evaluation = wins[ply - 1], self._evaluations[ply]
+        assert before is not None and evaluation is not None  # 두 국면을 모두 분석한 수만 골라요.
+        return Moment(ply, change, before, self._clock_before(ply), target_square(self._boards[ply], evaluation.line))
+
+    def _clock_before(self, ply: int) -> float | None:
+        """`ply`수를 두기 전에 남은 시간이 처음 시간의 몇 배인지예요. 모르면 None이에요."""
+        time = self._game.time
+        if time is None or time.initial == 0:
+            return None
+        # 기보에는 둔 뒤의 시간만 있어서, 바로 앞의 내 수에 적힌 시간을 봐요.
+        clock = self._game.moves[ply - 3].clock if ply > 2 else time.initial
+        return None if clock is None else clock / time.initial
+
     def _is_best(self, ply: int) -> bool:
         evaluation = self._evaluations[ply - 1]
         return evaluation is not None and evaluation.line[:1] == [self._boards[ply].peek()]
 
     def _wins(self) -> list[int | None]:
-        return [self._win(ply) for ply in range(len(self._boards))]
+        """수마다 둔 뒤의 내 승률(천분율)이에요."""
+        return [None if evaluation is None else self._win(evaluation) for evaluation in self._evaluations]
 
-    def _win(self, ply: int) -> int | None:
-        """`ply`수를 둔 뒤의 내 승률(천분율)이에요. lichess와 같은 환산식을 써요."""
-        evaluation = self._evaluations[ply]
-        if evaluation is None:
-            return None
+    def _win(self, evaluation: Evaluation) -> int:
+        """lichess와 같은 환산식을 써요."""
         return evaluation.score.pov(self._color).wdl(model="lichess").wins
 
     def _run(self) -> None:
@@ -135,7 +174,16 @@ class Analysis:
             self._engine_name = engine.name
             while self._waiting:
                 ply = self._waiting.popleft()
-                self._evaluations[ply] = await engine.evaluate(self._boards[ply])
+                board = self._boards[ply]
+                evaluation = await engine.evaluate(board)
+                if ply < len(self._game.moves) and board.turn == self._color:
+                    played = self._boards[ply + 1].peek()
+                    others = [move for move in board.legal_moves if move != played]
+                    # 승률이 이보다 낮으면 두 번째로 좋은 수와 그만큼 차이 날 수 없어요.
+                    if others and evaluation.line[0] == played and self._win(evaluation) >= ONLY_GOOD:
+                        self._without_best[ply + 1] = await engine.evaluate(board, others)
+                # 진행 상황은 이 값으로 세요. 이 국면에서 할 일을 모두 마친 뒤에 채워요.
+                self._evaluations[ply] = evaluation
 
 
 def _boards(game: Game) -> list[chess.Board]:

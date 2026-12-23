@@ -25,8 +25,10 @@ for line in sys.stdin:
             for move in moves:
                 board.push_uci(move)
         case "go":
-            first = next(iter(board.legal_moves)).uci()
-            infos = answers.get(" ".join(moves), [f"score cp {answers['*'][0]} pv {first}"])
+            allowed = words[words.index("searchmoves") + 1 :] if "searchmoves" in words else []
+            left_out = [move.uci() for move in board.legal_moves if allowed and move.uci() not in allowed]
+            first = allowed[0] if allowed else next(iter(board.legal_moves)).uci()
+            infos = answers.get(" ".join([*moves, *(f"-{move}" for move in left_out)]), [f"score cp {answers['*'][0]} pv {first}"])
             if infos == ["crash"]:
                 os._exit(1)
             if infos == ["hang"]:

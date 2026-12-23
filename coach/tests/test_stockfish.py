@@ -37,3 +37,10 @@ def test_같은_대국을_두_번_분석하면_결과가_같아요(coach: Client
 
     assert first["mistakes"] == second["mistakes"] != []
     assert first["win"] == second["win"]
+
+
+def test_유일하게_좋은_수를_찾아요(coach: Client) -> None:
+    analysis = coach.analyse("1. e4 e5 2. Nf3 Nc6 3. Nxe5 Nxe5", "black")
+
+    # 나이트를 되잡지 않으면 폰만 잃어요.
+    assert analysis["moments"]["good"]["ply"] == 6

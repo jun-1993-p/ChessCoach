@@ -65,16 +65,18 @@ class EngineProcess:
         self._protocol = protocol
         self._settings = settings
 
-    async def evaluate(self, board: chess.Board) -> Evaluation:
+    async def evaluate(self, board: chess.Board, moves: list[chess.Move] | None = None) -> Evaluation:
+        """`moves`를 주면 그 가운데에서만 최선의 수를 찾아요."""
         try:
             async with asyncio.timeout(self._settings.timeout):
-                return await self._search(board)
+                return await self._search(board, moves)
         except TimeoutError:
             raise EngineFailed("체스 엔진이 답하지 않아요. 다시 분석해 주세요.") from None
 
-    async def _search(self, board: chess.Board) -> Evaluation:
+    async def _search(self, board: chess.Board, moves: list[chess.Move] | None) -> Evaluation:
         # 국면마다 새 대국으로 알려서 엔진이 앞에서 본 것을 잊게 해요. 분석하는 순서가 결과를 바꾸지 않아요.
-        analysis = await self._protocol.analysis(board, chess.engine.Limit(nodes=self._settings.nodes), game=object())
+        limit = chess.engine.Limit(nodes=self._settings.nodes)
+        analysis = await self._protocol.analysis(board, limit, game=object(), root_moves=moves)
         found: Evaluation | None = None
         async for info in analysis:
             score, line = info.get("score"), info.get("pv")
