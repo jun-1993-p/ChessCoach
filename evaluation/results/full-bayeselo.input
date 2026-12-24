@@ -1,0 +1,10 @@
+readpgn full.pgn
+readpgn full-part2.pgn
+elo
+mm
+exactdist
+offset 0 Stockfish_13_2850
+ratings
+details
+x
+x

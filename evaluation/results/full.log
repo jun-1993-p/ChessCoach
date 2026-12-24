@@ -1,0 +1,29 @@
+command: cutechess-cli -engine name=ChessCoach cmd=ChessCoachUci -engine name=Stockfish_13_2850 cmd=/usr/local/bin/stockfish_13_linux_x64_bmi2 option.Threads=1 option.Hash=256 option.UCI_LimitStrength=true option.UCI_Elo=2850 -each proto=uci tc=60+0.6 timemargin=5000 -games 100 -concurrency 1 -pgnout results/full.pgn -recover
+Started game 1 of 100 (ChessCoach vs Stockfish_13_2850)
+Finished game 1 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 0 - 0 - 1  [0.500] 1
+Started game 2 of 100 (Stockfish_13_2850 vs ChessCoach)
+Finished game 2 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 0 - 1  [0.750] 2
+Started game 3 of 100 (ChessCoach vs Stockfish_13_2850)
+Finished game 3 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 2 - 0 - 1  [0.833] 3
+Started game 4 of 100 (Stockfish_13_2850 vs ChessCoach)
+Finished game 4 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 3 - 0 - 1  [0.875] 4
+Started game 5 of 100 (ChessCoach vs Stockfish_13_2850)
+Finished game 5 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 0 - 1  [0.900] 5
+Started game 6 of 100 (Stockfish_13_2850 vs ChessCoach)
+Finished game 6 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by stalemate}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 0 - 2  [0.833] 6
+Started game 7 of 100 (ChessCoach vs Stockfish_13_2850)
+Finished game 7 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 5 - 0 - 2  [0.857] 7
+Started game 8 of 100 (Stockfish_13_2850 vs ChessCoach)
+Finished game 8 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 0 - 2  [0.875] 8
+Started game 9 of 100 (ChessCoach vs Stockfish_13_2850)
+Finished game 9 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 0 - 3  [0.833] 9
+Started game 10 of 100 (Stockfish_13_2850 vs ChessCoach)

@@ -1,0 +1,9 @@
+command: cutechess-cli -engine name=ChessCoach cmd=ChessCoachUci -engine name=Stockfish_13_2850 cmd=/usr/local/bin/stockfish_13_linux_x64_bmi2 option.Threads=1 option.Hash=256 option.UCI_LimitStrength=true option.UCI_Elo=2850 -each proto=uci tc=60+0.6 timemargin=5000 -games 91 -concurrency 1 -pgnout results/full-part2.pgn -recover
+cutechess exit code: 0
+games: 91 of 91 (distinct move sequences: 91)
+ChessCoach wins/draws/losses: 34/45/12
+terminations: {'normal': 91}
+time losses: 0
+disconnects or stalls: 0
+illegal moves: 0
+elapsed seconds: 22475 (per game: 247)
