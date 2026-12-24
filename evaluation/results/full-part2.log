@@ -1,0 +1,279 @@
+command: cutechess-cli -engine name=ChessCoach cmd=ChessCoachUci -engine name=Stockfish_13_2850 cmd=/usr/local/bin/stockfish_13_linux_x64_bmi2 option.Threads=1 option.Hash=256 option.UCI_LimitStrength=true option.UCI_Elo=2850 -each proto=uci tc=60+0.6 timemargin=5000 -games 91 -concurrency 1 -pgnout results/full-part2.pgn -recover
+Started game 1 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 1 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 0 - 0  [1.000] 1
+Started game 2 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 2 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 1 - 0  [0.500] 2
+Started game 3 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 3 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 1 - 1  [0.500] 3
+Started game 4 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 4 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 1 - 1 - 2  [0.500] 4
+Started game 5 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 5 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 2 - 1 - 2  [0.600] 5
+Started game 6 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 6 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 2 - 2 - 2  [0.500] 6
+Started game 7 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 7 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 3 - 2 - 2  [0.571] 7
+Started game 8 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 8 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 2 - 2  [0.625] 8
+Started game 9 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 9 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 2 - 3  [0.611] 9
+Started game 10 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 10 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 4 - 2 - 4  [0.600] 10
+Started game 11 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 11 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 5 - 2 - 4  [0.636] 11
+Started game 12 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 12 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 2 - 4  [0.667] 12
+Started game 13 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 13 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 2 - 5  [0.654] 13
+Started game 14 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 14 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 6 - 2 - 6  [0.643] 14
+Started game 15 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 15 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 7 - 2 - 6  [0.667] 15
+Started game 16 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 16 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 7 - 2 - 7  [0.656] 16
+Started game 17 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 17 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 8 - 2 - 7  [0.676] 17
+Started game 18 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 18 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 8 - 2 - 8  [0.667] 18
+Started game 19 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 19 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 9 - 2 - 8  [0.684] 19
+Started game 20 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 20 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 9 - 2 - 9  [0.675] 20
+Started game 21 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 21 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 2 - 9  [0.690] 21
+Started game 22 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 22 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 2 - 10  [0.682] 22
+Started game 23 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 23 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 2 - 11  [0.674] 23
+Started game 24 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 24 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 10 - 2 - 12  [0.667] 24
+Started game 25 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 25 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 11 - 2 - 12  [0.680] 25
+Started game 26 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 26 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 11 - 3 - 12  [0.654] 26
+Started game 27 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 27 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 12 - 3 - 12  [0.667] 27
+Started game 28 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 28 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 13 - 3 - 12  [0.679] 28
+Started game 29 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 29 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 13 - 3 - 13  [0.672] 29
+Started game 30 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 30 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 13 - 3 - 14  [0.667] 30
+Started game 31 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 31 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 14 - 3 - 14  [0.677] 31
+Started game 32 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 32 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 14 - 3 - 15  [0.672] 32
+Started game 33 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 33 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 15 - 3 - 15  [0.682] 33
+Started game 34 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 34 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 15 - 3 - 16  [0.676] 34
+Started game 35 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 35 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 16 - 3 - 16  [0.686] 35
+Started game 36 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 36 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 16 - 4 - 16  [0.667] 36
+Started game 37 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 37 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 17 - 4 - 16  [0.676] 37
+Started game 38 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 38 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 17 - 4 - 17  [0.671] 38
+Started game 39 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 39 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 18 - 4 - 17  [0.679] 39
+Started game 40 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 40 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 19 - 4 - 17  [0.688] 40
+Started game 41 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 41 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 20 - 4 - 17  [0.695] 41
+Started game 42 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 42 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 20 - 4 - 18  [0.690] 42
+Started game 43 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 43 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 21 - 4 - 18  [0.698] 43
+Started game 44 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 44 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 21 - 4 - 19  [0.693] 44
+Started game 45 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 45 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 21 - 4 - 20  [0.689] 45
+Started game 46 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 46 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 21 - 4 - 21  [0.685] 46
+Started game 47 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 47 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 22 - 4 - 21  [0.691] 47
+Started game 48 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 48 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 22 - 5 - 21  [0.677] 48
+Started game 49 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 49 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 22 - 5 - 22  [0.673] 49
+Started game 50 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 50 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 23 - 5 - 22  [0.680] 50
+Started game 51 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 51 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 5 - 22  [0.686] 51
+Started game 52 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 52 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 5 - 23  [0.683] 52
+Started game 53 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 53 (ChessCoach vs Stockfish_13_2850): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 6 - 23  [0.670] 53
+Started game 54 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 54 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 6 - 24  [0.667] 54
+Started game 55 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 55 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 6 - 25  [0.664] 55
+Started game 56 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 56 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 24 - 6 - 26  [0.661] 56
+Started game 57 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 57 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 25 - 6 - 26  [0.667] 57
+Started game 58 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 58 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 26 - 6 - 26  [0.672] 58
+Started game 59 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 59 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 26 - 6 - 27  [0.669] 59
+Started game 60 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 60 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 26 - 6 - 28  [0.667] 60
+Started game 61 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 61 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 6 - 28  [0.672] 61
+Started game 62 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 62 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 6 - 29  [0.669] 62
+Started game 63 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 63 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 6 - 30  [0.667] 63
+Started game 64 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 64 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 6 - 31  [0.664] 64
+Started game 65 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 65 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 6 - 32  [0.662] 65
+Started game 66 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 66 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 7 - 32  [0.652] 66
+Started game 67 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 67 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by stalemate}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 7 - 33  [0.649] 67
+Started game 68 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 68 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 7 - 34  [0.647] 68
+Started game 69 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 69 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 27 - 7 - 35  [0.645] 69
+Started game 70 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 70 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 28 - 7 - 35  [0.650] 70
+Started game 71 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 71 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 28 - 7 - 36  [0.648] 71
+Started game 72 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 72 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 28 - 7 - 37  [0.646] 72
+Started game 73 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 73 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 29 - 7 - 37  [0.651] 73
+Started game 74 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 74 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 29 - 8 - 37  [0.642] 74
+Started game 75 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 75 (ChessCoach vs Stockfish_13_2850): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 29 - 9 - 37  [0.633] 75
+Started game 76 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 76 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 30 - 9 - 37  [0.638] 76
+Started game 77 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 77 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 30 - 9 - 38  [0.636] 77
+Started game 78 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 78 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 30 - 10 - 38  [0.628] 78
+Started game 79 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 79 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 30 - 10 - 39  [0.627] 79
+Started game 80 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 80 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 31 - 10 - 39  [0.631] 80
+Started game 81 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 81 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 31 - 10 - 40  [0.630] 81
+Started game 82 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 82 (Stockfish_13_2850 vs ChessCoach): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 32 - 10 - 40  [0.634] 82
+Started game 83 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 83 (ChessCoach vs Stockfish_13_2850): 0-1 {Black mates}
+Score of ChessCoach vs Stockfish_13_2850: 32 - 11 - 40  [0.627] 83
+Started game 84 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 84 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by 3-fold repetition}
+Score of ChessCoach vs Stockfish_13_2850: 32 - 11 - 41  [0.625] 84
+Started game 85 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 85 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 11 - 41  [0.629] 85
+Started game 86 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 86 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by fifty moves rule}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 11 - 42  [0.628] 86
+Started game 87 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 87 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 11 - 43  [0.626] 87
+Started game 88 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 88 (Stockfish_13_2850 vs ChessCoach): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 11 - 44  [0.625] 88
+Started game 89 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 89 (ChessCoach vs Stockfish_13_2850): 1/2-1/2 {Draw by insufficient mating material}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 11 - 45  [0.624] 89
+Started game 90 of 91 (Stockfish_13_2850 vs ChessCoach)
+Finished game 90 (Stockfish_13_2850 vs ChessCoach): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 33 - 12 - 45  [0.617] 90
+Started game 91 of 91 (ChessCoach vs Stockfish_13_2850)
+Finished game 91 (ChessCoach vs Stockfish_13_2850): 1-0 {White mates}
+Score of ChessCoach vs Stockfish_13_2850: 34 - 12 - 45  [0.621] 91
+...      ChessCoach playing White: 24 - 3 - 19  [0.728] 46
+...      ChessCoach playing Black: 10 - 9 - 26  [0.511] 45
+...      White vs Black: 33 - 13 - 45  [0.610] 91
+Elo difference: 85.7 +/- 51.0, LOS: 99.9 %, DrawRatio: 49.5 %
+Finished match

@@ -1,0 +1,18 @@
+version 0057, Copyright (C) 1997-2010 Remi Coulom.
+compiled Dec 22 2026 13:14:15.
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under the terms and conditions of the GNU General Public License.
+See http://www.gnu.org/copyleft/gpl.html for details.
+ResultSet>9 game(s) loaded, 0 game(s) with unknown result ignored.
+ResultSet>100 game(s) loaded, 0 game(s) with unknown result ignored.
+ResultSet>ResultSet-EloRating>00:00:00,00
+ResultSet-EloRating>0 left    00:00:00,00              
+ResultSet-EloRating>ResultSet-EloRating>Rank Name                Elo    +    - games score oppo. draws 
+   1 ChessCoach           82   28   27   100   64%     0   48% 
+   2 Stockfish_13_2850     0   27   28   100   36%    82   48% 
+ResultSet-EloRating>   1 ChessCoach           82 100.0 ( 64.0 :  36.0)
+                             100.0 ( 64.0 :  36.0) Stockfish_13_2850     0
+   2 Stockfish_13_2850     0 100.0 ( 36.0 :  64.0)
+                             100.0 ( 36.0 :  64.0) ChessCoach           82
+ResultSet-EloRating>ResultSet>
